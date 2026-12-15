@@ -1,0 +1,44 @@
+import { lazy, Suspense } from 'react';
+import { Route, Routes } from 'react-router-dom';
+import { Loader2 } from 'lucide-react';
+import { Layout } from '@/components/Layout';
+import Home from '@/pages/Home';
+
+const Results = lazy(() => import('@/pages/Results'));
+const StudentProfile = lazy(() => import('@/pages/StudentProfile'));
+const Match = lazy(() => import('@/pages/Match'));
+const Timeline = lazy(() => import('@/pages/Timeline'));
+const Stats = lazy(() => import('@/pages/Stats'));
+const Contact = lazy(() => import('@/pages/Contact'));
+const Thanks = lazy(() => import('@/pages/Thanks'));
+const NotFound = lazy(() => import('@/pages/NotFound'));
+const AdminApp = lazy(() => import('@/pages/admin/AdminApp'));
+
+function PageLoader() {
+  return (
+    <div className="grid min-h-[60vh] place-items-center" role="status" aria-label="Yuklanmoqda">
+      <Loader2 className="h-7 w-7 animate-spin text-brand-600" />
+    </div>
+  );
+}
+
+export default function App() {
+  return (
+    <Suspense fallback={<PageLoader />}>
+      <Routes>
+        <Route path="admin/*" element={<AdminApp />} />
+        <Route element={<Layout />}>
+          <Route index element={<Home />} />
+          <Route path="results" element={<Results />} />
+          <Route path="students/:slug" element={<StudentProfile />} />
+          <Route path="find-similar" element={<Match />} />
+          <Route path="thanks" element={<Thanks />} />
+          <Route path="timeline" element={<Timeline />} />
+          <Route path="statistics" element={<Stats />} />
+          <Route path="contact" element={<Contact />} />
+          <Route path="*" element={<NotFound />} />
+        </Route>
+      </Routes>
+    </Suspense>
+  );
+}
