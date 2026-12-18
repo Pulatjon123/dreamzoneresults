@@ -10,6 +10,7 @@ import { formatScore, EXAMS } from '@/lib/exams';
 import { Avatar, CardSkeleton, Counter, DemoBadge, DemoNotice, ErrorState, Reveal, SectionHeading } from '@/components/ui';
 import { FeaturedCard } from '@/components/StudentCard';
 import { ThanksMarquee } from '@/components/ThanksWall';
+import { CertificateMarquee } from '@/components/CertificateMarquee';
 import { BookLessonButton, BookLessonCard } from '@/components/BookLesson';
 import { useThanks } from '@/data/thanks';
 import type { Student } from '@/types';
@@ -159,6 +160,22 @@ export default function Home() {
           <Link to="/statistics" className="hover:underline">Full, transparent statistics →</Link>
         </p>
       </section>
+
+      {/* OUR RESULTS — real certificates, top 30, three moving rows */}
+      {status === 'ready' && students.some((s) => s.certificateImage) && (
+        <section className="section overflow-hidden">
+          <div className="container">
+            <SectionHeading center eyebrow="Certificates" title="Our results"
+              subtitle="Our 30 highest IELTS results, each with its original certificate. Hover over a certificate to zoom in; click to open the student's page." />
+          </div>
+          <Reveal>
+            <CertificateMarquee students={students} />
+          </Reveal>
+          <div className="container mt-8 text-center">
+            <Link to="/results" className="btn-secondary">See all results <ArrowRight className="h-4 w-4" /></Link>
+          </div>
+        </section>
+      )}
 
       {/* FEATURED */}
       <section className="section">

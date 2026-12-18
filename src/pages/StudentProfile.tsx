@@ -130,7 +130,7 @@ export default function StudentProfile() {
                     href={s.certificateImage}
                     target="_blank"
                     rel="noreferrer"
-                    className="group mt-4 block rounded-2xl bg-gradient-to-br from-brand-400 via-brand-500 to-brand-700 p-1.5 shadow-lift transition hover:-translate-y-0.5"
+                    className="group mt-4 block rounded-2xl bg-white p-1.5 shadow-lift ring-1 ring-ink-200 transition hover:-translate-y-0.5 dark:bg-ink-800 dark:ring-white/10"
                   >
                     <span className="block aspect-[1000/1414] overflow-hidden rounded-xl bg-white">
                       <img
