@@ -6,6 +6,7 @@ import { EXAMS, EXAM_TYPES } from '@/lib/exams';
 import { slugify, uid } from '@/lib/slug';
 import { cn } from '@/lib/utils';
 import { Field, ImageInput, Modal, Toggle, useRun, useToast } from './adminUi';
+import { loadThanksFor, saveStudentComment, studentComment } from '@/data/thanks';
 
 const CEFR = ['A1', 'A2', 'B1', 'B2', 'C1', 'C2'];
 
@@ -51,12 +52,24 @@ export function StudentForm({ open, initial, onClose }: { open: boolean; initial
   const [f, setF] = useState<Student>(() => initial ?? blank(teachers[0] ?? ''));
   const [slugTouched, setSlugTouched] = useState(false);
   const [errors, setErrors] = useState<Errors>({});
+  // The student's own comment, kept in the thanks table: Uzbek original + English version
+  const [comment, setComment] = useState({ id: null as string | null, uz: '', en: '', origUz: '', origEn: '' });
+  const [commentError, setCommentError] = useState<string | undefined>();
 
   useEffect(() => {
     if (!open) return;
     setF(initial ?? blank(teachers[0] ?? ''));
     setSlugTouched(!!initial);
     setErrors({});
+    setCommentError(undefined);
+    setComment({ id: null, uz: '', en: '', origUz: '', origEn: '' });
+    if (!initial) return;
+    let alive = true;
+    loadThanksFor(initial.slug).then((list) => {
+      const c = studentComment(list, initial.slug);
+      if (alive && c) setComment({ id: c.id, uz: c.textOriginal ?? '', en: c.textEn, origUz: c.textOriginal ?? '', origEn: c.textEn });
+    }).catch(() => {});
+    return () => { alive = false; };
   }, [open, initial]);
 
   const set = <K extends keyof Student>(k: K, v: Student[K]) => {
@@ -101,7 +114,10 @@ export function StudentForm({ open, initial, onClose }: { open: boolean; initial
     if (saving) return;
     const e = validate();
     setErrors(e);
-    if (Object.keys(e).length) {
+    const uz = comment.uz.trim(), en = comment.en.trim();
+    const cErr = (uz && !en) || (!uz && en) ? 'Write the comment in both Uzbek and English' : comment.id && !uz && !en ? 'A published comment can’t be emptied here' : undefined;
+    setCommentError(cErr);
+    if (Object.keys(e).length || cErr) {
       toast('error', 'The form has errors — check the highlighted fields');
       return;
     }
@@ -115,7 +131,11 @@ export function StudentForm({ open, initial, onClose }: { open: boolean; initial
       achievementYear: Number(f.achievementDate.slice(0, 4)),
     };
     setSaving(true);
-    const ok = await run(() => saveStudent(record), initial ? 'Student updated' : 'New result added');
+    const commentChanged = (uz || en) && (uz !== comment.origUz.trim() || en !== comment.origEn.trim() || (comment.id && initial?.slug !== record.slug));
+    const ok = await run(async () => {
+      await saveStudent(record);
+      if (commentChanged) await saveStudentComment({ existingId: comment.id, slug: record.slug, authorName: record.fullName, uz, en });
+    }, initial ? 'Student updated' : 'New result added');
     setSaving(false);
     if (ok) onClose();
   }
@@ -166,6 +186,12 @@ export function StudentForm({ open, initial, onClose }: { open: boolean; initial
           </Field>
           <Field label="Success story" htmlFor="sf-story" className="sm:col-span-2" hint="In the student’s own words, with their consent">
             <textarea id="sf-story" rows={4} className="input resize-y" value={f.story} onChange={(e) => set('story', e.target.value)} />
+          </Field>
+          <Field label="Student’s comment — Uzbek (optional)" htmlFor="sf-cuz" className="sm:col-span-2" hint="Exactly as the student wrote it, with their consent" error={commentError}>
+            <textarea id="sf-cuz" lang="uz" rows={3} className={cn('input resize-y', commentError && 'input-error')} value={comment.uz} onChange={(e) => { setComment((c) => ({ ...c, uz: e.target.value })); setCommentError(undefined); }} />
+          </Field>
+          <Field label="Student’s comment — English" htmlFor="sf-cen" className="sm:col-span-2" hint="An English translation of the Uzbek text">
+            <textarea id="sf-cen" lang="en" rows={3} className={cn('input resize-y', commentError && 'input-error')} value={comment.en} onChange={(e) => { setComment((c) => ({ ...c, en: e.target.value })); setCommentError(undefined); }} />
           </Field>
           <Field label="Video / audio link (optional)" htmlFor="sf-video" error={errors.videoUrl} className="sm:col-span-2" hint="A direct link to an .mp4 file">
             <input id="sf-video" type="url" className={cn('input', errors.videoUrl && 'input-error')} placeholder="https://…" value={f.videoUrl ?? ''} onChange={(e) => set('videoUrl', e.target.value)} />

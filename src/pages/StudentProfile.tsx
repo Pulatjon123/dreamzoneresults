@@ -9,7 +9,7 @@ import { compareByScore } from '@/lib/stats';
 import { formatDate } from '@/lib/utils';
 import { Avatar, DemoBadge, DemoNotice, ErrorState, Reveal, VerifiedBadge } from '@/components/ui';
 import { ScoreComparison } from '@/components/ScoreComparison';
-import { ThanksCard } from '@/components/ThanksWall';
+import { StudentComment } from '@/components/StudentComment';
 import { useThanks } from '@/data/thanks';
 import { StoryCardModal } from '@/components/StoryCardModal';
 import { ResultCard } from '@/components/StudentCard';
@@ -93,6 +93,15 @@ export default function StudentProfile() {
         <div className="space-y-8">
           <Reveal><ScoreComparison s={s} /></Reveal>
 
+          {thanks
+            .filter((t) => t.student.id === s.id)
+            .sort((a, b) => (a.authorRole === b.authorRole ? 0 : a.authorRole === 'student' ? -1 : 1))
+            .map((t) => (
+              <Reveal key={t.id}>
+                <StudentComment t={t} name={s.fullName} />
+              </Reveal>
+            ))}
+
           <Reveal>
             <dl className="grid grid-cols-2 gap-3 md:grid-cols-4">
               {facts.map((f) => (
@@ -104,15 +113,6 @@ export default function StudentProfile() {
               ))}
             </dl>
           </Reveal>
-
-          {thanks.filter((t) => t.student.id === s.id).map((t) => (
-            <Reveal key={t.id}>
-              <div>
-                <h2 className="mb-3 text-xl font-bold">{t.authorRole === 'parent' ? 'A message from their parent' : 'Their thank-you message'}</h2>
-                <ThanksCard t={t} />
-              </div>
-            </Reveal>
-          ))}
 
           <Reveal>
             <article className="card p-6 sm:p-8">

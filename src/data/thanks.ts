@@ -74,3 +74,33 @@ export function useThanks() {
 }
 
 export const LANGUAGE_NAMES: Record<string, string> = { uz: 'Uzbek', ru: 'Russian', en: 'English' };
+
+/** Forget the cached messages so the next page that needs them fetches fresh rows. */
+export function invalidateThanks() {
+  cache = null;
+}
+
+/** The student's own message (not a parent's), if there is one. */
+export function studentComment(list: Thanks[], slug: string) {
+  return list.find((t) => t.studentSlug === slug && t.authorRole === 'student') ?? null;
+}
+
+/** Every message for one slug, straight from the database (used by the admin form). */
+export async function loadThanksFor(slug: string): Promise<Thanks[]> {
+  invalidateThanks();
+  return (await load()).filter((t) => t.studentSlug === slug);
+}
+
+/**
+ * Create or update a student's own comment, written in Uzbek with an English version.
+ * Staff only (enforced by row-level security).
+ */
+export async function saveStudentComment(opts: { existingId: string | null; slug: string; authorName: string; uz: string; en: string }) {
+  if (!supabase) throw new Error('The database is not connected');
+  const row = { student_slug: opts.slug, author_name: opts.authorName, text_original: opts.uz, text_en: opts.en, original_language: 'uz' };
+  const { error } = opts.existingId
+    ? await supabase.from('thanks').update(row).eq('id', opts.existingId)
+    : await supabase.from('thanks').insert({ ...row, author_role: 'student', message_date: new Date().toISOString().slice(0, 10), is_demo: false });
+  if (error) throw new Error(error.message);
+  invalidateThanks();
+}
