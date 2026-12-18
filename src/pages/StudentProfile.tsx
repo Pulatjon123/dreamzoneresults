@@ -126,8 +126,20 @@ export default function StudentProfile() {
               <div className="card h-full p-6">
                 <h2 className="flex items-center gap-2 text-lg font-bold"><FileBadge className="h-5 w-5 text-brand-600" /> Certificate</h2>
                 {s.certificateImage ? (
-                  <a href={s.certificateImage} target="_blank" rel="noreferrer" className="mt-4 block overflow-hidden rounded-xl border border-ink-100 dark:border-white/10">
-                    <img src={s.certificateImage} alt={`${s.fullName}’s certificate`} loading="lazy" className="w-full" />
+                  <a
+                    href={s.certificateImage}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="group mt-4 block rounded-2xl bg-gradient-to-br from-brand-400 via-brand-500 to-brand-700 p-1.5 shadow-lift transition hover:-translate-y-0.5"
+                  >
+                    <span className="block aspect-[1000/1414] overflow-hidden rounded-xl bg-white">
+                      <img
+                        src={s.certificateImage}
+                        alt={`${s.fullName}’s IELTS certificate (personal details blurred)`}
+                        loading="lazy"
+                        className="h-full w-full object-cover transition duration-300 group-hover:scale-[1.02]"
+                      />
+                    </span>
                   </a>
                 ) : (
                   <div className="mt-4 grid aspect-[4/3] place-items-center rounded-xl border border-dashed border-ink-200 bg-ink-50/60 p-6 text-center text-sm text-ink-500 dark:border-white/10 dark:bg-white/[0.02] dark:text-ink-400">
