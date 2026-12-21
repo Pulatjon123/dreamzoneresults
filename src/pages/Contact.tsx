@@ -1,17 +1,13 @@
-import { useSearchParams } from 'react-router-dom';
 import { BookLessonCard } from '@/components/BookLesson';
-import { Clock, MapPin, Phone, Send, ShieldCheck, ExternalLink, Instagram } from 'lucide-react';
+import { Clock, MapPin, Phone, Send, ExternalLink, Instagram } from 'lucide-react';
 import { instagramHandle, instagramUrl, mapLinks, phoneHref, telegramHandle } from '@/config/brand';
 import { useBrand } from '@/data/store';
 import { useSeo } from '@/hooks/useSeo';
-import { LeadForm } from '@/components/LeadForm';
 import { Reveal } from '@/components/ui';
 
 export default function Contact() {
   const BRAND = useBrand();
   useSeo('Contact', 'Book a free trial lesson or reach us by Telegram, Instagram or phone.');
-  const [params] = useSearchParams();
-  const profile = params.get('profile');
   const map = mapLinks(BRAND);
 
   return (
@@ -62,25 +58,6 @@ export default function Contact() {
           </Reveal>
         </div>
       </div>
-
-      {/* Removal request */}
-      <Reveal>
-        <div id="remove-result" className="mt-12 scroll-mt-24 grid gap-8 rounded-[2rem] border border-ink-100 bg-ink-50/60 p-6 dark:border-white/10 dark:bg-ink-900/40 sm:p-10 lg:grid-cols-2">
-          <div>
-            <span className="grid h-12 w-12 place-items-center rounded-2xl bg-white text-brand-600 shadow-soft dark:bg-white/5"><ShieldCheck className="h-6 w-6" /></span>
-            <h2 className="mt-5 text-2xl font-extrabold">Remove my result</h2>
-            <p className="muted mt-2">Your result is on the website and you no longer want it there? Send a request — your profile will be hidden within 3 working days. No reason needed.</p>
-            <ul className="muted mt-5 space-y-2 text-sm">
-              <li>• Results are published only with written consent.</li>
-              <li>• Phone numbers, passports and other personal details are never shown publicly.</li>
-              <li>• We’ll contact you to confirm your identity.</li>
-            </ul>
-          </div>
-          <div className="card p-6">
-            <LeadForm kind="removal-request" withMessage messageLabel={profile ? `Profile: /students/${profile} — comment (optional)` : 'Which profile? (link or name)'} submitLabel="Send request" slug={profile ?? undefined} compact />
-          </div>
-        </div>
-      </Reveal>
     </section>
   );
 }

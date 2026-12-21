@@ -21,7 +21,7 @@ npm run build    # typecheck + production build → dist/
 | `/find-similar` | "Menga o‘xshash o‘quvchini top" — IELTS matching tool |
 | `/timeline` | Timeline 2023 → today, counts computed from data |
 | `/statistics` | Transparent statistics dashboard (all computed from the dataset) |
-| `/contact` | Contact, map, registration + "Natijamni olib tashlash" removal request |
+| `/contact` | Contact, map and lesson booking |
 | `/admin` | Admin panel (bottom-right "Admin" button): students, teachers, timeline, form inbox, settings, backup |
 
 ## Where things live

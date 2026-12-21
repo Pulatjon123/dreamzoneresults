@@ -178,9 +178,6 @@ export default function StudentProfile() {
           <div className="card p-6 sm:p-7">
             <BookLessonCard title="I want a result like this" text={`Book a free trial lesson: we’ll assess your level and build a personal ${exam.label} plan. One click opens a chat with our administrator on Telegram.`} />
           </div>
-          <p className="muted mt-4 text-center text-xs">
-            Is this your profile? <Link to={`/contact?profile=${s.slug}#remove-result`} className="font-medium text-brand-600 hover:underline dark:text-brand-400">Remove my result</Link>
-          </p>
         </aside>
       </section>
 
