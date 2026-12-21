@@ -2,6 +2,7 @@ import { lazy, Suspense } from 'react';
 import { Route, Routes } from 'react-router-dom';
 import { Loader2 } from 'lucide-react';
 import { Layout } from '@/components/Layout';
+import { PageErrorBoundary } from '@/components/PageErrorBoundary';
 import Home from '@/pages/Home';
 
 const Results = lazy(() => import('@/pages/Results'));
@@ -24,21 +25,23 @@ function PageLoader() {
 
 export default function App() {
   return (
-    <Suspense fallback={<PageLoader />}>
-      <Routes>
-        <Route path="admin/*" element={<AdminApp />} />
-        <Route element={<Layout />}>
-          <Route index element={<Home />} />
-          <Route path="results" element={<Results />} />
-          <Route path="students/:slug" element={<StudentProfile />} />
-          <Route path="find-similar" element={<Match />} />
-          <Route path="thanks" element={<Thanks />} />
-          <Route path="timeline" element={<Timeline />} />
-          <Route path="statistics" element={<Stats />} />
-          <Route path="contact" element={<Contact />} />
-          <Route path="*" element={<NotFound />} />
-        </Route>
-      </Routes>
-    </Suspense>
+    <PageErrorBoundary loader={<PageLoader />}>
+      <Suspense fallback={<PageLoader />}>
+        <Routes>
+          <Route path="admin/*" element={<AdminApp />} />
+          <Route element={<Layout />}>
+            <Route index element={<Home />} />
+            <Route path="results" element={<Results />} />
+            <Route path="students/:slug" element={<StudentProfile />} />
+            <Route path="find-similar" element={<Match />} />
+            <Route path="thanks" element={<Thanks />} />
+            <Route path="timeline" element={<Timeline />} />
+            <Route path="statistics" element={<Stats />} />
+            <Route path="contact" element={<Contact />} />
+            <Route path="*" element={<NotFound />} />
+          </Route>
+        </Routes>
+      </Suspense>
+    </PageErrorBoundary>
   );
 }
