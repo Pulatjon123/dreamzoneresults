@@ -1,8 +1,8 @@
 import { useEffect, useState } from 'react';
 import { Link, NavLink, Outlet, useLocation } from 'react-router-dom';
 import { AnimatePresence, motion } from 'framer-motion';
-import { Menu, Moon, Sun, X, Send, Phone, MapPin, ShieldCheck, FlaskConical, Instagram } from 'lucide-react';
-import { instagramHandle, instagramUrl, mapLinks, phoneHref, telegramHandle } from '@/config/brand';
+import { Menu, Moon, Sun, X, FlaskConical } from 'lucide-react';
+import { instagramUrl, mapLinks, phoneHref } from '@/config/brand';
 import { useBrand } from '@/data/store';
 import { useStudents } from '@/data/StudentsContext';
 import { useTheme } from '@/hooks/useTheme';
@@ -10,6 +10,7 @@ import { cn } from '@/lib/utils';
 import { LogoMark } from './LogoMark';
 import { AdminFab } from './AdminFab';
 import { BookLessonButton } from './BookLesson';
+import { SocialIcons } from './ui/social-icon';
 
 export const NAV = [
   { to: '/', label: 'Home', end: true },
@@ -115,7 +116,7 @@ function Footer() {
   const demoCount = students.filter((s) => s.isDemo).length;
   return (
     <footer className="border-t border-ink-100 bg-ink-50/50 dark:border-white/5 dark:bg-ink-900/40">
-      <div className="container grid gap-10 py-14 md:grid-cols-[1.4fr_1fr_1fr]">
+      <div className="container grid gap-10 py-14 md:grid-cols-[1.4fr_1fr_auto]">
         <div>
           <Logo />
           <p className="muted mt-4 max-w-sm text-sm">
@@ -135,13 +136,14 @@ function Footer() {
         </div>
         <div>
           <h3 className="text-sm font-bold">Get in touch</h3>
-          <ul className="mt-4 space-y-3 text-sm">
-            <li><a href={phoneHref(BRAND.phone)} className="muted inline-flex items-center gap-2 hover:text-ink-900 dark:hover:text-white"><Phone className="h-4 w-4" />{BRAND.phone}</a></li>
-            <li><a href={BRAND.telegram} target="_blank" rel="noreferrer" className="muted inline-flex items-center gap-2 hover:text-ink-900 dark:hover:text-white"><Send className="h-4 w-4" />{telegramHandle(BRAND.telegram)}</a></li>
-            {BRAND.instagram && <li><a href={instagramUrl(BRAND.instagram)} target="_blank" rel="noreferrer" className="muted inline-flex items-center gap-2 hover:text-ink-900 dark:hover:text-white"><Instagram className="h-4 w-4" />{instagramHandle(BRAND.instagram)}</a></li>}
-            <li><a href={mapLinks(BRAND).open} target="_blank" rel="noreferrer" className="muted inline-flex items-start gap-2 hover:text-ink-900 dark:hover:text-white"><MapPin className="mt-0.5 h-4 w-4 shrink-0" />{BRAND.address}</a></li>
-            <li><Link to="/contact#remove-result" className="inline-flex items-center gap-2 font-medium text-brand-600 hover:underline dark:text-brand-400"><ShieldCheck className="h-4 w-4" />Remove my result</Link></li>
-          </ul>
+          <div className="mt-5">
+            <SocialIcons
+              call={phoneHref(BRAND.phone)}
+              telegram={BRAND.telegram}
+              instagram={BRAND.instagram ? instagramUrl(BRAND.instagram) : undefined}
+              location={mapLinks(BRAND).open}
+            />
+          </div>
         </div>
       </div>
       <div className="border-t border-ink-100 dark:border-white/5">
