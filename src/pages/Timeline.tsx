@@ -13,8 +13,11 @@ import { Avatar, DemoBadge, DemoNotice } from '@/components/ui';
 export default function Timeline() {
   useSeo('Our journey', 'Key milestones and each year’s results.');
   const { students, status } = useStudents();
-  const TIMELINE = useSiteData().data.timeline;
-  const [active, setActive] = useState(TIMELINE[0]?.year ?? 0);
+  const { timeline } = useSiteData().data;
+  /** Newest year first */
+  const TIMELINE = useMemo(() => [...timeline].sort((a, b) => b.year - a.year), [timeline]);
+  const [seen, setActive] = useState(0);
+  const active = seen || TIMELINE[0]?.year;
   const listRef = useRef<HTMLOListElement>(null);
   const { scrollYProgress } = useScroll({ target: listRef, offset: ['start 70%', 'end 60%'] });
   const progress = useSpring(scrollYProgress, { stiffness: 120, damping: 30 });
@@ -37,12 +40,12 @@ export default function Timeline() {
     );
     document.querySelectorAll('[data-year]').forEach((el) => obs.observe(el));
     return () => obs.disconnect();
-  }, []);
+  }, [TIMELINE]);
 
   const jump = (y: number) => document.getElementById(`year-${y}`)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
 
   return (
-    <section className="container py-12 sm:py-16">
+    <section className="container overflow-x-clip py-12 sm:py-16">
       <header className="mx-auto max-w-2xl text-center">
         <h1 className="text-4xl font-extrabold sm:text-5xl">Our journey</h1>
       </header>

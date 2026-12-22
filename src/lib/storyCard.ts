@@ -2,7 +2,7 @@ import type { Student } from '@/types';
 import type { Brand } from '@/config/brand';
 import { LOGO } from '@/config/logo';
 import { EXAMS, formatScore } from './exams';
-import { initials, paletteFor } from './utils';
+import { AVATAR_BG, AVATAR_SHAPES, avatarKind } from './avatar';
 
 const W = 1080;
 const H = 1920;
@@ -83,7 +83,7 @@ export async function renderStoryCard(s: Student, BRAND: Brand): Promise<Blob> {
   ctx.font = '800 44px "Plus Jakarta Sans", Inter, sans-serif';
   ctx.fillText(BRAND.name.toUpperCase(), 196, 154);
 
-  // Photo / initials portrait
+  // Photo / silhouette portrait
   const cx = W / 2;
   const cy = 560;
   const r = 230;
@@ -103,21 +103,21 @@ export async function renderStoryCard(s: Student, BRAND: Brand): Promise<Blob> {
       ctx.drawImage(img, cx - (img.width * scale) / 2, cy - (img.height * scale) / 2, img.width * scale, img.height * scale);
       drewPhoto = true;
     } catch {
-      /* fall back to initials */
+      /* fall back to the silhouette */
     }
   }
   if (!drewPhoto) {
-    const [c1, c2] = paletteFor(s.fullName);
-    const pg = ctx.createLinearGradient(cx - r, cy - r, cx + r, cy + r);
-    pg.addColorStop(0, c1);
-    pg.addColorStop(1, c2);
+    const pg = ctx.createLinearGradient(0, cy - r, 0, cy + r);
+    pg.addColorStop(0, AVATAR_BG[0]);
+    pg.addColorStop(1, AVATAR_BG[1]);
     ctx.fillStyle = pg;
     ctx.fillRect(cx - r, cy - r, r * 2, r * 2);
-    ctx.fillStyle = '#fff';
-    ctx.font = '800 170px "Plus Jakarta Sans", Inter, sans-serif';
-    ctx.textAlign = 'center';
-    ctx.textBaseline = 'middle';
-    ctx.fillText(initials(s.fullName), cx, cy + 8);
+    ctx.translate(cx - r, cy - r);
+    ctx.scale((r * 2) / 100, (r * 2) / 100);
+    AVATAR_SHAPES[avatarKind(s.fullName)].forEach((p) => {
+      ctx.fillStyle = p.fill;
+      ctx.fill(new Path2D(p.d));
+    });
   }
   ctx.restore();
 
@@ -176,7 +176,7 @@ export async function renderStoryCard(s: Student, BRAND: Brand): Promise<Blob> {
   // Footer
   ctx.font = '500 32px Inter, sans-serif';
   ctx.fillStyle = 'rgba(255,255,255,0.75)';
-  ctx.fillText(`Teacher: ${s.teacher}`, cx, 1680);
+  if (s.teacher) ctx.fillText(`Teacher: ${s.teacher}`, cx, 1680);
   ctx.font = '700 36px Inter, sans-serif';
   ctx.fillStyle = '#fff';
   ctx.fillText('Every result is the start of a bigger dream.', cx, 1760);

@@ -39,7 +39,7 @@ export function FeaturedCard({ s }: { s: Student }) {
         </div>
         <div>
           <dt className="muted text-xs">Teacher</dt>
-          <dd className="truncate font-semibold">{s.teacher}</dd>
+          <dd className="truncate font-semibold">{s.teacher || '—'}</dd>
         </div>
       </dl>
       <Link to={`/students/${s.slug}`} className="mt-4 inline-flex items-center gap-1 text-sm font-semibold text-brand-600 hover:gap-2 transition-all dark:text-brand-400">
@@ -99,7 +99,7 @@ export function ResultCard({ s }: { s: Student }) {
       <div className="mt-5 flex flex-wrap items-center gap-x-4 gap-y-2 border-t border-ink-100 pt-4 text-xs text-ink-500 dark:border-white/5 dark:text-ink-400">
         <span className="inline-flex items-center gap-1"><CalendarDays className="h-3.5 w-3.5" />{s.achievementYear}</span>
         {s.studyDurationMonths !== null && <span className="inline-flex items-center gap-1"><Timer className="h-3.5 w-3.5" />{s.studyDurationMonths} mo</span>}
-        <span className="inline-flex min-w-0 items-center gap-1"><GraduationCap className="h-3.5 w-3.5 shrink-0" /><span className="truncate">{s.teacher}</span></span>
+        {s.teacher && <span className="inline-flex min-w-0 items-center gap-1"><GraduationCap className="h-3.5 w-3.5 shrink-0" /><span className="truncate">{s.teacher}</span></span>}
       </div>
       <div className="mt-3 flex flex-wrap gap-1.5">
         <VerifiedBadge verified={s.isVerified} />

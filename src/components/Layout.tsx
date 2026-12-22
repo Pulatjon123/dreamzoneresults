@@ -13,9 +13,8 @@ import { BookLessonButton } from './BookLesson';
 import { SocialIcons } from './ui/social-icon';
 
 export const NAV = [
-  { to: '/', label: 'Home', end: true },
   { to: '/results', label: 'Results' },
-  { to: '/thanks', label: 'Thanks' },
+  { to: '/testimonials', label: 'Testimonials' },
   { to: '/timeline', label: 'Timeline' },
   { to: '/statistics', label: 'Statistics' },
   { to: '/contact', label: 'Contact' },
@@ -68,7 +67,7 @@ function Header() {
         <Logo />
         <nav className="hidden items-center gap-1 lg:flex" aria-label="Main menu">
           {NAV.map((n) => (
-            <NavLink key={n.to} to={n.to} end={n.end}
+            <NavLink key={n.to} to={n.to}
               className={({ isActive }) => cn('relative rounded-lg px-3 py-2 text-sm font-medium transition', isActive ? 'text-ink-900 dark:text-white' : 'text-ink-500 hover:text-ink-900 dark:text-ink-400 dark:hover:text-white')}>
               {({ isActive }) => (
                 <>
@@ -94,7 +93,7 @@ function Header() {
             <div className="container flex flex-col gap-1 py-4">
               {NAV.map((n, i) => (
                 <motion.div key={n.to} initial={{ opacity: 0, x: -8 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: i * 0.03 }}>
-                  <NavLink to={n.to} end={n.end} className={({ isActive }) => cn('block rounded-xl px-4 py-3.5 text-lg font-semibold', isActive ? 'bg-brand-50 text-brand-700 dark:bg-brand-500/10 dark:text-brand-300' : 'text-ink-700 dark:text-ink-200')}>
+                  <NavLink to={n.to} className={({ isActive }) => cn('block rounded-xl px-4 py-3.5 text-lg font-semibold', isActive ? 'bg-brand-50 text-brand-700 dark:bg-brand-500/10 dark:text-brand-300' : 'text-ink-700 dark:text-ink-200')}>
                     {n.label}
                   </NavLink>
                 </motion.div>

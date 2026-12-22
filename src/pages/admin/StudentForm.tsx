@@ -148,7 +148,7 @@ export function StudentForm({ open, initial, onClose }: { open: boolean; initial
       </>}>
       <form id="student-form" onSubmit={submit} noValidate className="grid gap-6 md:grid-cols-[200px_1fr]">
         <div className="grid grid-cols-2 content-start gap-4 md:grid-cols-1 md:gap-5">
-          <ImageInput label="Photo" value={f.photo} onChange={(v) => set('photo', v)} maxSize={480} hint="If empty, initials are shown" />
+          <ImageInput label="Photo" value={f.photo} onChange={(v) => set('photo', v)} maxSize={480} hint="If empty, a formal avatar is shown" />
           <ImageInput label="Certificate" value={f.certificateImage} onChange={(v) => set('certificateImage', v)} maxSize={1400} aspect="aspect-[4/3]" hint="Cover passport/TRF numbers before uploading" />
         </div>
 

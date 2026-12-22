@@ -101,7 +101,7 @@ export function ThanksMarquee({ thanks }: { thanks: ThanksWithStudent[] }) {
 export function ThanksCount({ n }: { n: number }) {
   return (
     <span className="inline-flex items-center gap-1.5 rounded-full bg-rose-50 px-3 py-1 text-sm font-semibold text-rose-600 dark:bg-rose-400/10 dark:text-rose-300">
-      <Heart className="h-4 w-4 fill-current" aria-hidden /> {n} thank-you {n === 1 ? 'message' : 'messages'}
+      <Heart className="h-4 w-4 fill-current" aria-hidden /> {n} {n === 1 ? 'testimonial' : 'testimonials'}
     </span>
   );
 }

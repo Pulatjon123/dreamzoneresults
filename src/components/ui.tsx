@@ -1,10 +1,11 @@
 import { motion, useInView, animate } from 'framer-motion';
 import { BadgeCheck, Clock, FlaskConical, SearchX, AlertTriangle, RotateCw } from 'lucide-react';
-import { useEffect, useRef, useState, type ReactNode } from 'react';
-import { cn, initials, paletteFor } from '@/lib/utils';
+import { useEffect, useId, useRef, useState, type ReactNode } from 'react';
+import { AVATAR_BG, AVATAR_SHAPES, avatarKind } from '@/lib/avatar';
+import { cn } from '@/lib/utils';
 
 export function Avatar({ name, photo, size = 56, className, rounded = 'rounded-2xl' }: { name: string; photo: string | null; size?: number; className?: string; rounded?: string }) {
-  const [c1, c2] = paletteFor(name);
+  const bg = `av-${useId().replace(/:/g, '')}`;
   const [failed, setFailed] = useState(false);
   if (photo && !failed) {
     return (
@@ -22,14 +23,16 @@ export function Avatar({ name, photo, size = 56, className, rounded = 'rounded-2
     );
   }
   return (
-    <div
-      role="img"
-      aria-label={`${name} — portrait`}
-      className={cn('grid shrink-0 place-items-center font-display font-bold text-white', rounded, className)}
-      style={{ width: size, height: size, background: `linear-gradient(135deg, ${c1}, ${c2})`, fontSize: size * 0.36 }}
-    >
-      {initials(name)}
-    </div>
+    <svg viewBox="0 0 100 100" width={size} height={size} role="img" aria-label={`${name} — portrait`} className={cn('shrink-0', rounded, className)}>
+      <defs>
+        <linearGradient id={bg} x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stopColor={AVATAR_BG[0]} />
+          <stop offset="1" stopColor={AVATAR_BG[1]} />
+        </linearGradient>
+      </defs>
+      <rect width="100" height="100" fill={`url(#${bg})`} />
+      {AVATAR_SHAPES[avatarKind(name)].map((p) => <path key={p.d} d={p.d} fill={p.fill} />)}
+    </svg>
   );
 }
 

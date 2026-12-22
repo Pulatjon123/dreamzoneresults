@@ -179,7 +179,7 @@ export default function Home() {
           {status === 'error' ? (
             <ErrorState message={error} onRetry={reload} />
           ) : (
-            <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
               {status === 'loading'
                 ? Array.from({ length: 6 }).map((_, i) => <CardSkeleton key={i} />)
                 : top.map((s, i) => (
@@ -192,14 +192,14 @@ export default function Home() {
         </div>
       </section>
 
-      {/* THANK-YOU WALL — kept separate from the results */}
+      {/* TESTIMONIALS — kept separate from the results */}
       {thanks.length > 0 && (
         <section className="section overflow-hidden bg-ink-50/60 dark:bg-ink-900/40">
           <div className="container">
             <SectionHeading
               center
               eyebrow="In their own words"
-              title="Thank-you wall"
+              title="Testimonials"
               subtitle="What students wrote to their teachers the day their results came out."
             />
           </div>
@@ -207,8 +207,8 @@ export default function Home() {
             <ThanksMarquee thanks={thanks} />
           </Reveal>
           <div className="container mt-8 text-center">
-            <Link to="/thanks" className="btn-secondary">
-              Read all {thanks.length} messages <ArrowRight className="h-4 w-4" />
+            <Link to="/testimonials" className="btn-secondary">
+              Read all {thanks.length} testimonials <ArrowRight className="h-4 w-4" />
             </Link>
           </div>
         </section>

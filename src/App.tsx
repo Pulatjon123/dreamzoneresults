@@ -1,5 +1,5 @@
 import { lazy, Suspense } from 'react';
-import { Route, Routes } from 'react-router-dom';
+import { Navigate, Route, Routes } from 'react-router-dom';
 import { Loader2 } from 'lucide-react';
 import { Layout } from '@/components/Layout';
 import { PageErrorBoundary } from '@/components/PageErrorBoundary';
@@ -32,7 +32,8 @@ export default function App() {
             <Route index element={<Home />} />
             <Route path="results" element={<Results />} />
             <Route path="students/:slug" element={<StudentProfile />} />
-            <Route path="thanks" element={<Thanks />} />
+            <Route path="testimonials" element={<Thanks />} />
+            <Route path="thanks" element={<Navigate to="/testimonials" replace />} />
             <Route path="timeline" element={<Timeline />} />
             <Route path="statistics" element={<Stats />} />
             <Route path="contact" element={<Contact />} />

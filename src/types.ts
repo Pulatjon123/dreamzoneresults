@@ -8,7 +8,7 @@ export interface Student {
   id: string;
   slug: string;
   fullName: string;
-  /** Photo URL. Null → an initials portrait is rendered. */
+  /** Photo URL. Null → a formal silhouette is rendered (lib/avatar.ts). */
   photo: string | null;
   examType: ExamType;
   /** Null when the starting score was never published. */

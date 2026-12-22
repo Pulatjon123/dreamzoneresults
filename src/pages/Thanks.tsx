@@ -9,7 +9,7 @@ import { cn, teachersOf } from '@/lib/utils';
 const PAGE = 24;
 
 export default function Thanks() {
-  useSeo('Thank-you wall', 'Messages our students sent their teachers when their results came out.');
+  useSeo('Testimonials', 'Messages our students sent their teachers when their results came out.');
   const { thanks, loading } = useThanks();
   const [q, setQ] = useState('');
   const [teacher, setTeacher] = useState('');
@@ -29,7 +29,7 @@ export default function Thanks() {
     <section className="container py-12 sm:py-16">
       <header className="max-w-3xl">
         <span className="eyebrow">In their own words</span>
-        <h1 className="mt-4 text-4xl font-extrabold sm:text-5xl">Thank-you wall</h1>
+        <h1 className="mt-4 text-4xl font-extrabold sm:text-5xl">Testimonials</h1>
         <p className="muted mt-3 text-lg">
           Messages students sent their teachers the day their results came out. They were written in Uzbek and are shown here in English; open any card to read the original.
         </p>
@@ -56,7 +56,7 @@ export default function Thanks() {
           {Array.from({ length: 6 }).map((_, i) => <div key={i} className="skeleton mb-4 h-56 break-inside-avoid rounded-3xl" />)}
         </div>
       ) : filtered.length === 0 ? (
-        <p className="muted mt-12 text-center">{thanks.length ? 'No messages match your search.' : 'Thank-you messages will appear here soon.'}</p>
+        <p className="muted mt-12 text-center">{thanks.length ? 'No testimonials match your search.' : 'Testimonials will appear here soon.'}</p>
       ) : (
         <>
           <div className="mt-8 columns-1 gap-4 sm:columns-2 lg:columns-3">
