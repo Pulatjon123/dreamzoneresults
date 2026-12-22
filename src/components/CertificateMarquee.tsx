@@ -14,7 +14,7 @@ const ZOOM = 2.6;
 /** A 480px copy of each picture in public/certificates; pictures uploaded in the admin panel have none. */
 const smallCopy = (src: string) => (/^\/certificates\/[^/]+\.jpg$/.test(src) ? src.replace('/certificates/', '/certificates/small/') : src);
 
-type Lens = { src: string; x: number; y: number; bgW: number; bgH: number; bgX: number; bgY: number };
+type Lens = { src: string; small: string; x: number; y: number; bgW: number; bgH: number; bgX: number; bgY: number };
 
 /** Highest certificate-backed results first; ties → most recent. */
 export function topCertificates(list: Student[], n = ROWS * PER_ROW) {
@@ -56,6 +56,7 @@ export function CertificateMarquee({ students }: { students: Student[] }) {
     const bgH = r.height * ZOOM;
     setLens({
       src: img.dataset.full!,
+      small: img.currentSrc || img.src,
       x: e.clientX,
       y: e.clientY,
       bgW,
@@ -120,7 +121,7 @@ export function CertificateMarquee({ students }: { students: Student[] }) {
         );
       })}
 
-      {opened && <CertificateViewer student={opened} onClose={closeViewer} />}
+      {opened && <CertificateViewer student={opened} preview={smallCopy(opened.certificateImage!)} onClose={closeViewer} />}
 
       {lens &&
         createPortal(
@@ -132,7 +133,8 @@ export function CertificateMarquee({ students }: { students: Student[] }) {
               height: LENS,
               left: lens.x - LENS / 2,
               top: lens.y - LENS / 2,
-              backgroundImage: `url("${lens.src}")`,
+              // The small copy is already on screen, so it fills the lens until the sharp picture arrives.
+              backgroundImage: `url("${lens.src}"), url("${lens.small}")`,
               backgroundRepeat: 'no-repeat',
               backgroundSize: `${lens.bgW}px ${lens.bgH}px`,
               backgroundPosition: `${lens.bgX}px ${lens.bgY}px`,

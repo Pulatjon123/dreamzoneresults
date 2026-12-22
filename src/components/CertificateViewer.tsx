@@ -8,9 +8,10 @@ import { formatScore } from '@/lib/exams';
 import { cn } from '@/lib/utils';
 
 /** Full-screen certificate for touch screens. A tap on the picture zooms in on that spot; drag to move around. */
-export function CertificateViewer({ student: s, onClose }: { student: Student; onClose: () => void }) {
+export function CertificateViewer({ student: s, preview, onClose }: { student: Student; /** Already loaded smaller picture, shown until the sharp one arrives. */ preview: string; onClose: () => void }) {
   const { t } = useI18n();
   const [zoomed, setZoomed] = useState(false);
+  const [src, setSrc] = useState(preview);
   const area = useRef<HTMLDivElement>(null);
   const closeRef = useRef<HTMLButtonElement>(null);
   const spot = useRef({ x: 0.5, y: 0.5 });
@@ -27,6 +28,13 @@ export function CertificateViewer({ student: s, onClose }: { student: Student; o
       prev?.focus?.({ preventScroll: true });
     };
   }, [onClose]);
+
+  useEffect(() => {
+    const full = new Image();
+    full.onload = () => setSrc(full.src);
+    full.src = s.certificateImage!;
+    return () => { full.onload = null; };
+  }, [s.certificateImage]);
 
   // Keep the tapped spot in the middle of the screen after zooming in.
   useEffect(() => {
@@ -52,7 +60,7 @@ export function CertificateViewer({ student: s, onClose }: { student: Student; o
       </div>
       <div ref={area} className="flex min-h-0 flex-1 overflow-auto overscroll-contain">
         <img
-          src={s.certificateImage!}
+          src={src}
           alt={t('{name}: {score} certificate (personal details blurred)', { name: s.fullName, score: `${s.examType} ${score}` })}
           onClick={(e) => {
             const r = e.currentTarget.getBoundingClientRect();
