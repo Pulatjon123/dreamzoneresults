@@ -11,7 +11,7 @@ import { cn } from '@/lib/utils';
 import { Avatar, DemoBadge, DemoNotice } from '@/components/ui';
 
 export default function Timeline() {
-  useSeo('Our journey', 'From 2023 to today: key milestones and each year’s results.');
+  useSeo('Our journey', 'Key milestones and each year’s results.');
   const { students, status } = useStudents();
   const TIMELINE = useSiteData().data.timeline;
   const [active, setActive] = useState(TIMELINE[0]?.year ?? 0);
@@ -44,9 +44,7 @@ export default function Timeline() {
   return (
     <section className="container py-12 sm:py-16">
       <header className="mx-auto max-w-2xl text-center">
-        <span className="eyebrow">2023 — today</span>
-        <h1 className="mt-4 text-4xl font-extrabold sm:text-5xl">Our journey</h1>
-        <p className="muted mt-3 text-lg">Every year is a new stage with new results. Result counts are calculated automatically from the student records.</p>
+        <h1 className="text-4xl font-extrabold sm:text-5xl">Our journey</h1>
       </header>
       {TIMELINE.some((t) => t.isDemo) && (
         <DemoNotice className="mx-auto mt-8 max-w-3xl">The centre’s milestones are samples. They will be replaced with the real history.</DemoNotice>

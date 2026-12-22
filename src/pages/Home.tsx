@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import { ArrowRight, Award, BadgeCheck, CalendarRange, Sparkles, Star, TrendingUp, Users } from 'lucide-react';
+import { ArrowRight, Award, BadgeCheck, CalendarRange, Star, TrendingUp, Users } from 'lucide-react';
 import { useMemo } from 'react';
 import { useStudents } from '@/data/StudentsContext';
 import { useBrand } from '@/data/store';
@@ -95,7 +95,7 @@ function HeroVisual({ top }: { top: Student[] }) {
 
 export default function Home() {
   const BRAND = useBrand();
-  useSeo('Wall of Fame', 'See the real results our students have achieved since 2023.');
+  useSeo('Wall of Fame', 'See the real results our students have achieved.');
   const { students, status, error, reload } = useStudents();
   const stats = useMemo(() => headlineStats(students), [students]);
   const top = useMemo(() => featured(students, 6), [students]);
@@ -106,7 +106,7 @@ export default function Home() {
     { icon: Users, label: 'Successful students', value: stats.total, decimals: 0, suffix: '' },
     { icon: TrendingUp, label: 'Average IELTS score', value: stats.avgIelts, decimals: 1, suffix: '' },
     { icon: Award, label: 'Highest IELTS', value: stats.highestIelts, decimals: 1, suffix: '' },
-    { icon: CalendarRange, label: 'Years of experience since 2023', value: stats.years, decimals: 0, suffix: '+ yrs' },
+    { icon: CalendarRange, label: 'Years of experience', value: stats.years, decimals: 0, suffix: '+ yrs' },
   ];
 
   return (
@@ -117,24 +117,19 @@ export default function Home() {
         <div className="container relative grid items-center gap-12 py-14 sm:py-20 lg:grid-cols-[1.1fr_1fr] lg:py-24">
           <div>
             <motion.span initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} className="eyebrow">
-              <Sparkles className="h-3.5 w-3.5" /> Since {BRAND.foundedYear} · {BRAND.city}
+              Since {BRAND.foundedYear} · {BRAND.city}
             </motion.span>
             <motion.h1 initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.05, duration: 0.6 }}
               className="mt-6 text-[2.5rem] font-extrabold leading-[1.05] sm:text-6xl lg:text-[4.1rem]">
               Every result is the start of a <span className="bg-gradient-to-r from-brand-600 to-brand-400 bg-clip-text text-transparent">bigger dream</span>.
             </motion.h1>
             <motion.p initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.12, duration: 0.6 }} className="muted mt-6 max-w-xl text-lg">
-              See the real results our students have achieved since 2023.
+              See the real results our students have achieved.
             </motion.p>
             <motion.div initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.2, duration: 0.6 }} className="mt-8 flex flex-col gap-3 sm:flex-row">
               <BookLessonButton className="px-6 py-4 text-base">Book a free lesson <ArrowRight className="h-4 w-4" /></BookLessonButton>
               <Link to="/results" className="btn-secondary px-6 py-4 text-base">See the results</Link>
             </motion.div>
-            <motion.ul initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.35 }} className="muted mt-8 flex flex-wrap gap-x-6 gap-y-2 text-sm">
-              <li className="inline-flex items-center gap-1.5"><BadgeCheck className="h-4 w-4 text-emerald-500" />Checked against certificates</li>
-              <li className="inline-flex items-center gap-1.5"><BadgeCheck className="h-4 w-4 text-emerald-500" />Only with consent</li>
-              <li className="inline-flex items-center gap-1.5"><BadgeCheck className="h-4 w-4 text-emerald-500" />Open statistics</li>
-            </motion.ul>
           </div>
           {status === 'ready' ? <HeroVisual top={top} /> : <div className="skeleton mx-auto aspect-square w-full max-w-[460px] rounded-[2.5rem]" />}
         </div>
@@ -157,7 +152,7 @@ export default function Home() {
           ))}
         </div>
         <p className="muted mt-3 text-right text-xs">
-          <Link to="/statistics" className="hover:underline">Full, transparent statistics →</Link>
+          <Link to="/statistics" className="hover:underline">Full statistics →</Link>
         </p>
       </section>
 
@@ -165,8 +160,7 @@ export default function Home() {
       {status === 'ready' && students.some((s) => s.certificateImage) && (
         <section className="section overflow-hidden">
           <div className="container">
-            <SectionHeading center eyebrow="Certificates" title="Our results"
-              subtitle="Our 30 highest IELTS results, each with its original certificate. Hover over a certificate to zoom in; click to open the student's page." />
+            <SectionHeading center eyebrow="Certificates" title="Our results" />
           </div>
           <Reveal>
             <CertificateMarquee students={students} />
@@ -180,7 +174,7 @@ export default function Home() {
       {/* FEATURED */}
       <section className="section">
         <div className="container">
-          <SectionHeading eyebrow="Featured" title="Top results" subtitle="The highest verified results, relative to each exam’s scale."
+          <SectionHeading eyebrow="Featured" title="Top results"
             action={<Link to="/results" className="btn-secondary self-start sm:self-auto">All results <ArrowRight className="h-4 w-4" /></Link>} />
           {status === 'error' ? (
             <ErrorState message={error} onRetry={reload} />
@@ -206,7 +200,7 @@ export default function Home() {
               center
               eyebrow="In their own words"
               title="Thank-you wall"
-              subtitle="What students wrote to their teachers the day their results came out. Translated from Uzbek."
+              subtitle="What students wrote to their teachers the day their results came out."
             />
           </div>
           <Reveal>
@@ -230,9 +224,6 @@ export default function Home() {
               <div>
                 <h2 className="text-3xl font-extrabold text-white sm:text-5xl">Make the next result yours.</h2>
                 <p className="mt-4 max-w-md text-lg text-brand-50/90">Book a free trial lesson: we’ll assess your level and build a personal plan.</p>
-                <Link to="/find-similar" className="mt-6 inline-flex items-center gap-1.5 font-semibold text-white underline-offset-4 hover:underline">
-                  First, find a student like you <ArrowRight className="h-4 w-4" />
-                </Link>
               </div>
               <div className="rounded-2xl bg-white p-6 text-ink-900 dark:bg-ink-850 dark:text-white sm:p-8">
                 <BookLessonCard />

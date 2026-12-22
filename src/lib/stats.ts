@@ -1,5 +1,5 @@
 import type { ExamType, Student } from '@/types';
-import { EXAM_TYPES, EXAMS, normalize } from './exams';
+import { EXAMS, normalize } from './exams';
 import { round1, teachersOf } from './utils';
 
 /** Every number on the site is derived here from the (public) dataset — nothing is hardcoded. */
@@ -62,10 +62,6 @@ export function ieltsDistribution(list: Student[]) {
   const bands = [4, 4.5, 5, 5.5, 6, 6.5, 7, 7.5, 8, 8.5, 9];
   const ielts = byExam(list, 'IELTS');
   return bands.map((b) => ({ band: b.toFixed(1), count: ielts.filter((s) => s.finalScore === b).length }));
-}
-
-export function examDistribution(list: Student[]) {
-  return EXAM_TYPES.map((e) => ({ exam: EXAMS[e].label, key: e, count: byExam(list, e).length })).filter((d) => d.count > 0);
 }
 
 export function teacherStats(list: Student[]) {

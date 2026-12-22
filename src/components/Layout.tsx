@@ -16,7 +16,6 @@ export const NAV = [
   { to: '/', label: 'Home', end: true },
   { to: '/results', label: 'Results' },
   { to: '/thanks', label: 'Thanks' },
-  { to: '/find-similar', label: 'Find similar' },
   { to: '/timeline', label: 'Timeline' },
   { to: '/statistics', label: 'Statistics' },
   { to: '/contact', label: 'Contact' },
@@ -29,7 +28,6 @@ export function Logo({ className }: { className?: string }) {
       <LogoMark size={40} className="shrink-0 drop-shadow-[0_6px_14px_rgba(10,116,209,.35)]" />
       <span className="leading-tight">
         <span className="block font-display text-base font-extrabold uppercase tracking-wide text-ink-900 dark:text-white">{BRAND.name}</span>
-        <span className="block text-[11px] font-medium text-ink-500 dark:text-ink-400">{BRAND.tagline}</span>
       </span>
     </Link>
   );
@@ -119,9 +117,6 @@ function Footer() {
       <div className="container grid gap-10 py-14 md:grid-cols-[1.4fr_1fr_auto]">
         <div>
           <Logo />
-          <p className="muted mt-4 max-w-sm text-sm">
-            IELTS, SAT, Mathematics and General English preparation in {BRAND.city} since {BRAND.foundedYear}. We only publish verified results, with the student’s consent.
-          </p>
           {demoCount > 0 && (
             <div className="mt-5 flex items-start gap-2 rounded-xl border border-amber-200 bg-amber-50 px-3 py-2 text-xs text-amber-800 dark:border-amber-400/20 dark:bg-amber-400/10 dark:text-amber-200">
               <FlaskConical className="mt-0.5 h-3.5 w-3.5 shrink-0" /> {demoCount === students.length ? 'Prototype: all students and results are sample (DEMO) data.' : `${demoCount} sample (DEMO) records are still shown.`}

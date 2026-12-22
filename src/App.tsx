@@ -7,7 +7,6 @@ import Home from '@/pages/Home';
 
 const Results = lazy(() => import('@/pages/Results'));
 const StudentProfile = lazy(() => import('@/pages/StudentProfile'));
-const Match = lazy(() => import('@/pages/Match'));
 const Timeline = lazy(() => import('@/pages/Timeline'));
 const Stats = lazy(() => import('@/pages/Stats'));
 const Contact = lazy(() => import('@/pages/Contact'));
@@ -33,7 +32,6 @@ export default function App() {
             <Route index element={<Home />} />
             <Route path="results" element={<Results />} />
             <Route path="students/:slug" element={<StudentProfile />} />
-            <Route path="find-similar" element={<Match />} />
             <Route path="thanks" element={<Thanks />} />
             <Route path="timeline" element={<Timeline />} />
             <Route path="statistics" element={<Stats />} />

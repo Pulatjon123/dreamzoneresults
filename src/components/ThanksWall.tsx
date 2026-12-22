@@ -61,7 +61,6 @@ export function ThanksCard({ t, compact = false, className }: { t: ThanksWithStu
         </div>
         {t.isDemo && <DemoBadge />}
       </figcaption>
-      {translated && <div className="mt-2 text-[11px] text-ink-400">Translated from {langName(t.originalLanguage)}</div>}
     </figure>
   );
 }

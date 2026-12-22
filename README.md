@@ -18,9 +18,8 @@ npm run build    # typecheck + production build → dist/
 | `/` | Home — hero, live counters, featured 6, testimonials, registration CTA |
 | `/results` | Wall of Fame — search, year / exam / score-range / teacher filters, sort, load-more (state kept in the URL) |
 | `/students/:slug` | Student profile — score comparison, story, certificate, video, lead form, 1080×1920 story-card PNG |
-| `/find-similar` | "Menga o‘xshash o‘quvchini top" — IELTS matching tool |
-| `/timeline` | Timeline 2023 → today, counts computed from data |
-| `/statistics` | Transparent statistics dashboard (all computed from the dataset) |
+| `/timeline` | Timeline, counts computed from data |
+| `/statistics` | Statistics dashboard (all computed from the dataset) |
 | `/contact` | Contact, map and lesson booking |
 | `/admin` | Admin panel (bottom-right "Admin" button): students, teachers, timeline, form inbox, settings, backup |
 
@@ -34,7 +33,6 @@ src/data/store.tsx           ← site data store used by pages + admin (browser 
 src/data/repository.ts      ← interfaces for the future database adapter
 src/pages/admin/            ← admin panel
 src/lib/stats.ts            ← every statistic on the site
-src/lib/matching.ts         ← "find a student like me" algorithm
 src/lib/storyCard.ts        ← canvas story-card generator
 src/lib/leads.ts            ← form submission boundary (currently simulated — nothing is sent)
 supabase/schema.sql         ← proposed tables + row-level security for the real backend

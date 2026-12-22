@@ -23,7 +23,7 @@ export function StudentComment({ t, name }: { t: Thanks; name: string }) {
           </figure>
         )}
         <figure lang="en" className="rounded-2xl bg-brand-50/70 p-5 dark:bg-brand-400/10">
-          <figcaption className="text-xs font-bold uppercase tracking-wider text-brand-700 dark:text-brand-300">English{uz && ' · translated'}</figcaption>
+          <figcaption className="text-xs font-bold uppercase tracking-wider text-brand-700 dark:text-brand-300">English</figcaption>
           <blockquote className="mt-2 whitespace-pre-line text-[15px] leading-relaxed text-ink-800 dark:text-ink-100">“{t.textEn}”</blockquote>
         </figure>
       </div>

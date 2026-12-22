@@ -1,11 +1,12 @@
 import { useMemo, type ReactNode } from 'react';
 import { Bar, BarChart, CartesianGrid, Line, LineChart, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts';
-import { Award, BadgeCheck, Gauge, Info, Timer, TrendingUp, Users } from 'lucide-react';
+import { Award, Gauge, Timer, TrendingUp, Users } from 'lucide-react';
 import { useStudents } from '@/data/StudentsContext';
 import { useSeo } from '@/hooks/useSeo';
 import { useTheme } from '@/hooks/useTheme';
-import { examDistribution, headlineStats, ieltsDistribution, perYear, teacherStats } from '@/lib/stats';
+import { headlineStats, ieltsDistribution, perYear } from '@/lib/stats';
 import { Counter, DemoNotice, ErrorState, Reveal } from '@/components/ui';
+import { cn } from '@/lib/utils';
 
 /** Single-series charts only → one brand hue; text always in text inks. */
 function useChartTheme() {
@@ -30,9 +31,9 @@ function ChartTooltip({ active, payload, label, unit, labelPrefix = '' }: { acti
   );
 }
 
-function ChartCard({ title, subtitle, children, table }: { title: string; subtitle?: string; children: ReactNode; table: { head: [string, string]; rows: Array<[string, string | number]> } }) {
+function ChartCard({ title, subtitle, children, table, className }: { className?: string; title: string; subtitle?: string; children: ReactNode; table: { head: [string, string]; rows: Array<[string, string | number]> } }) {
   return (
-    <Reveal className="h-full">
+    <Reveal className={cn('h-full', className)}>
       <figure className="card flex h-full flex-col p-5 sm:p-6">
         <figcaption>
           <h2 className="text-base font-bold">{title}</h2>
@@ -53,17 +54,13 @@ function ChartCard({ title, subtitle, children, table }: { title: string; subtit
 }
 
 export default function Stats() {
-  useSeo('Statistics', 'Transparent statistics calculated automatically from student records.');
-  const { students, totalRecords, status, error, reload } = useStudents();
+  useSeo('Statistics', 'Statistics calculated automatically from student records.');
+  const { students, status, error, reload } = useStudents();
   const c = useChartTheme();
 
   const h = useMemo(() => headlineStats(students), [students]);
   const years = useMemo(() => perYear(students), [students]);
   const dist = useMemo(() => ieltsDistribution(students), [students]);
-  const exams = useMemo(() => examDistribution(students), [students]);
-  const teachers = useMemo(() => teacherStats(students), [students]);
-  const hidden = totalRecords - students.length;
-  const below65 = students.filter((s) => s.examType === 'IELTS' && s.finalScore < 6.5).length;
 
   if (status === 'error') return <div className="container py-16"><ErrorState message={error} onRetry={reload} /></div>;
   const ready = status === 'ready';
@@ -82,7 +79,7 @@ export default function Stats() {
     <section className="container py-12 sm:py-16">
       <header className="max-w-3xl">
         <span className="eyebrow">Impact</span>
-        <h1 className="mt-4 text-4xl font-extrabold sm:text-5xl">Transparent statistics</h1>
+        <h1 className="mt-4 text-4xl font-extrabold sm:text-5xl">Statistics</h1>
         <p className="muted mt-3 text-lg">Every number is calculated automatically from the student records — not just top scores, but averages, medians and lower results too.</p>
       </header>
       {students.some((s) => s.isDemo) && <DemoNotice className="mt-6">These statistics are calculated from {students.length} sample records. The charts update automatically when real data is added.</DemoNotice>}
@@ -98,12 +95,6 @@ export default function Stats() {
             {t.note && <div className="mt-1 text-[11px] leading-snug text-ink-400">{t.note}</div>}
           </div>
         ))}
-      </div>
-
-      <div className="mt-4 grid gap-3 sm:grid-cols-3">
-        <div className="flex items-start gap-3 rounded-2xl border border-ink-100 p-4 text-sm dark:border-white/10"><BadgeCheck className="mt-0.5 h-4 w-4 shrink-0 text-emerald-500" /><span><strong>{h.verified}</strong> of {h.total} results are checked against certificates.</span></div>
-        <div className="flex items-start gap-3 rounded-2xl border border-ink-100 p-4 text-sm dark:border-white/10"><Info className="mt-0.5 h-4 w-4 shrink-0 text-brand-600" /><span><strong>{below65}</strong> IELTS results are below 6.5 — they are included too.</span></div>
-        <div className="flex items-start gap-3 rounded-2xl border border-ink-100 p-4 text-sm dark:border-white/10"><Info className="mt-0.5 h-4 w-4 shrink-0 text-brand-600" /><span><strong>{hidden}</strong> students without consent are left out of both the statistics and the website.</span></div>
       </div>
 
       {ready && (
@@ -133,7 +124,7 @@ export default function Stats() {
             </ResponsiveContainer>
           </ChartCard>
 
-          <ChartCard title="IELTS final score distribution" subtitle={`n = ${h.ieltsCount}`} table={{ head: ['Band', 'Students'], rows: dist.map((d) => [d.band, d.count]) }}>
+          <ChartCard className="lg:col-span-2" title="IELTS final score distribution" subtitle={`n = ${h.ieltsCount}`} table={{ head: ['Band', 'Students'], rows: dist.map((d) => [d.band, d.count]) }}>
             <ResponsiveContainer>
               <BarChart data={dist} margin={{ top: 4, right: 4, left: -24, bottom: 0 }} barCategoryGap={2}>
                 <CartesianGrid vertical={false} stroke={c.grid} />
@@ -144,64 +135,11 @@ export default function Stats() {
               </BarChart>
             </ResponsiveContainer>
           </ChartCard>
-
-          <ChartCard title="By exam type" subtitle="Number of published results" table={{ head: ['Exam', 'Results'], rows: exams.map((e) => [e.exam, e.count]) }}>
-            <ResponsiveContainer>
-              <BarChart data={exams} layout="vertical" margin={{ top: 0, right: 16, left: 8, bottom: 0 }}>
-                <CartesianGrid horizontal={false} stroke={c.grid} />
-                <XAxis type="number" allowDecimals={false} {...axis} />
-                <YAxis type="category" dataKey="exam" width={110} {...axis} />
-                <Tooltip cursor={{ fill: c.cursor }} content={<ChartTooltip unit="results" />} />
-                <Bar dataKey="count" fill={c.mark} radius={[0, 4, 4, 0]} maxBarSize={28} />
-              </BarChart>
-            </ResponsiveContainer>
-          </ChartCard>
         </div>
       )}
 
-      {/* Teachers */}
-      <Reveal>
-        <div className="card mt-4 overflow-hidden">
-          <div className="p-5 sm:p-6">
-            <h2 className="text-base font-bold">Results by teacher</h2>
-            <p className="muted mt-0.5 text-xs">“Average gain %” is the difference between starting and final score relative to the exam’s scale, so different exams can be compared.</p>
-          </div>
-          <div className="overflow-x-auto">
-            <table className="w-full min-w-[640px] text-left text-sm">
-              <thead className="border-y border-ink-100 bg-ink-50/60 text-xs uppercase tracking-wider text-ink-500 dark:border-white/5 dark:bg-white/[0.02] dark:text-ink-400">
-                <tr>
-                  <th className="px-5 py-3 font-semibold">Teacher</th>
-                  <th className="px-5 py-3 font-semibold">Subjects</th>
-                  <th className="px-5 py-3 text-right font-semibold">Students</th>
-                  <th className="px-5 py-3 text-right font-semibold">Avg. IELTS</th>
-                  <th className="px-5 py-3 text-right font-semibold">Avg. gain</th>
-                  <th className="px-5 py-3 text-right font-semibold">Avg. time</th>
-                </tr>
-              </thead>
-              <tbody>
-                {teachers.map((t) => (
-                  <tr key={t.name} className="border-b border-ink-100 last:border-0 dark:border-white/5">
-                    <td className="px-5 py-3.5 font-semibold">{t.name}</td>
-                    <td className="muted px-5 py-3.5">{t.exams}</td>
-                    <td className="px-5 py-3.5 text-right tabular-nums">{t.students}</td>
-                    <td className="px-5 py-3.5 text-right tabular-nums">{t.avgIeltsFinal ?? '—'}{t.avgIeltsGain !== null && <span className="muted ml-1 text-xs">(+{t.avgIeltsGain})</span>}</td>
-                    <td className="px-5 py-3.5 text-right tabular-nums">
-                      {t.avgGainPct === null ? <span className="muted">—</span> : <span className="inline-flex items-center gap-2">
-                        <span className="hidden h-1.5 w-16 overflow-hidden rounded-full bg-ink-100 dark:bg-white/10 sm:block"><span className="block h-full rounded-full bg-brand-600 dark:bg-brand-400" style={{ width: `${Math.min(100, t.avgGainPct * 2)}%` }} /></span>
-                        {t.avgGainPct}%
-                      </span>}
-                    </td>
-                    <td className="px-5 py-3.5 text-right tabular-nums">{t.avgMonths === null ? <span className="muted">—</span> : `${t.avgMonths} mo`}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-        </div>
-      </Reveal>
-
       <p className="muted mt-6 text-xs">
-        Method: only records with <code>hasConsent = true</code>. Averages are arithmetic means, rounded to one decimal. “Years of experience” = {new Date().getFullYear()} − 2023.
+        Method: only records with <code>hasConsent = true</code>. Averages are arithmetic means, rounded to one decimal.
       </p>
     </section>
   );
