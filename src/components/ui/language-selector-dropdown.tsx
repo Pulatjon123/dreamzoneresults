@@ -38,9 +38,9 @@ const FLAGS: Record<Lang, JSX.Element> = {
 };
 
 const LANGUAGES: Array<{ code: Lang; label: string; short: string }> = [
-  { code: 'en', label: 'English', short: 'EN' },
   { code: 'uz', label: 'O‘zbekcha', short: 'UZ' },
   { code: 'ru', label: 'Русский', short: 'RU' },
+  { code: 'en', label: 'English', short: 'EN' },
 ];
 
 const Flag = ({ code }: { code: Lang }) => (

@@ -20,13 +20,13 @@ const KEY = 'lang';
 const Ctx = createContext<I18n | null>(null);
 const fill = (s: string, vars?: Vars) => (vars ? s.replace(/\{(\w+)\}/g, (m, k: string) => String(vars[k] ?? m)) : s);
 
-/** English unless the visitor picked another language earlier. */
+/** Uzbek unless the visitor picked another language earlier. */
 function savedLang(): Lang {
   try {
     const v = localStorage.getItem(KEY);
-    return v === 'uz' || v === 'ru' ? v : 'en';
+    return v === 'en' || v === 'ru' ? v : 'uz';
   } catch {
-    return 'en';
+    return 'uz';
   }
 }
 
