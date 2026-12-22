@@ -51,7 +51,7 @@ export function FeaturedCard({ s }: { s: Student }) {
   );
 }
 
-/** Used on the Results / Wall of Fame grid. */
+/** Used on the Results grid. */
 export function ResultCard({ s }: { s: Student }) {
   const exam = EXAMS[s.examType];
   const pct = (v: number) => ((v - exam.min) / (exam.max - exam.min)) * 100;

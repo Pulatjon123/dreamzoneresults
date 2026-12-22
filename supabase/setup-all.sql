@@ -192,10 +192,10 @@ insert into public.timeline_years (year, title, milestones, is_demo) values
   (2023, 'The beginning', array['The centre opened in Karshi', 'First IELTS and General English groups', 'First mock exam day']::text[], true),
   (2024, 'A year of growth', array['Mathematics programme launched', 'Weekly Speaking club', 'Teaching team expanded']::text[], true),
   (2025, 'New programmes', array['SAT preparation course opened', 'Certificate-based result verification introduced', 'Intensive summer groups']::text[], true),
-  (2026, 'Wall of Fame', array['Open, verifiable results platform', 'Consent-based publishing policy', 'Online mock-test system']::text[], true)
+  (2026, 'Results website', array['Open, verifiable results platform', 'Consent-based publishing policy', 'Online mock-test system']::text[], true)
 on conflict (year) do nothing;
 
-update public.site_settings set brand = '{"name":"Dream Zone","tagline":"Wall of Fame","foundedYear":2023,"city":"Karshi","phone":"+998 95 150 16 66","telegram":"https://t.me/dreamzone_edu","instagram":"@dreamzone_edu","address":"Karshi, Pakhtazar neighbourhood","mapsUrl":"https://yandex.uz/maps/org/dream_zone_lc/79361281394/","mapsQuery":"Dream Zone, Pakhtazar, Karshi, Uzbekistan","workingHours":"Mon–Sat, 09:00–20:00"}'::jsonb where id = 1;
+update public.site_settings set brand = '{"name":"Dream Zone","foundedYear":2023,"city":"Karshi","phone":"+998 95 150 16 66","telegram":"https://t.me/dreamzone_edu","instagram":"@dreamzone_edu","address":"Karshi, Pakhtazar neighbourhood","mapsUrl":"https://yandex.uz/maps/org/dream_zone_lc/79361281394/","mapsQuery":"Dream Zone, Pakhtazar, Karshi, Uzbekistan","workingHours":"Mon–Sat, 09:00–20:00"}'::jsonb where id = 1;
 
 
 -- ===== 0004_thanks.sql =====

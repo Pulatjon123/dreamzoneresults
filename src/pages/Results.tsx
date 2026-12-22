@@ -16,7 +16,7 @@ type Sort = 'score' | 'newest' | 'oldest';
 const SORTS: Record<Sort, string> = { score: 'Highest score', newest: 'Newest', oldest: 'Oldest' };
 
 export default function Results() {
-  useSeo('Wall of Fame', 'Verified results of our students: search and filter by year, exam type and teacher.');
+  useSeo('Results', 'Verified results of our students: search and filter by year, exam type and teacher.');
   const { students, status, error, reload } = useStudents();
   const [params, setParams] = useSearchParams();
   const [visible, setVisible] = useState(PAGE);
@@ -117,8 +117,7 @@ export default function Results() {
   return (
     <section className="container py-12 sm:py-16">
       <header className="max-w-3xl">
-        <span className="eyebrow">Wall of Fame</span>
-        <h1 className="mt-4 text-4xl font-extrabold sm:text-5xl">Our students’ results</h1>
+        <h1 className="text-4xl font-extrabold sm:text-5xl">Our students’ results</h1>
         <p className="muted mt-3 text-lg">Every card shows the final score, teacher, and — where it was published — the starting score and study time. Not just the top results.</p>
       </header>
       {students.some((s) => s.isDemo) && <DemoNotice className="mt-6" />}

@@ -1,7 +1,6 @@
 /** Editable site settings. Defaults below; the admin panel (Settings) overrides them. */
 export interface Brand {
   name: string;
-  tagline: string;
   foundedYear: number;
   city: string;
   phone: string;
@@ -17,7 +16,6 @@ export interface Brand {
 
 export const DEFAULT_BRAND: Brand = {
   name: 'Dream Zone',
-  tagline: 'Wall of Fame',
   foundedYear: 2023,
   city: 'Karshi',
   phone: '+998 95 150 16 66',

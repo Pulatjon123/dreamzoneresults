@@ -25,7 +25,7 @@ export const TIMELINE: TimelineYear[] = [
   },
   {
     year: 2026,
-    title: 'Wall of Fame',
+    title: 'Results website',
     milestones: ['Open, verifiable results platform', 'Consent-based publishing policy', 'Online mock-test system'],
     isDemo: true,
   },

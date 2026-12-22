@@ -81,10 +81,7 @@ export async function renderStoryCard(s: Student, BRAND: Brand): Promise<Blob> {
   ctx.textAlign = 'left';
   ctx.textBaseline = 'middle';
   ctx.font = '800 44px "Plus Jakarta Sans", Inter, sans-serif';
-  ctx.fillText(BRAND.name.toUpperCase(), 196, 140);
-  ctx.font = '500 28px Inter, sans-serif';
-  ctx.fillStyle = 'rgba(255,255,255,0.65)';
-  ctx.fillText(BRAND.tagline, 196, 178);
+  ctx.fillText(BRAND.name.toUpperCase(), 196, 154);
 
   // Photo / initials portrait
   const cx = W / 2;

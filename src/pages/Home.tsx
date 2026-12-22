@@ -95,7 +95,7 @@ function HeroVisual({ top }: { top: Student[] }) {
 
 export default function Home() {
   const BRAND = useBrand();
-  useSeo('Wall of Fame', 'See the real results our students have achieved.');
+  useSeo('Student results', 'See the real results our students have achieved.');
   const { students, status, error, reload } = useStudents();
   const stats = useMemo(() => headlineStats(students), [students]);
   const top = useMemo(() => featured(students, 6), [students]);

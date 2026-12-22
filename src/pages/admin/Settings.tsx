@@ -69,7 +69,6 @@ export default function AdminSettings() {
         <form onSubmit={save} noValidate className="card grid gap-4 p-5 sm:grid-cols-2 sm:p-6">
           <h2 className="text-lg font-bold sm:col-span-2">Centre details</h2>
           {input('name', 'Centre name')}
-          {input('tagline', 'Tagline (on share images)')}
           {input('phone', 'Phone', 'Shown on the website and the “Call us” button', 'tel')}
           {input('telegram', 'Telegram link', 'https://t.me/…', 'url')}
           {input('instagram', 'Instagram', '@username or instagram.com link')}

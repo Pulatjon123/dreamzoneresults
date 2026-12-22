@@ -16,7 +16,7 @@ npm run build    # typecheck + production build → dist/
 | Route | Page |
 |---|---|
 | `/` | Home — hero, live counters, featured 6, testimonials, registration CTA |
-| `/results` | Wall of Fame — search, year / exam / score-range / teacher filters, sort, load-more (state kept in the URL) |
+| `/results` | Results — search, year / exam / score-range / teacher filters, sort, load-more (state kept in the URL) |
 | `/students/:slug` | Student profile — score comparison, story, certificate, video, lead form, 1080×1920 story-card PNG |
 | `/timeline` | Timeline, counts computed from data |
 | `/statistics` | Statistics dashboard (all computed from the dataset) |
