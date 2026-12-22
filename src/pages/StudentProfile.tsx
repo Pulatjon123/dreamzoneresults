@@ -4,7 +4,7 @@ import { Link, useParams } from 'react-router-dom';
 import { ArrowLeft, CalendarDays, FileBadge, GraduationCap, Loader2, PlayCircle, Share2, ShieldCheck, Timer, VideoOff } from 'lucide-react';
 import { useStudents } from '@/data/StudentsContext';
 import { useSeo } from '@/hooks/useSeo';
-import { EXAMS, formatScore } from '@/lib/exams';
+import { EXAMS, formatScore, formatScoreFull } from '@/lib/exams';
 import { compareByScore } from '@/lib/stats';
 import { formatDate, storyText, useI18n } from '@/i18n';
 import { Avatar, DemoBadge, DemoNotice, ErrorState, Reveal, VerifiedBadge } from '@/components/ui';
@@ -78,7 +78,7 @@ export default function StudentProfile() {
               <p className="muted mt-2 text-lg">
                 {name}:{' '}
                 {s.startingScore !== null && <><span className="font-semibold text-ink-700 dark:text-ink-200">{formatScore(s.examType, s.startingScore)}</span> →{' '}</>}
-                <span className="font-bold text-brand-600 dark:text-brand-400">{formatScore(s.examType, s.finalScore)}</span>
+                <span className="font-bold text-brand-600 dark:text-brand-400">{formatScoreFull(s.examType, s.finalScore)}</span>
                 {s.studyDurationMonths !== null && <> · {tr('in {n} months', { n: s.studyDurationMonths })}</>}
               </p>
             </Reveal>

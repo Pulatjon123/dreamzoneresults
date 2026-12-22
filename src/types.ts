@@ -1,4 +1,4 @@
-export type ExamType = 'IELTS' | 'SAT' | 'Mathematics' | 'General English';
+export type ExamType = 'IELTS' | 'CEFR' | 'SAT' | 'Mathematics' | 'General English';
 
 /**
  * One published achievement. Mirrors the future `students` table (see supabase/schema.sql).

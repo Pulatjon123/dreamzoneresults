@@ -99,9 +99,9 @@ export const MESSAGES = {
   '{name}: {score} certificate (personal details blurred)': ['{name}: {score} sertifikati (shaxsiy ma’lumotlar yashirilgan)', '{name}: сертификат {score} (личные данные скрыты)'],
 
   // Results
-  'Verified results of our students: search by name or filter by year, teacher and score.': [
-    'O‘quvchilarimizning tasdiqlangan natijalari: ism bo‘yicha qidiring yoki yil, ustoz va ball bo‘yicha saralang.',
-    'Подтверждённые результаты наших учеников: поиск по имени и фильтры по году, учителю и баллу.',
+  'Verified results of our students: search by name or filter by exam, year, teacher and score.': [
+    'O‘quvchilarimizning tasdiqlangan natijalari: ism bo‘yicha qidiring yoki imtihon, yil, ustoz va ball bo‘yicha saralang.',
+    'Подтверждённые результаты наших учеников: поиск по имени и фильтры по экзамену, году, учителю и баллу.',
   ],
   'Our students’ results': ['O‘quvchilarimiz natijalari', 'Результаты наших учеников'],
   'Every card shows the final score, teacher, and — where it was published — the starting score and study time. Not just the top results.': [
@@ -111,6 +111,7 @@ export const MESSAGES = {
   'Search by name': ['Ism bo‘yicha qidirish', 'Поиск по имени'],
   'Type a student’s name…': ['O‘quvchi ismini yozing…', 'Введите имя ученика…'],
   Score: ['Ball', 'Балл'],
+  'All exams': ['Barcha imtihonlar', 'Все экзамены'],
   'All years': ['Barcha yillar', 'Все годы'],
   'All teachers': ['Barcha ustozlar', 'Все учителя'],
   'All scores': ['Barcha ballar', 'Все баллы'],

@@ -106,6 +106,9 @@ const DATE = '(\\d{1,2}) ([A-Z][a-z]+) (\\d{4})';
 const SKILLS = '((?: \\([A-Za-z0-9., ]+\\)\\.?)*)';
 type Rule = [RegExp, (m: string[], uz: boolean, date: (i: number) => string) => string];
 const STORY_RULES: Rule[] = [
+  [new RegExp(`^CEFR \\(Multilevel\\) (B1|B2|C1), overall score (\\d+)\\.?${SKILLS}$`), (m, uz) => `CEFR (Multilevel): ${m[1]}, ${uz ? 'umumiy ball' : 'общий балл'} ${m[2]}${(m[3] ?? '').replace(/\.$/, '')}.`],
+  [new RegExp(`^An earlier CEFR result of (B1|B2|C1), overall score (\\d+), was announced on ${DATE}\\.$`), (m, uz, date) => (uz ? `Avvalgi CEFR natijasi (${m[1]}, ${m[2]} ball) ${date(3)}da e’lon qilingan.` : `Предыдущий результат CEFR (${m[1]}, балл ${m[2]}) объявлен ${date(3)}`)],
+  [new RegExp(`^Date of issue on the certificate: ${DATE}\\.$`), (_, uz, date) => (uz ? `Sertifikat berilgan sana: ${date(1)}.` : `Дата выдачи сертификата: ${date(1)}`)],
   [new RegExp(`^IELTS( Academic)? band (\\d\\.\\d)\\.?${SKILLS}$`), (m, uz) => `IELTS${m[1] ?? ''}: ${m[2]} ${uz ? 'ball' : 'балла'}${(m[3] ?? '').replace(/\.$/, '')}.`],
   [/^((?:[A-Z]\w+ )*Group(?: \d+)?) student\.$/, (m, uz) => (uz ? `${m[1]} o‘quvchisi.` : `Группа: ${m[1]}.`)],
   [new RegExp(`^Result announced on the Dream Zone Telegram channel on ${DATE}\\.$`), (_, uz, date) => (uz ? `Natija Dream Zone Telegram kanalida ${date(1)}da e’lon qilingan.` : `Результат объявлен в Telegram-канале Dream Zone ${date(1)}`)],

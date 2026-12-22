@@ -69,7 +69,7 @@ export function ResultCard({ s }: { s: Student }) {
               {s.fullName}
             </Link>
           </h3>
-          <p className="muted text-sm">{tx(exam.label)}</p>
+          <p className="muted text-sm">{s.examType === 'CEFR' ? `${exam.short} · ${s.finalScore}/${exam.max}` : tx(exam.label)}</p>
         </div>
         <ArrowUpRight className="h-5 w-5 text-ink-300 transition group-hover:text-brand-600 dark:group-hover:text-brand-400" aria-hidden />
       </div>

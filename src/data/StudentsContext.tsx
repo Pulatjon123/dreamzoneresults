@@ -11,3 +11,13 @@ export function useStudents() {
   const students = useMemo<Student[]>(() => data.students.filter((s) => s.hasConsent), [data.students]);
   return { students, totalRecords: students.length + hiddenCount, status, error, reload };
 }
+
+/**
+ * The same without CEFR. CEFR results are shown only in the Results section (and on their own pages),
+ * so the home page, statistics and timeline use this list.
+ */
+export function useMainStudents() {
+  const all = useStudents();
+  const students = useMemo(() => all.students.filter((s) => s.examType !== 'CEFR'), [all.students]);
+  return { ...all, students };
+}

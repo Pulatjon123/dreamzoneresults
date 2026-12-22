@@ -5,15 +5,18 @@ import { ChevronDown, Search, X } from 'lucide-react';
 import { useStudents } from '@/data/StudentsContext';
 import { Rich, useI18n } from '@/i18n';
 import { useSeo } from '@/hooks/useSeo';
-import { EXAMS, formatScore } from '@/lib/exams';
+import { EXAM_TYPES, EXAMS, formatScore } from '@/lib/exams';
 import { compareByScore, yearsRange } from '@/lib/stats';
 import { cn, teachersOf } from '@/lib/utils';
 import { CardSkeleton, DemoNotice, EmptyState, ErrorState } from '@/components/ui';
 import { ResultCard } from '@/components/StudentCard';
-import type { Student } from '@/types';
+import type { ExamType, Student } from '@/types';
 
 const PAGE = 12;
-const scoreKey = (s: Student) => `${s.examType}:${s.finalScore}`;
+/** CEFR is filtered by level (B2, C1), other exams by the exact score. */
+const scoreKey = (s: Student) => `${s.examType}:${s.examType === 'CEFR' ? formatScore(s.examType, s.finalScore) : s.finalScore}`;
+/** IELTS first, then CEFR and the rest; best scores first within each exam. */
+const byExamThenScore = (a: Student, b: Student) => EXAM_TYPES.indexOf(a.examType) - EXAM_TYPES.indexOf(b.examType) || compareByScore(a, b);
 
 function FilterSelect({ id, label, value, onChange, className, children }: { id: string; label: string; value: string; onChange: (v: string) => void; className?: string; children: ReactNode }) {
   return (
@@ -30,12 +33,13 @@ function FilterSelect({ id, label, value, onChange, className, children }: { id:
 
 export default function Results() {
   const { t, tx } = useI18n();
-  useSeo(t('Results'), t('Verified results of our students: search by name or filter by year, teacher and score.'));
+  useSeo(t('Results'), t('Verified results of our students: search by name or filter by exam, year, teacher and score.'));
   const { students, status, error, reload } = useStudents();
   const [params, setParams] = useSearchParams();
   const [visible, setVisible] = useState(PAGE);
 
   const q = params.get('q') ?? '';
+  const exam = params.get('exam') ?? '';
   const year = params.get('year') ?? '';
   const teacher = params.get('teacher') ?? '';
   const score = params.get('score') ?? '';
@@ -46,29 +50,41 @@ export default function Results() {
     setParams(next, { replace: true });
   };
 
-  const teachers = useMemo(() => [...new Set(students.flatMap((s) => teachersOf(s.teacher)))].sort(), [students]);
+  const exams = useMemo(() => EXAM_TYPES.filter((e) => students.some((s) => s.examType === e)), [students]);
+  // The teacher and score lists follow the chosen exam.
+  const inExam = useMemo(() => (exam ? students.filter((s) => s.examType === exam) : students), [students, exam]);
+  const teachers = useMemo(() => [...new Set(inExam.flatMap((s) => teachersOf(s.teacher)))].sort(), [inExam]);
+  const chooseExam = (next: string) => {
+    const has = (test: (s: Student) => boolean) => students.some((s) => (!next || s.examType === next) && test(s));
+    set({
+      exam: next,
+      ...(score && !has((s) => scoreKey(s) === score) ? { score: null } : {}),
+      ...(teacher && !has((s) => teachersOf(s.teacher).includes(teacher)) ? { teacher: null } : {}),
+    });
+  };
   const years = yearsRange().reverse();
   const scores = useMemo(() => {
-    const best = [...new Map(students.map((s) => [scoreKey(s), s])).values()].sort(compareByScore);
+    const best = [...new Map(inExam.map((s) => [scoreKey(s), s])).values()].sort(byExamThenScore);
     const mixed = new Set(best.map((s) => s.examType)).size > 1;
     return best.map((s) => ({ key: scoreKey(s), label: `${mixed ? `${tx(EXAMS[s.examType].short)} ` : ''}${formatScore(s.examType, s.finalScore)}` }));
-  }, [students, tx]);
+  }, [inExam, tx]);
 
   const filtered = useMemo(() => {
     const needle = q.trim().toLowerCase();
     const list = students.filter(
       (s: Student) =>
         (!needle || s.fullName.toLowerCase().includes(needle)) &&
+        (!exam || s.examType === exam) &&
         (!year || s.achievementYear === Number(year)) &&
         (!teacher || teachersOf(s.teacher).includes(teacher)) &&
         (!score || scoreKey(s) === score),
     );
-    return list.sort(compareByScore);
-  }, [students, q, year, teacher, score]);
+    return list.sort(byExamThenScore);
+  }, [students, q, exam, year, teacher, score]);
 
-  useEffect(() => setVisible(PAGE), [q, year, teacher, score]);
+  useEffect(() => setVisible(PAGE), [q, exam, year, teacher, score]);
 
-  const filtering = !!(q || year || teacher || score);
+  const filtering = !!(q || exam || year || teacher || score);
   const clearAll = () => setParams(new URLSearchParams(), { replace: true });
   const shown = filtered.slice(0, visible);
 
@@ -80,18 +96,22 @@ export default function Results() {
       </header>
       {students.some((s) => s.isDemo) && <DemoNotice className="mt-6" />}
 
-      {/* Find yourself: name, year, teacher, score */}
-      <div className="card mt-8 grid grid-cols-2 gap-3 p-4 lg:grid-cols-[1.6fr_1fr_1.4fr_1fr]" role="search">
+      {/* Find yourself: name, exam, year, teacher, score */}
+      <div className="card mt-8 grid grid-cols-2 gap-3 p-4 lg:grid-cols-[1.5fr_1.1fr_1fr_1.3fr_1fr]" role="search">
         <div className="relative col-span-2 lg:col-span-1">
           <Search className="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-ink-400" aria-hidden />
           <label htmlFor="search" className="sr-only">{t('Search by name')}</label>
           <input id="search" type="search" className="input pl-11" placeholder={t('Type a student’s name…')} value={q} onChange={(e) => set({ q: e.target.value || null })} />
         </div>
+        <FilterSelect id="exam" label={t('Exam')} value={exam} onChange={chooseExam}>
+          <option value="">{t('All exams')}</option>
+          {exams.map((e: ExamType) => <option key={e} value={e}>{tx(EXAMS[e].label)}</option>)}
+        </FilterSelect>
         <FilterSelect id="year" label={t('Year')} value={year} onChange={(v) => set({ year: v })}>
           <option value="">{t('All years')}</option>
           {years.map((y) => <option key={y} value={y}>{y}</option>)}
         </FilterSelect>
-        <FilterSelect id="teacher" label={t('Teacher')} className="order-last col-span-2 lg:order-none lg:col-span-1" value={teacher} onChange={(v) => set({ teacher: v })}>
+        <FilterSelect id="teacher" label={t('Teacher')} value={teacher} onChange={(v) => set({ teacher: v })}>
           <option value="">{t('All teachers')}</option>
           {teachers.map((name) => <option key={name} value={name}>{name}</option>)}
         </FilterSelect>

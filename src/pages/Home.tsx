@@ -2,7 +2,7 @@ import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { ArrowRight, Award, BadgeCheck, CalendarRange, Star, TrendingUp, Users } from 'lucide-react';
 import { useMemo } from 'react';
-import { useStudents } from '@/data/StudentsContext';
+import { useMainStudents } from '@/data/StudentsContext';
 import { useBrand } from '@/data/store';
 import { Rich, useI18n } from '@/i18n';
 import { useSeo } from '@/hooks/useSeo';
@@ -99,7 +99,7 @@ export default function Home() {
   const { t, tx } = useI18n();
   const BRAND = useBrand();
   useSeo(t('Student results'), t('See the real results our students have achieved.'));
-  const { students, status, error, reload } = useStudents();
+  const { students, status, error, reload } = useMainStudents();
   const stats = useMemo(() => headlineStats(students), [students]);
   const top = useMemo(() => featured(students, 6), [students]);
   const { thanks } = useThanks();

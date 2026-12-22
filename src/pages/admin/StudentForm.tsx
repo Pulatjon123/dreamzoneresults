@@ -86,8 +86,8 @@ export function StudentForm({ open, initial, onClose }: { open: boolean; initial
     setF((x) => ({
       ...x,
       examType: exam,
-      startingScore: exam === 'General English' ? 2 : exam === 'SAT' ? 1100 : exam === 'Mathematics' ? 60 : clamp(5),
-      finalScore: exam === 'General English' ? 4 : exam === 'SAT' ? 1400 : exam === 'Mathematics' ? 85 : clamp(6.5),
+      startingScore: exam === 'CEFR' ? null : exam === 'General English' ? 2 : exam === 'SAT' ? 1100 : exam === 'Mathematics' ? 60 : clamp(5),
+      finalScore: exam === 'CEFR' ? 51 : exam === 'General English' ? 4 : exam === 'SAT' ? 1400 : exam === 'Mathematics' ? 85 : clamp(6.5),
     }));
   }
 
@@ -101,6 +101,7 @@ export function StudentForm({ open, initial, onClose }: { open: boolean; initial
     if (f.startingScore !== null && !inRange(f.startingScore)) e.startingScore = `Must be between ${scale.format(scale.min)} and ${scale.format(scale.max)}`;
     if (!inRange(f.finalScore)) e.finalScore = `Must be between ${scale.format(scale.min)} and ${scale.format(scale.max)}`;
     else if (f.examType === 'IELTS' && (f.finalScore * 2) % 1 !== 0) e.finalScore = 'IELTS scores go in steps of 0.5';
+    else if (f.examType === 'CEFR' && !Number.isInteger(f.finalScore)) e.finalScore = 'Enter the overall score from the certificate (0–75)';
     const m = f.studyDurationMonths;
     if (m !== null && (!Number.isInteger(m) || m < 1 || m > 60)) e.studyDurationMonths = '1–60 months, or leave empty if not published';
     if (!f.achievementDate) e.achievementDate = 'Choose a date';
@@ -175,7 +176,7 @@ export function StudentForm({ open, initial, onClose }: { open: boolean; initial
           <Field label="Starting score (leave empty if not published)" htmlFor="sf-start" error={errors.startingScore}>
             <ScoreInput id="sf-start" exam={f.examType} value={f.startingScore ?? NaN} onChange={(v) => set('startingScore', Number.isNaN(v) ? null : v)} invalid={!!errors.startingScore} />
           </Field>
-          <Field label="Final score" htmlFor="sf-final" error={errors.finalScore}>
+          <Field label={f.examType === 'CEFR' ? 'Overall score out of 75 (51+ is B2, 65+ is C1)' : 'Final score'} htmlFor="sf-final" error={errors.finalScore}>
             <ScoreInput id="sf-final" exam={f.examType} value={f.finalScore} onChange={(v) => set('finalScore', v)} invalid={!!errors.finalScore} />
           </Field>
           <Field label="Study time in months (optional)" htmlFor="sf-months" error={errors.studyDurationMonths}>

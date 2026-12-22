@@ -2,7 +2,7 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { motion, useScroll, useSpring } from 'framer-motion';
 import { Camera, CheckCircle2, Trophy, Users } from 'lucide-react';
-import { useStudents } from '@/data/StudentsContext';
+import { useMainStudents } from '@/data/StudentsContext';
 import { useSeo } from '@/hooks/useSeo';
 import { useI18n } from '@/i18n';
 import { useSiteData } from '@/data/store';
@@ -14,7 +14,7 @@ import { Avatar, DemoBadge, DemoNotice } from '@/components/ui';
 export default function Timeline() {
   const { t: tr, tx } = useI18n();
   useSeo(tr('Our journey'), tr('Key milestones and each year’s results.'));
-  const { students, status } = useStudents();
+  const { students, status } = useMainStudents();
   const { timeline } = useSiteData().data;
   /** Newest year first */
   const TIMELINE = useMemo(() => [...timeline].sort((a, b) => b.year - a.year), [timeline]);

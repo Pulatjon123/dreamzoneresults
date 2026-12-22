@@ -4,7 +4,7 @@
  */
 export type AvatarKind = 'male' | 'female' | 'neutral';
 
-const FEMALE_FIRST = new Set(['maftuna', 'feride', 'fazilat', 'ozoda']);
+const FEMALE_FIRST = new Set(['shoxista', 'hulkar', 'moxinur', 'jasmina', 'maftuna', 'feride', 'fazilat', 'ozoda']);
 const MALE_FIRST = new Set(['samandar']);
 
 /**

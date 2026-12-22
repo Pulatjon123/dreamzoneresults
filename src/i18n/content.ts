@@ -84,5 +84,6 @@ export const CONTENT: Record<string, readonly [string, string]> = {
   'Gen. English': ['Ingliz tili', 'Английский'],
   band: ['ball', 'балл'],
   'points / 100': ['ball / 100', 'баллы / 100'],
+  'points / 75': ['ball / 75', 'баллы / 75'],
   'points / 1600': ['ball / 1600', 'баллы / 1600'],
 };

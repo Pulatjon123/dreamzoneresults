@@ -2,7 +2,7 @@ import { motion } from 'framer-motion';
 import { TrendingUp } from 'lucide-react';
 import type { Student } from '@/types';
 import { Rich, useI18n } from '@/i18n';
-import { EXAMS, formatScore, scoreUnit } from '@/lib/exams';
+import { EXAMS, formatScore, formatScoreFull, scoreUnit } from '@/lib/exams';
 
 export function ScoreComparison({ s }: { s: Student }) {
   const { t, tx } = useI18n();
@@ -52,7 +52,7 @@ export function ScoreComparison({ s }: { s: Student }) {
           <div key={b.label}>
             <div className="mb-1.5 flex justify-between text-sm">
               <span className="font-medium">{b.label}</span>
-              <span className="font-semibold tabular-nums">{formatScore(s.examType, b.value)} / {formatScore(s.examType, exam.max)}</span>
+              <span className="font-semibold tabular-nums">{s.examType === 'CEFR' ? formatScoreFull(s.examType, b.value) : `${formatScore(s.examType, b.value)} / ${formatScore(s.examType, exam.max)}`}</span>
             </div>
             <div className="h-3 overflow-hidden rounded-full bg-ink-100 dark:bg-white/10" role="progressbar" aria-valuemin={exam.min} aria-valuemax={exam.max} aria-valuenow={b.value} aria-label={b.label}>
               <motion.div

@@ -1,7 +1,7 @@
 import type { Student } from '@/types';
 import type { Brand } from '@/config/brand';
 import { LOGO } from '@/config/logo';
-import { EXAMS, formatScore } from './exams';
+import { EXAMS, formatScore, formatScoreFull } from './exams';
 import type { I18n } from '@/i18n';
 import { AVATAR_BG, AVATAR_SHAPES, avatarKind } from './avatar';
 
@@ -167,7 +167,7 @@ export async function renderStoryCard(s: Student, BRAND: Brand, { t, tx, lang }:
   ctx.fillStyle = 'rgba(255,255,255,0.8)';
   ctx.fillText(
     [
-      s.startingScore !== null ? `${formatScore(s.examType, s.startingScore)}  →  ${formatScore(s.examType, s.finalScore)}` : `${tx(EXAMS[s.examType].label)} ${formatScore(s.examType, s.finalScore)}`,
+      s.startingScore !== null ? `${formatScore(s.examType, s.startingScore)}  →  ${formatScore(s.examType, s.finalScore)}` : `${EXAMS[s.examType].short === 'CEFR' ? 'CEFR' : tx(EXAMS[s.examType].label)} ${formatScoreFull(s.examType, s.finalScore)}`,
       s.studyDurationMonths !== null ? t('{n} months', { n: s.studyDurationMonths }) : null,
     ]
       .filter(Boolean)

@@ -46,7 +46,7 @@ create table public.students (
   slug text not null unique check (slug ~ '^[a-z0-9]+(-[a-z0-9]+)*$'),
   full_name text not null check (char_length(full_name) between 3 and 120),
   photo text,
-  exam_type text not null check (exam_type in ('IELTS', 'SAT', 'Mathematics', 'General English')),
+  exam_type text not null check (exam_type in ('IELTS', 'CEFR', 'SAT', 'Mathematics', 'General English')),
   starting_score numeric not null,
   final_score numeric not null,
   study_duration_months int not null check (study_duration_months between 1 and 60),

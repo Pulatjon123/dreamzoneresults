@@ -1,7 +1,7 @@
 import { useMemo, type ReactNode } from 'react';
 import { Bar, BarChart, CartesianGrid, Line, LineChart, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts';
 import { Award, Gauge, Timer, TrendingUp, Users } from 'lucide-react';
-import { useStudents } from '@/data/StudentsContext';
+import { useMainStudents } from '@/data/StudentsContext';
 import { useI18n } from '@/i18n';
 import { useSeo } from '@/hooks/useSeo';
 import { useTheme } from '@/hooks/useTheme';
@@ -58,7 +58,7 @@ function ChartCard({ title, subtitle, children, table, className }: { className?
 export default function Stats() {
   const { t } = useI18n();
   useSeo(t('Statistics'), t('Statistics calculated automatically from student records.'));
-  const { students, status, error, reload } = useStudents();
+  const { students, status, error, reload } = useMainStudents();
   const c = useChartTheme();
 
   const h = useMemo(() => headlineStats(students), [students]);
