@@ -46,7 +46,7 @@ export default function Thanks() {
         </label>
         <label className="sm:w-64">
           <span className="sr-only">{tr('Teacher')}</span>
-          <select className="input" value={teacher} onChange={(e) => { setTeacher(e.target.value); setVisible(PAGE); }}>
+          <select className="input cursor-pointer" value={teacher} onChange={(e) => { setTeacher(e.target.value); setVisible(PAGE); }}>
             <option value="">{tr('All teachers')}</option>
             {teachers.map((t) => <option key={t}>{t}</option>)}
           </select>

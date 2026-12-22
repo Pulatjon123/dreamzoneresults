@@ -126,7 +126,7 @@ export default function Results() {
           <p className="muted text-sm" aria-live="polite">
             {status === 'ready' && <Rich className="font-bold text-ink-900 dark:text-white" text={t(filtered.length === 1 ? '*{n}* result found' : '*{n}* results found', { n: filtered.length })} />}
           </p>
-          {filtering && <button className="inline-flex items-center gap-1 text-sm font-semibold text-brand-600 hover:underline dark:text-brand-400" onClick={clearAll}><X className="h-4 w-4" />{t('Clear')}</button>}
+          {filtering && <button className="-my-2 inline-flex items-center gap-1 py-2 pl-3 text-sm font-semibold text-brand-600 hover:underline dark:text-brand-400" onClick={clearAll}><X className="h-4 w-4" />{t('Clear')}</button>}
         </div>
         {status === 'error' && <ErrorState message={error} onRetry={reload} />}
         {status === 'loading' && (
@@ -148,7 +148,7 @@ export default function Results() {
             </motion.ul>
             <div className="mt-10 flex flex-col items-center gap-2">
               {visible < filtered.length ? (
-                <button className="btn-secondary px-8" onClick={() => setVisible((v) => v + PAGE)}>{t('Show more ({n})', { n: filtered.length - visible })}</button>
+                <button className="btn-secondary w-full px-8 sm:w-auto" onClick={() => setVisible((v) => v + PAGE)}>{t('Show more ({n})', { n: filtered.length - visible })}</button>
               ) : (
                 filtered.length > PAGE && <p className="muted text-sm">{t('All results shown')}</p>
               )}

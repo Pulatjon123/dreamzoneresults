@@ -159,7 +159,7 @@ export function StudentForm({ open, initial, onClose }: { open: boolean; initial
               onChange={(e) => { set('fullName', e.target.value); if (!slugTouched) set('slug', slugify(e.target.value)); }} />
           </Field>
           <Field label="Page address" htmlFor="sf-slug" error={errors.slug} hint={`/students/${slugify(f.slug || f.fullName) || '...'}`} className="sm:col-span-2">
-            <input id="sf-slug" className={cn('input font-mono text-xs', errors.slug && 'input-error')} value={f.slug}
+            <input id="sf-slug" className={cn('input font-mono sm:text-xs', errors.slug && 'input-error')} value={f.slug}
               onChange={(e) => { setSlugTouched(true); set('slug', e.target.value); }} />
           </Field>
           <Field label="Exam type" htmlFor="sf-exam">

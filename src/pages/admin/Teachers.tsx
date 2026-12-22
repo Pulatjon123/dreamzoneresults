@@ -38,7 +38,7 @@ export default function AdminTeachers() {
     <>
       <PageTitle title="Teachers" subtitle="If you rename a teacher, all of their students are updated too."
         action={<button className="btn-primary" onClick={() => openForm(null)}><Plus className="h-4 w-4" />New teacher</button>} />
-      <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
+      <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-3">
         {data.teachers.map((t) => {
           const st = stats.find((x) => x.name === t.name);
           const n = countFor(t.name);
@@ -50,8 +50,8 @@ export default function AdminTeachers() {
                   <div className="flex items-center gap-1.5"><span className="truncate font-semibold">{t.name}</span>{t.isDemo && <DemoBadge />}</div>
                   <div className="muted truncate text-xs">{t.role || '—'}</div>
                 </div>
-                <button className="btn-ghost h-8 w-8 p-0" onClick={() => openForm(t)} aria-label={`Edit ${t.name}`}><Pencil className="h-4 w-4" /></button>
-                <button className="btn-ghost h-8 w-8 p-0 text-rose-600" onClick={() => setToDelete(t)} aria-label={`Delete ${t.name}`}><Trash2 className="h-4 w-4" /></button>
+                <button className="btn-ghost h-11 w-11 p-0 sm:h-8 sm:w-8" onClick={() => openForm(t)} aria-label={`Edit ${t.name}`}><Pencil className="h-4 w-4" /></button>
+                <button className="btn-ghost h-11 w-11 p-0 sm:h-8 sm:w-8 text-rose-600" onClick={() => setToDelete(t)} aria-label={`Delete ${t.name}`}><Trash2 className="h-4 w-4" /></button>
               </div>
               <dl className="mt-4 grid grid-cols-3 gap-2 rounded-xl bg-ink-50/70 p-2.5 text-center text-xs dark:bg-white/[0.03]">
                 <div><dt className="muted">Results</dt><dd className="font-bold">{n}</dd></div>

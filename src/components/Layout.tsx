@@ -26,10 +26,10 @@ export function Logo({ className }: { className?: string }) {
   const { t } = useI18n();
   const BRAND = useBrand();
   return (
-    <Link to="/" className={cn('flex items-center gap-2.5', className)} aria-label={t('{name} — home', { name: BRAND.name })}>
+    <Link to="/" className={cn('flex items-center gap-2.5 max-[359px]:gap-1.5', className)} aria-label={t('{name} — home', { name: BRAND.name })}>
       <LogoMark size={40} className="shrink-0 drop-shadow-[0_6px_14px_rgba(10,116,209,.35)]" />
       <span className="leading-tight">
-        <span className="block whitespace-nowrap font-display text-base font-extrabold uppercase tracking-wide text-ink-900 dark:text-white">{BRAND.name}</span>
+        <span className="block whitespace-nowrap font-display text-base font-extrabold uppercase tracking-wide max-[359px]:text-[13px] max-[359px]:tracking-normal text-ink-900 dark:text-white">{BRAND.name}</span>
       </span>
     </Link>
   );
@@ -39,7 +39,7 @@ export function ThemeToggle() {
   const { t } = useI18n();
   const { theme, toggle } = useTheme();
   return (
-    <button onClick={toggle} className="btn-ghost h-10 w-10 p-0" aria-label={t(theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode')}>
+    <button onClick={toggle} className="btn-ghost h-11 w-11 p-0 max-[359px]:w-10" aria-label={t(theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode')}>
       <AnimatePresence mode="wait" initial={false}>
         <motion.span key={theme} initial={{ rotate: -90, opacity: 0 }} animate={{ rotate: 0, opacity: 1 }} exit={{ rotate: 90, opacity: 0 }} transition={{ duration: 0.18 }}>
           {theme === 'dark' ? <Sun className="h-5 w-5" /> : <Moon className="h-5 w-5" />}
@@ -68,7 +68,7 @@ function Header() {
 
   return (
     <header className={cn('sticky top-0 z-50 transition-all duration-300', scrolled || open ? 'border-b border-ink-100 bg-white/85 backdrop-blur-xl dark:border-white/5 dark:bg-ink-950/85' : 'border-b border-transparent')}>
-      <div className="container flex h-16 items-center justify-between gap-4">
+      <div className="container flex h-16 items-center justify-between gap-4 max-[359px]:gap-2">
         <Logo />
         <nav className="hidden items-center gap-1 lg:flex" aria-label={t('Main menu')}>
           {NAV.map((n) => (
@@ -88,7 +88,7 @@ function Header() {
           <ThemeToggle />
           {/* The full Russian text is too long for the header on a tablet. */}
           <BookLessonButton className="hidden whitespace-nowrap px-4 py-2.5 sm:inline-flex">{lang === 'ru' ? t('Free lesson') : undefined}</BookLessonButton>
-          <button className="btn-ghost h-10 w-10 p-0 lg:hidden" onClick={() => setOpen((o) => !o)} aria-expanded={open} aria-controls="mobile-nav" aria-label={t(open ? 'Close menu' : 'Open menu')}>
+          <button className="btn-ghost h-11 w-11 p-0 max-[359px]:w-10 lg:hidden" onClick={() => setOpen((o) => !o)} aria-expanded={open} aria-controls="mobile-nav" aria-label={t(open ? 'Close menu' : 'Open menu')}>
             {open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
           </button>
         </div>
@@ -121,7 +121,7 @@ function Footer() {
   const demoCount = students.filter((s) => s.isDemo).length;
   return (
     <footer className="border-t border-ink-100 bg-ink-50/50 dark:border-white/5 dark:bg-ink-900/40">
-      <div className="container grid gap-10 py-14 md:grid-cols-[1.4fr_1fr_auto]">
+      <div className="container grid gap-8 py-10 sm:gap-10 sm:py-14 md:grid-cols-[1.4fr_1fr_auto]">
         <div>
           <Logo />
           {demoCount > 0 && (
@@ -132,8 +132,8 @@ function Footer() {
         </div>
         <div>
           <h3 className="text-sm font-bold">{t('Pages')}</h3>
-          <ul className="mt-4 space-y-2.5 text-sm">
-            {NAV.map((n) => <li key={n.to}><Link to={n.to} className="muted hover:text-ink-900 dark:hover:text-white">{t(n.label)}</Link></li>)}
+          <ul className="mt-2 text-sm sm:mt-4 sm:space-y-2.5">
+            {NAV.map((n) => <li key={n.to}><Link to={n.to} className="muted inline-block py-2.5 hover:text-ink-900 dark:hover:text-white sm:py-0">{t(n.label)}</Link></li>)}
           </ul>
         </div>
         <div>

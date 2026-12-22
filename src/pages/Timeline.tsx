@@ -61,7 +61,7 @@ export default function Timeline() {
           {TIMELINE.map((t) => (
             <li key={t.year}>
               <button onClick={() => jump(t.year)} aria-current={active === t.year ? 'step' : undefined}
-                className={cn('relative rounded-full px-4 py-1.5 font-display text-sm font-bold transition', active === t.year ? 'text-white' : 'text-ink-500 hover:text-ink-900 dark:hover:text-white')}>
+                className={cn('relative rounded-full px-4 py-2.5 font-display sm:py-1.5 text-sm font-bold transition', active === t.year ? 'text-white' : 'text-ink-500 hover:text-ink-900 dark:hover:text-white')}>
                 {active === t.year && <motion.span layoutId="year-pill" className="absolute inset-0 rounded-full bg-brand-600" transition={{ type: 'spring', stiffness: 400, damping: 32 }} />}
                 <span className="relative">{t.year}</span>
               </button>

@@ -44,7 +44,7 @@ function ChartCard({ title, subtitle, children, table, className }: { className?
         <div className="mt-5 h-60 w-full shrink-0">{children}</div>
         <div className="flex-1" />
         <details className="mt-3 text-sm">
-          <summary className="muted cursor-pointer text-xs font-medium hover:text-ink-900 dark:hover:text-white">{t('Table view')}</summary>
+          <summary className="muted cursor-pointer py-2 text-xs font-medium hover:text-ink-900 dark:hover:text-white">{t('Table view')}</summary>
           <table className="mt-2 w-full text-left text-xs">
             <thead><tr className="muted"><th className="py-1 font-medium">{table.head[0]}</th><th className="py-1 text-right font-medium">{table.head[1]}</th></tr></thead>
             <tbody>{table.rows.map(([a, b]) => <tr key={a} className="border-t border-ink-100 dark:border-white/5"><td className="py-1">{a}</td><td className="py-1 text-right tabular-nums">{b}</td></tr>)}</tbody>

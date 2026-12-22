@@ -79,7 +79,7 @@ export function LanguageSelector() {
         onClick={() => setOpen((o) => !o)}
         aria-expanded={open}
         aria-label={`${t('Language')}: ${current.label}`}
-        className="flex h-9 items-center gap-1.5 rounded-full border border-ink-200 bg-white/60 px-2.5 text-xs font-bold text-ink-700 shadow-sm backdrop-blur-md transition hover:bg-ink-50 dark:border-white/10 dark:bg-white/5 dark:text-ink-200 dark:hover:bg-white/10"
+        className="flex h-10 items-center gap-1.5 rounded-full border border-ink-200 bg-white/60 px-2.5 text-xs font-bold text-ink-700 shadow-sm backdrop-blur-md transition hover:bg-ink-50 dark:border-white/10 dark:bg-white/5 dark:text-ink-200 dark:hover:bg-white/10"
       >
         <Flag code={lang} />
         {current.short}

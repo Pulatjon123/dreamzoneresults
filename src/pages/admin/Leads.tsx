@@ -38,7 +38,7 @@ export default function AdminLeads() {
         {(Object.keys(TABS) as Tab[]).map((k) => {
           const n = data.leads.filter((l) => k === 'all' || (k === 'new' ? l.status === 'new' : l.kind === k)).length;
           return (
-            <button key={k} className={cn('chip', tab === k && 'chip-active')} onClick={() => setTab(k)} aria-pressed={tab === k}>
+            <button key={k} className={cn('chip py-2 sm:py-1.5', tab === k && 'chip-active')} onClick={() => setTab(k)} aria-pressed={tab === k}>
               {TABS[k]} <span className="tabular-nums opacity-70">{n}</span>
             </button>
           );
@@ -52,7 +52,7 @@ export default function AdminLeads() {
           <p className="muted mt-1 text-sm">Fill in a form on the website — the request will appear here.</p>
         </div>
       ) : (
-        <ul className="grid gap-2">
+        <ul className="grid grid-cols-1 gap-2">
           {list.map((l) => {
             const s = student(l.slug);
             return (
@@ -83,7 +83,7 @@ export default function AdminLeads() {
                     <button className="btn-ghost px-3 py-2 text-xs" onClick={() => run(() => patchLead(l.id, { status: l.status === 'new' ? 'done' : 'new' }))}>
                       {l.status === 'new' ? <><Check className="h-3.5 w-3.5" />Mark as done</> : <><RotateCcw className="h-3.5 w-3.5" />Mark as new</>}
                     </button>
-                    <button className="btn-ghost h-9 w-9 p-0 text-rose-600" onClick={() => setToDelete(l)} aria-label="Delete request"><Trash2 className="h-4 w-4" /></button>
+                    <button className="btn-ghost h-11 w-11 p-0 sm:h-9 sm:w-9 text-rose-600" onClick={() => setToDelete(l)} aria-label="Delete request"><Trash2 className="h-4 w-4" /></button>
                   </div>
                 </div>
               </li>

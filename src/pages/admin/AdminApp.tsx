@@ -70,7 +70,7 @@ export default function AdminApp() {
           <nav className="flex gap-1 overflow-x-auto px-3 pb-2 lg:hidden" aria-label="Admin sections">
             {NAV.filter((n) => !("ownerOnly" in n) || isOwner).map((n) => (
               <NavLink key={n.to} to={n.to} end={n.end}
-                className={({ isActive }) => cn('flex shrink-0 items-center gap-1.5 rounded-lg px-3 py-1.5 text-sm font-medium', isActive ? 'bg-brand-600 text-white' : 'text-ink-600 dark:text-ink-300')}>
+                className={({ isActive }) => cn('flex shrink-0 items-center gap-1.5 rounded-lg px-3 py-2.5 text-sm font-medium', isActive ? 'bg-brand-600 text-white' : 'text-ink-600 dark:text-ink-300')}>
                 <n.icon className="h-4 w-4" />{n.label}{n.badge && newLeads > 0 && <span className="rounded-full bg-emerald-500 px-1.5 text-[10px] text-white">{newLeads}</span>}
               </NavLink>
             ))}

@@ -16,7 +16,7 @@ export function ScoreComparison({ s }: { s: Student }) {
     { label: t('Final'), value: s.finalScore, cls: 'bg-gradient-to-r from-brand-600 to-brand-400' },
   ];
   return (
-    <div className="card p-6 sm:p-8">
+    <div className="card p-5 sm:p-8">
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div>
           <h2 className="text-xl font-bold">{t('Score comparison')}</h2>
@@ -29,9 +29,9 @@ export function ScoreComparison({ s }: { s: Student }) {
         )}
       </div>
 
-      <div className="mt-8 grid grid-cols-[1fr_auto_1fr] items-center gap-4 text-center">
+      <div className="mt-8 grid grid-cols-[1fr_auto_1fr] items-center gap-2 text-center sm:gap-4">
         <div>
-          <div className="muted text-xs font-semibold uppercase tracking-wider">{t('Starting')}</div>
+          <div className="muted text-xs font-semibold uppercase tracking-wide sm:tracking-wider">{t('Starting')}</div>
           {start === null ? (
             <div className="muted mt-3 text-sm font-medium">{t('Not published')}</div>
           ) : (
@@ -42,7 +42,7 @@ export function ScoreComparison({ s }: { s: Student }) {
           →
         </motion.div>
         <div>
-          <div className="muted text-xs font-semibold uppercase tracking-wider">{t('Final')}</div>
+          <div className="muted text-xs font-semibold uppercase tracking-wide sm:tracking-wider">{t('Final')}</div>
           <div className="font-display text-5xl font-extrabold text-brand-600 dark:text-brand-400 sm:text-6xl">{formatScore(s.examType, s.finalScore)}</div>
         </div>
       </div>

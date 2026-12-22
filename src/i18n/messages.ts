@@ -43,6 +43,8 @@ export const MESSAGES = {
   'Check your internet connection, then refresh the page.': ['Internet aloqasini tekshirib, sahifani yangilang.', 'Проверьте подключение к интернету и обновите страницу.'],
   Refresh: ['Yangilash', 'Обновить'],
   Close: ['Yopish', 'Закрыть'],
+  'Zoom in': ['Kattalashtirish', 'Увеличить'],
+  'Zoom out': ['Kichraytirish', 'Уменьшить'],
   '{name} — home': ['{name} — bosh sahifa', '{name} — на главную'],
   '{name} — portrait': ['{name} — portret', '{name} — портрет'],
 

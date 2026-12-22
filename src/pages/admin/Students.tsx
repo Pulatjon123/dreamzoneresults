@@ -59,7 +59,7 @@ export default function AdminStudents() {
         </select>
         <div className="flex flex-wrap gap-1.5">
           {(Object.keys(FILTERS) as Filter[]).map((k) => (
-            <button key={k} className={cn('chip px-2.5 py-1 text-xs', filter === k && 'chip-active')} onClick={() => setFilter(k)} aria-pressed={filter === k}>{FILTERS[k]}</button>
+            <button key={k} className={cn('chip px-3 py-2 text-xs sm:px-2.5 sm:py-1', filter === k && 'chip-active')} onClick={() => setFilter(k)} aria-pressed={filter === k}>{FILTERS[k]}</button>
           ))}
         </div>
       </div>
@@ -71,9 +71,9 @@ export default function AdminStudents() {
           <button className="btn-primary mt-5" onClick={openNew}><Plus className="h-4 w-4" />New result</button>
         </div>
       ) : (
-        <ul className="grid gap-2">
+        <ul className="grid grid-cols-1 gap-2">
           {list.map((s) => (
-            <li key={s.id} className={cn('card flex flex-col gap-3 p-3 sm:flex-row sm:items-center', !s.hasConsent && 'opacity-70')}>
+            <li key={s.id} className={cn('card flex flex-col gap-1 p-3 [contain-intrinsic-size:auto_120px] [content-visibility:auto] sm:flex-row sm:items-center sm:gap-3 sm:[contain-intrinsic-size:auto_70px]', !s.hasConsent && 'opacity-70')}>
               <div className="flex min-w-0 flex-1 items-center gap-3">
                 <Avatar name={s.fullName} photo={s.photo} size={44} rounded="rounded-xl" />
                 <div className="min-w-0">
@@ -89,17 +89,17 @@ export default function AdminStudents() {
                 </div>
               </div>
               <div className="flex items-center gap-1 self-end sm:self-auto">
-                <button className="btn-ghost h-9 px-2.5 text-xs" onClick={() => toggleVerified(s)} title={s.isVerified ? 'Remove verification' : 'Verify'}>
+                <button className="btn-ghost h-11 px-2.5 text-xs sm:h-9" onClick={() => toggleVerified(s)} title={s.isVerified ? 'Remove verification' : 'Verify'}>
                   {s.isVerified ? 'Unverify' : 'Verify'}
                 </button>
-                <button className="btn-ghost h-9 w-9 p-0" onClick={() => toggleConsent(s)} aria-label={s.hasConsent ? 'Hide from website' : 'Show on website'} title={s.hasConsent ? 'Hide from website' : 'Show on website'}>
+                <button className="btn-ghost h-11 w-11 p-0 sm:h-9 sm:w-9" onClick={() => toggleConsent(s)} aria-label={s.hasConsent ? 'Hide from website' : 'Show on website'} title={s.hasConsent ? 'Hide from website' : 'Show on website'}>
                   {s.hasConsent ? <Eye className="h-4 w-4" /> : <EyeOff className="h-4 w-4" />}
                 </button>
                 {s.hasConsent && (
-                  <Link to={`/students/${s.slug}`} target="_blank" className="btn-ghost h-9 w-9 p-0" aria-label="Open profile" title="Open profile"><ExternalLink className="h-4 w-4" /></Link>
+                  <Link to={`/students/${s.slug}`} target="_blank" className="btn-ghost h-11 w-11 p-0 sm:h-9 sm:w-9" aria-label="Open profile" title="Open profile"><ExternalLink className="h-4 w-4" /></Link>
                 )}
-                <button className="btn-ghost h-9 w-9 p-0" onClick={() => openEdit(s)} aria-label="Edit" title="Edit"><Pencil className="h-4 w-4" /></button>
-                <button className="btn-ghost h-9 w-9 p-0 text-rose-600 hover:bg-rose-50 hover:text-rose-700 dark:hover:bg-rose-500/10" onClick={() => setToDelete(s)} aria-label="Delete" title="Delete"><Trash2 className="h-4 w-4" /></button>
+                <button className="btn-ghost h-11 w-11 p-0 sm:h-9 sm:w-9" onClick={() => openEdit(s)} aria-label="Edit" title="Edit"><Pencil className="h-4 w-4" /></button>
+                <button className="btn-ghost h-11 w-11 p-0 sm:h-9 sm:w-9 text-rose-600 hover:bg-rose-50 hover:text-rose-700 dark:hover:bg-rose-500/10" onClick={() => setToDelete(s)} aria-label="Delete" title="Delete"><Trash2 className="h-4 w-4" /></button>
               </div>
             </li>
           ))}

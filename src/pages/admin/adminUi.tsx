@@ -61,7 +61,7 @@ export function Modal({ open, onClose, title, children, wide, footer }: { open: 
     const onKey = (e: KeyboardEvent) => e.key === 'Escape' && onClose();
     window.addEventListener('keydown', onKey);
     document.body.style.overflow = 'hidden';
-    setTimeout(() => ref.current?.querySelector<HTMLElement>('input,select,textarea,button')?.focus(), 60);
+    setTimeout(() => ref.current?.querySelector<HTMLElement>(matchMedia('(pointer: coarse)').matches ? 'button' : 'input,select,textarea,button')?.focus(), 60);
     return () => {
       window.removeEventListener('keydown', onKey);
       document.body.style.overflow = '';
@@ -77,10 +77,10 @@ export function Modal({ open, onClose, title, children, wide, footer }: { open: 
             initial={{ y: 40, opacity: 0 }} animate={{ y: 0, opacity: 1 }} exit={{ y: 30, opacity: 0 }} transition={{ duration: 0.22 }}>
             <div className="flex items-center justify-between border-b border-ink-100 px-5 py-4 dark:border-white/5">
               <h2 className="text-lg font-bold">{title}</h2>
-              <button type="button" className="btn-ghost h-9 w-9 p-0" onClick={onClose} aria-label="Close"><X className="h-5 w-5" /></button>
+              <button type="button" className="btn-ghost h-11 w-11 p-0 sm:h-9 sm:w-9" onClick={onClose} aria-label="Close"><X className="h-5 w-5" /></button>
             </div>
             <div className="flex-1 overflow-y-auto px-5 py-5">{children}</div>
-            {footer && <div className="flex justify-end gap-2 border-t border-ink-100 px-5 py-4 dark:border-white/5">{footer}</div>}
+            {footer && <div className="flex justify-end gap-2 border-t border-ink-100 px-5 pb-[max(1rem,env(safe-area-inset-bottom))] pt-4 dark:border-white/5 [&>button]:flex-1 sm:[&>button]:flex-none">{footer}</div>}
           </motion.div>
         </motion.div>
       )}
@@ -176,7 +176,7 @@ export function ImageInput({ value, onChange, maxSize, label, aspect = 'aspect-s
         ) : (
           <div className="muted p-3 text-xs">
             {busy ? <Loader2 className="mx-auto h-6 w-6 animate-spin" /> : <ImagePlus className="mx-auto mb-1 h-6 w-6" />}
-            Drop an image here
+            <span className="hidden sm:inline">Drop an image here</span>
           </div>
         )}
       </div>

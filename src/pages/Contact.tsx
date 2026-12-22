@@ -46,7 +46,7 @@ export default function Contact() {
               <div className="space-y-3 p-5 text-sm">
                 <p className="flex items-start gap-2"><MapPin className="mt-0.5 h-4 w-4 shrink-0 text-brand-600" />{tx(BRAND.address)}</p>
                 <p className="flex items-start gap-2"><Clock className="mt-0.5 h-4 w-4 shrink-0 text-brand-600" />{hoursText(BRAND.workingHours, lang)}</p>
-                <a href={map.open} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1.5 font-semibold text-brand-600 hover:underline dark:text-brand-400">{t(map.label)} <ExternalLink className="h-3.5 w-3.5" /></a>
+                <a href={map.open} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1.5 py-2 font-semibold text-brand-600 hover:underline dark:text-brand-400">{t(map.label)} <ExternalLink className="h-3.5 w-3.5" /></a>
               </div>
             </div>
           </Reveal>
