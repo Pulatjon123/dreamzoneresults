@@ -67,7 +67,7 @@ function Header() {
   }, [open]);
 
   return (
-    <header className={cn('sticky top-0 z-50 transition-all duration-300', scrolled || open ? 'border-b border-ink-100 bg-white/85 backdrop-blur-xl dark:border-white/5 dark:bg-ink-950/85' : 'border-b border-transparent')}>
+    <header className={cn('sticky top-0 z-50 transition-all duration-300', scrolled || open ? 'cover-above border-b border-ink-100 bg-white/85 backdrop-blur-xl dark:border-white/5 dark:bg-ink-950/85' : 'border-b border-transparent')}>
       <div className="container flex h-16 items-center justify-between gap-4 max-[359px]:gap-2">
         <Logo />
         <nav className="hidden items-center gap-1 lg:flex" aria-label={t('Main menu')}>

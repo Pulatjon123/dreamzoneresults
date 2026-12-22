@@ -37,7 +37,7 @@ export function CertificateViewer({ student: s, onClose }: { student: Student; o
 
   const score = formatScore(s.examType, s.finalScore);
   return createPortal(
-    <div role="dialog" aria-modal="true" aria-label={s.fullName} className="fixed inset-0 z-[90] flex animate-fade-in flex-col bg-ink-950 text-white">
+    <div role="dialog" aria-modal="true" aria-label={s.fullName} className="cover-above before:!bg-ink-950 fixed inset-0 z-[90] flex animate-fade-in flex-col bg-ink-950 text-white">
       <div className="flex items-center gap-3 px-4 pb-3 pt-[max(.75rem,env(safe-area-inset-top))]">
         <div className="min-w-0 flex-1">
           <p className="truncate font-semibold">{s.fullName}</p>
