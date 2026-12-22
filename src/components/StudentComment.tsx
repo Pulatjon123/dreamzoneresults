@@ -1,17 +1,19 @@
 import { MessageSquareQuote } from 'lucide-react';
 import { DemoBadge } from '@/components/ui';
-import { formatDate } from '@/lib/utils';
+import { formatDate, useI18n } from '@/i18n';
 import type { Thanks } from '@/data/thanks';
 
-/** A student's (or parent's) own comment, shown in Uzbek and English side by side. */
+/** A student's (or parent's) own comment, shown in Uzbek beside English, or beside Russian on the Russian site. */
 export function StudentComment({ t, name }: { t: Thanks; name: string }) {
+  const { t: tr, lang } = useI18n();
+  const ru = lang === 'ru' ? t.textRu : null;
   const uz = t.originalLanguage === 'uz' ? t.textOriginal : null;
   return (
     <article className="card p-6 sm:p-8">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <h2 className="flex items-center gap-2 text-xl font-bold">
           <MessageSquareQuote className="h-5 w-5 text-brand-600 dark:text-brand-400" aria-hidden />
-          {t.authorRole === 'parent' ? 'A message from their parent' : 'Student’s comment'}
+          {tr(t.authorRole === 'parent' ? 'A message from their parent' : 'Student’s comment')}
         </h2>
         {t.isDemo && <DemoBadge />}
       </div>
@@ -22,14 +24,14 @@ export function StudentComment({ t, name }: { t: Thanks; name: string }) {
             <blockquote className="mt-2 whitespace-pre-line text-[15px] leading-relaxed text-ink-800 dark:text-ink-100">“{uz}”</blockquote>
           </figure>
         )}
-        <figure lang="en" className="rounded-2xl bg-brand-50/70 p-5 dark:bg-brand-400/10">
-          <figcaption className="text-xs font-bold uppercase tracking-wider text-brand-700 dark:text-brand-300">English</figcaption>
-          <blockquote className="mt-2 whitespace-pre-line text-[15px] leading-relaxed text-ink-800 dark:text-ink-100">“{t.textEn}”</blockquote>
+        <figure lang={ru ? 'ru' : 'en'} className="rounded-2xl bg-brand-50/70 p-5 dark:bg-brand-400/10">
+          <figcaption className="text-xs font-bold uppercase tracking-wider text-brand-700 dark:text-brand-300">{ru ? 'Русский' : 'English'}</figcaption>
+          <blockquote className="mt-2 whitespace-pre-line text-[15px] leading-relaxed text-ink-800 dark:text-ink-100">“{ru ?? t.textEn}”</blockquote>
         </figure>
       </div>
       <p className="muted mt-4 text-xs">
-        {t.authorRole === 'parent' ? `Parent of ${name}` : name} · {formatDate(t.messageDate)}
-        {t.sourceUrl && <> · <a href={t.sourceUrl} target="_blank" rel="noreferrer" className="hover:underline">original post</a></>}
+        {t.authorRole === 'parent' ? tr('Parent of {name}', { name }) : name} · {formatDate(t.messageDate, lang)}
+        {t.sourceUrl && <> · <a href={t.sourceUrl} target="_blank" rel="noreferrer" className="hover:underline">{tr('original post')}</a></>}
       </p>
     </article>
   );

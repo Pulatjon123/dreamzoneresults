@@ -2,6 +2,7 @@ import { useMemo, useState, type MouseEvent } from 'react';
 import { createPortal } from 'react-dom';
 import { Link } from 'react-router-dom';
 import type { Student } from '@/types';
+import { useI18n } from '@/i18n';
 import { formatScore } from '@/lib/exams';
 
 const ROWS = 3;
@@ -24,6 +25,7 @@ export function topCertificates(list: Student[], n = ROWS * PER_ROW) {
  * A row pauses while the pointer is over it, and a round magnifier follows the cursor.
  */
 export function CertificateMarquee({ students }: { students: Student[] }) {
+  const { t } = useI18n();
   const top = useMemo(() => topCertificates(students), [students]);
   const rows = useMemo(
     () => Array.from({ length: ROWS }, (_, r) => top.slice(r * PER_ROW, (r + 1) * PER_ROW)).filter((r) => r.length > 0),
@@ -73,7 +75,7 @@ export function CertificateMarquee({ students }: { students: Student[] }) {
                   <span className="block aspect-[1000/1414] cursor-zoom-in overflow-hidden rounded-2xl bg-white shadow-soft ring-1 ring-ink-200 transition group-hover:shadow-lift dark:ring-white/10">
                     <img
                       src={s.certificateImage!}
-                      alt={`${s.fullName}: IELTS ${formatScore(s.examType, s.finalScore)} certificate (personal details blurred)`}
+                      alt={t('{name}: {score} certificate (personal details blurred)', { name: s.fullName, score: `IELTS ${formatScore(s.examType, s.finalScore)}` })}
                       loading="lazy"
                       draggable={false}
                       onMouseMove={onMove}

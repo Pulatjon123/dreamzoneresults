@@ -25,9 +25,10 @@ export default {
       },
       keyframes: {
         float: { '0%,100%': { transform: 'translateY(0)' }, '50%': { transform: 'translateY(-10px)' } },
+        'fade-in': { from: { opacity: '0', transform: 'translateY(-2px)' }, to: { opacity: '1', transform: 'translateY(0)' } },
         marquee: { from: { transform: 'translateX(0)' }, to: { transform: 'translateX(-50%)' } },
       },
-      animation: { float: 'float 6s ease-in-out infinite', marquee: 'marquee 60s linear infinite' },
+      animation: { 'fade-in': 'fade-in .15s ease-out', float: 'float 6s ease-in-out infinite', marquee: 'marquee 60s linear infinite' },
       // marquee: content is rendered twice, so moving by -50% loops seamlessly
     },
   },

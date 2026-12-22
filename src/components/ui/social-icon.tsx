@@ -1,4 +1,5 @@
 import { useId, type ReactNode } from 'react';
+import { useI18n } from '@/i18n';
 import { cn } from '@/lib/utils';
 
 /** White rounded icon button that grows on hover (adapted from the 21st.dev "Social Icon" component). */
@@ -61,12 +62,13 @@ const LocationIcon = () => (
 
 /** Call, Telegram, Instagram and Location, in one row. Instagram and Location are left out when not given. */
 export function SocialIcons({ call, telegram, instagram, location, large, className }: { call: string; telegram: string; instagram?: string; location?: string; large?: boolean; className?: string }) {
+  const { t } = useI18n();
   return (
     <div className={cn('flex items-center', large ? 'gap-4' : 'gap-3', className)}>
-      <IconLink large={large} href={call} label={`Call us: ${call.replace('tel:', '')}`} external={false}><CallIcon /></IconLink>
+      <IconLink large={large} href={call} label={t('Call us: {phone}', { phone: call.replace('tel:', '') })} external={false}><CallIcon /></IconLink>
       <IconLink large={large} href={telegram} label="Telegram"><TelegramIcon /></IconLink>
       {instagram && <IconLink large={large} href={instagram} label="Instagram"><InstagramIcon /></IconLink>}
-      {location && <IconLink large={large} href={location} label="Location on the map"><LocationIcon /></IconLink>}
+      {location && <IconLink large={large} href={location} label={t('Location on the map')}><LocationIcon /></IconLink>}
     </div>
   );
 }

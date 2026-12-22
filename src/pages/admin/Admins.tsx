@@ -3,7 +3,7 @@ import { Crown, Loader2, Plus, ShieldCheck, Trash2, UserPlus } from 'lucide-reac
 import { supabase } from '@/lib/supabase';
 import { manageAdmins, type AdminAccount } from '@/data/remote';
 import { useSiteData } from '@/data/store';
-import { formatDate } from '@/lib/utils';
+import { formatDate } from '@/i18n';
 import { ConfirmDialog, Field, Modal, PageTitle, PasswordInput, useRun } from './adminUi';
 
 /** Owner-only: add and remove admin accounts. The server function re-checks that the caller is the owner. */

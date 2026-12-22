@@ -4,6 +4,7 @@ import { motion, useScroll, useSpring } from 'framer-motion';
 import { Camera, CheckCircle2, Trophy, Users } from 'lucide-react';
 import { useStudents } from '@/data/StudentsContext';
 import { useSeo } from '@/hooks/useSeo';
+import { useI18n } from '@/i18n';
 import { useSiteData } from '@/data/store';
 import { compareByScore } from '@/lib/stats';
 import { EXAMS, formatScore } from '@/lib/exams';
@@ -11,7 +12,8 @@ import { cn } from '@/lib/utils';
 import { Avatar, DemoBadge, DemoNotice } from '@/components/ui';
 
 export default function Timeline() {
-  useSeo('Our journey', 'Key milestones and each year’s results.');
+  const { t: tr, tx } = useI18n();
+  useSeo(tr('Our journey'), tr('Key milestones and each year’s results.'));
   const { students, status } = useStudents();
   const { timeline } = useSiteData().data;
   /** Newest year first */
@@ -47,14 +49,14 @@ export default function Timeline() {
   return (
     <section className="container overflow-x-clip py-12 sm:py-16">
       <header className="mx-auto max-w-2xl text-center">
-        <h1 className="text-4xl font-extrabold sm:text-5xl">Our journey</h1>
+        <h1 className="text-4xl font-extrabold sm:text-5xl">{tr('Our journey')}</h1>
       </header>
       {TIMELINE.some((t) => t.isDemo) && (
-        <DemoNotice className="mx-auto mt-8 max-w-3xl">The centre’s milestones are samples. They will be replaced with the real history.</DemoNotice>
+        <DemoNotice className="mx-auto mt-8 max-w-3xl">{tr('The centre’s milestones are samples. They will be replaced with the real history.')}</DemoNotice>
       )}
 
       {/* Year nav */}
-      <nav aria-label="Years" className="sticky top-16 z-30 -mx-4 mt-8 border-b border-ink-100 bg-white/85 px-4 py-3 backdrop-blur-xl dark:border-white/5 dark:bg-ink-950/85 sm:mx-0 sm:rounded-2xl sm:border">
+      <nav aria-label={tr('Years')} className="sticky top-16 z-30 -mx-4 mt-8 border-b border-ink-100 bg-white/85 px-4 py-3 backdrop-blur-xl dark:border-white/5 dark:bg-ink-950/85 sm:mx-0 sm:rounded-2xl sm:border">
         <ul className="flex justify-center gap-2">
           {TIMELINE.map((t) => (
             <li key={t.year}>
@@ -83,12 +85,12 @@ export default function Timeline() {
               <motion.div initial={{ opacity: 0, x: right ? 24 : -24 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true, margin: '-80px' }} transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
                 className={cn(right ? 'md:col-start-2' : 'md:col-start-1 md:text-right')}>
                 <div className="font-display text-5xl font-extrabold text-brand-600 dark:text-brand-400">{t.year}</div>
-                <h2 className="mt-1 text-2xl font-bold">{t.title}</h2>
+                <h2 className="mt-1 text-2xl font-bold">{tx(t.title)}</h2>
                 <ul className={cn('mt-4 space-y-2 text-[15px]', !right && 'md:ml-auto')}>
                   {t.milestones.map((m) => (
                     <li key={m} className={cn('flex items-start gap-2', !right && 'md:flex-row-reverse')}>
                       <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-emerald-500" />
-                      <span className="text-ink-700 dark:text-ink-200">{m}</span>
+                      <span className="text-ink-700 dark:text-ink-200">{tx(m)}</span>
                     </li>
                   ))}
                 </ul>
@@ -98,19 +100,19 @@ export default function Timeline() {
                 className={cn('mt-6 md:mt-0', right ? 'md:col-start-1 md:row-start-1' : 'md:col-start-2')}>
                 <div className="card p-5">
                   <div className="flex items-center justify-between">
-                    <span className="inline-flex items-center gap-2 text-sm font-semibold"><Users className="h-4 w-4 text-brand-600" />Number of results</span>
+                    <span className="inline-flex items-center gap-2 text-sm font-semibold"><Users className="h-4 w-4 text-brand-600" />{tr('Number of results')}</span>
                     <span className="font-display text-2xl font-extrabold">{status === 'ready' ? data.count : '—'}</span>
                   </div>
                   {data.top.length > 0 ? (
                     <ul className="mt-4 space-y-2 border-t border-ink-100 pt-4 dark:border-white/5">
-                      <li className="muted mb-1 flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider"><Trophy className="h-3.5 w-3.5" />Top results</li>
+                      <li className="muted mb-1 flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider"><Trophy className="h-3.5 w-3.5" />{tr('Top results')}</li>
                       {data.top.map((s) => (
                         <li key={s.id}>
                           <Link to={`/students/${s.slug}`} className="flex items-center gap-3 rounded-xl p-1.5 transition hover:bg-ink-50 dark:hover:bg-white/5">
                             <Avatar name={s.fullName} photo={s.photo} size={36} rounded="rounded-lg" />
                             <span className="min-w-0 flex-1">
                               <span className="block truncate text-sm font-medium">{s.fullName}</span>
-                              <span className="block text-xs font-bold text-brand-600 dark:text-brand-400">{EXAMS[s.examType].short} {formatScore(s.examType, s.finalScore)}</span>
+                              <span className="block text-xs font-bold text-brand-600 dark:text-brand-400">{tx(EXAMS[s.examType].short)} {formatScore(s.examType, s.finalScore)}</span>
                             </span>
                             {s.isDemo && <DemoBadge />}
                           </Link>
@@ -118,16 +120,16 @@ export default function Timeline() {
                       ))}
                     </ul>
                   ) : (
-                    <p className="muted mt-3 text-sm">{status === 'ready' ? 'No results published for this year.' : 'Loading…'}</p>
+                    <p className="muted mt-3 text-sm">{status === 'ready' ? tr('No results published for this year.') : `${tr('Loading')}…`}</p>
                   )}
-                  <div className="mt-4 grid grid-cols-3 gap-2" aria-label="Photos">
+                  <div className="mt-4 grid grid-cols-3 gap-2" aria-label={tr('Photos')}>
                     {[0, 1, 2].map((k) => (
                       <div key={k} className="grid aspect-square place-items-center rounded-xl bg-gradient-to-br from-ink-50 to-ink-100 text-ink-300 dark:from-white/[0.03] dark:to-white/[0.06] dark:text-ink-600">
                         <Camera className="h-5 w-5" aria-hidden />
                       </div>
                     ))}
                   </div>
-                  <p className="muted mt-2 text-center text-[11px]">Space for memory photos</p>
+                  <p className="muted mt-2 text-center text-[11px]">{tr('Space for memory photos')}</p>
                 </div>
               </motion.div>
             </li>

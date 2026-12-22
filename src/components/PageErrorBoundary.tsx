@@ -1,5 +1,6 @@
 import { Component, type ReactNode } from 'react';
 import { RotateCw } from 'lucide-react';
+import { useI18n } from '@/i18n';
 
 const KEY = 'dz-page-reloads';
 const WINDOW_MS = 60_000;
@@ -24,6 +25,21 @@ function nextReload(): number | null {
   }
 }
 
+function FailedPage() {
+  const { t } = useI18n();
+  return (
+    <div role="alert" className="grid min-h-screen place-items-center px-6 text-center">
+      <div>
+        <h1 className="text-2xl font-extrabold">{t('This page didn’t load')}</h1>
+        <p className="muted mt-2">{t('Check your internet connection, then refresh the page.')}</p>
+        <button className="btn-primary mt-6" onClick={() => window.location.reload()}>
+          <RotateCw className="h-4 w-4" /> {t('Refresh')}
+        </button>
+      </div>
+    </div>
+  );
+}
+
 type State = { status: 'ok' | 'reloading' | 'failed' };
 
 /** Reloads the page when one of its files is missing, and shows a message instead of a blank screen for any other crash. */
@@ -44,16 +60,6 @@ export class PageErrorBoundary extends Component<{ children: ReactNode; loader: 
   render() {
     if (this.state.status === 'ok') return this.props.children;
     if (this.state.status === 'reloading') return this.props.loader;
-    return (
-      <div role="alert" className="grid min-h-screen place-items-center px-6 text-center">
-        <div>
-          <h1 className="text-2xl font-extrabold">This page didn’t load</h1>
-          <p className="muted mt-2">Check your internet connection, then refresh the page.</p>
-          <button className="btn-primary mt-6" onClick={() => window.location.reload()}>
-            <RotateCw className="h-4 w-4" /> Refresh
-          </button>
-        </div>
-      </div>
-    );
+    return <FailedPage />;
   }
 }

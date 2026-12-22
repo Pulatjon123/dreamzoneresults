@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from 'react';
 import { supabase } from '@/lib/supabase';
 import { useStudents } from '@/data/StudentsContext';
 import type { Student } from '@/types';
+import { useI18n, type Lang } from '@/i18n';
 
 /** A student's (or parent's) thank-you message, shown separately from the result itself. */
 export interface Thanks {
@@ -14,6 +15,8 @@ export interface Thanks {
   /** The message as written, when it was translated */
   textOriginal: string | null;
   originalLanguage: string | null;
+  /** Russian translation, filled in only on the Russian site and only while the original is unchanged */
+  textRu: string | null;
   /** ISO date */
   messageDate: string;
   sourceUrl: string | null;
@@ -23,6 +26,8 @@ export interface Thanks {
 export interface ThanksWithStudent extends Thanks {
   student: Student;
 }
+
+type RussianLookup = (id: string, original: string | null) => string | null;
 
 let cache: Promise<Thanks[]> | null = null;
 
@@ -44,6 +49,7 @@ function load(): Promise<Thanks[]> {
       textEn: String(r.text_en),
       textOriginal: (r.text_original as string) || null,
       originalLanguage: (r.original_language as string) || null,
+      textRu: null,
       messageDate: String(r.message_date),
       sourceUrl: (r.source_url as string) || null,
       isDemo: Boolean(r.is_demo),
@@ -55,7 +61,9 @@ function load(): Promise<Thanks[]> {
 /** Public thank-you messages, each joined to its (publicly visible) student. */
 export function useThanks() {
   const { students } = useStudents();
+  const { lang } = useI18n();
   const [rows, setRows] = useState<Thanks[] | null>(null);
+  const [russian, setRussian] = useState<RussianLookup | null>(null);
   useEffect(() => {
     let alive = true;
     load().then((t) => alive && setRows(t));
@@ -63,14 +71,29 @@ export function useThanks() {
       alive = false;
     };
   }, []);
+  useEffect(() => {
+    if (lang !== 'ru') return;
+    let alive = true;
+    // Without the file the original Uzbek is shown, so a failed download is not an error.
+    import('./thanksRu').then((m) => alive && setRussian(() => m.russianFor), () => {});
+    return () => {
+      alive = false;
+    };
+  }, [lang]);
   const thanks = useMemo<ThanksWithStudent[]>(() => {
     const bySlug = new Map(students.map((s) => [s.slug, s]));
     return (rows ?? []).flatMap((t) => {
       const student = bySlug.get(t.studentSlug);
-      return student ? [{ ...t, student }] : [];
+      return student ? [{ ...t, student, textRu: russian?.(t.id, t.textOriginal) ?? null }] : [];
     });
-  }, [rows, students]);
+  }, [rows, students, russian]);
   return { thanks, loading: rows === null };
+}
+
+/** The message in the visitor's language: Uzbek as written, otherwise translated. */
+export function thanksText(t: Thanks, lang: Lang) {
+  if (lang === 'en') return t.textEn;
+  return (lang === 'ru' ? t.textRu : null) ?? t.textOriginal ?? t.textEn;
 }
 
 export const LANGUAGE_NAMES: Record<string, string> = { uz: 'Uzbek', ru: 'Russian', en: 'English' };

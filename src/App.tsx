@@ -3,6 +3,7 @@ import { Navigate, Route, Routes } from 'react-router-dom';
 import { Loader2 } from 'lucide-react';
 import { Layout } from '@/components/Layout';
 import { PageErrorBoundary } from '@/components/PageErrorBoundary';
+import { EnglishOnly, useI18n } from '@/i18n';
 import Home from '@/pages/Home';
 
 const Results = lazy(() => import('@/pages/Results'));
@@ -15,8 +16,9 @@ const NotFound = lazy(() => import('@/pages/NotFound'));
 const AdminApp = lazy(() => import('@/pages/admin/AdminApp'));
 
 function PageLoader() {
+  const { t } = useI18n();
   return (
-    <div className="grid min-h-[60vh] place-items-center" role="status" aria-label="Yuklanmoqda">
+    <div className="grid min-h-[60vh] place-items-center" role="status" aria-label={t('Loading')}>
       <Loader2 className="h-7 w-7 animate-spin text-brand-600" />
     </div>
   );
@@ -27,7 +29,7 @@ export default function App() {
     <PageErrorBoundary loader={<PageLoader />}>
       <Suspense fallback={<PageLoader />}>
         <Routes>
-          <Route path="admin/*" element={<AdminApp />} />
+          <Route path="admin/*" element={<EnglishOnly><AdminApp /></EnglishOnly>} />
           <Route element={<Layout />}>
             <Route index element={<Home />} />
             <Route path="results" element={<Results />} />

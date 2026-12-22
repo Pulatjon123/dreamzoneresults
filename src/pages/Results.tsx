@@ -3,6 +3,7 @@ import { useSearchParams } from 'react-router-dom';
 import { AnimatePresence, motion } from 'framer-motion';
 import { ChevronDown, Search, X } from 'lucide-react';
 import { useStudents } from '@/data/StudentsContext';
+import { Rich, useI18n } from '@/i18n';
 import { useSeo } from '@/hooks/useSeo';
 import { EXAMS, formatScore } from '@/lib/exams';
 import { compareByScore, yearsRange } from '@/lib/stats';
@@ -28,7 +29,8 @@ function FilterSelect({ id, label, value, onChange, className, children }: { id:
 }
 
 export default function Results() {
-  useSeo('Results', 'Verified results of our students: search by name or filter by year, teacher and score.');
+  const { t, tx } = useI18n();
+  useSeo(t('Results'), t('Verified results of our students: search by name or filter by year, teacher and score.'));
   const { students, status, error, reload } = useStudents();
   const [params, setParams] = useSearchParams();
   const [visible, setVisible] = useState(PAGE);
@@ -49,8 +51,8 @@ export default function Results() {
   const scores = useMemo(() => {
     const best = [...new Map(students.map((s) => [scoreKey(s), s])).values()].sort(compareByScore);
     const mixed = new Set(best.map((s) => s.examType)).size > 1;
-    return best.map((s) => ({ key: scoreKey(s), label: `${mixed ? `${EXAMS[s.examType].short} ` : ''}${formatScore(s.examType, s.finalScore)}` }));
-  }, [students]);
+    return best.map((s) => ({ key: scoreKey(s), label: `${mixed ? `${tx(EXAMS[s.examType].short)} ` : ''}${formatScore(s.examType, s.finalScore)}` }));
+  }, [students, tx]);
 
   const filtered = useMemo(() => {
     const needle = q.trim().toLowerCase();
@@ -73,8 +75,8 @@ export default function Results() {
   return (
     <section className="container py-12 sm:py-16">
       <header className="max-w-3xl">
-        <h1 className="text-4xl font-extrabold sm:text-5xl">Our students’ results</h1>
-        <p className="muted mt-3 text-lg">Every card shows the final score, teacher, and — where it was published — the starting score and study time. Not just the top results.</p>
+        <h1 className="text-4xl font-extrabold sm:text-5xl">{t('Our students’ results')}</h1>
+        <p className="muted mt-3 text-lg">{t('Every card shows the final score, teacher, and — where it was published — the starting score and study time. Not just the top results.')}</p>
       </header>
       {students.some((s) => s.isDemo) && <DemoNotice className="mt-6" />}
 
@@ -82,19 +84,19 @@ export default function Results() {
       <div className="card mt-8 grid grid-cols-2 gap-3 p-4 lg:grid-cols-[1.6fr_1fr_1.4fr_1fr]" role="search">
         <div className="relative col-span-2 lg:col-span-1">
           <Search className="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-ink-400" aria-hidden />
-          <label htmlFor="search" className="sr-only">Search by name</label>
-          <input id="search" type="search" className="input pl-11" placeholder="Type a student’s name…" value={q} onChange={(e) => set({ q: e.target.value || null })} />
+          <label htmlFor="search" className="sr-only">{t('Search by name')}</label>
+          <input id="search" type="search" className="input pl-11" placeholder={t('Type a student’s name…')} value={q} onChange={(e) => set({ q: e.target.value || null })} />
         </div>
-        <FilterSelect id="year" label="Year" value={year} onChange={(v) => set({ year: v })}>
-          <option value="">All years</option>
+        <FilterSelect id="year" label={t('Year')} value={year} onChange={(v) => set({ year: v })}>
+          <option value="">{t('All years')}</option>
           {years.map((y) => <option key={y} value={y}>{y}</option>)}
         </FilterSelect>
-        <FilterSelect id="teacher" label="Teacher" className="order-last col-span-2 lg:order-none lg:col-span-1" value={teacher} onChange={(v) => set({ teacher: v })}>
-          <option value="">All teachers</option>
-          {teachers.map((t) => <option key={t} value={t}>{t}</option>)}
+        <FilterSelect id="teacher" label={t('Teacher')} className="order-last col-span-2 lg:order-none lg:col-span-1" value={teacher} onChange={(v) => set({ teacher: v })}>
+          <option value="">{t('All teachers')}</option>
+          {teachers.map((name) => <option key={name} value={name}>{name}</option>)}
         </FilterSelect>
-        <FilterSelect id="score" label="Score" value={score} onChange={(v) => set({ score: v })}>
-          <option value="">All scores</option>
+        <FilterSelect id="score" label={t('Score')} value={score} onChange={(v) => set({ score: v })}>
+          <option value="">{t('All scores')}</option>
           {scores.map((o) => <option key={o.key} value={o.key}>{o.label}</option>)}
         </FilterSelect>
       </div>
@@ -102,16 +104,16 @@ export default function Results() {
       <div className="mt-6">
         <div className="mb-4 flex min-h-8 items-center justify-between gap-3">
           <p className="muted text-sm" aria-live="polite">
-            {status === 'ready' && <><strong className="text-ink-900 dark:text-white">{filtered.length}</strong> {filtered.length === 1 ? 'result' : 'results'} found</>}
+            {status === 'ready' && <Rich className="font-bold text-ink-900 dark:text-white" text={t(filtered.length === 1 ? '*{n}* result found' : '*{n}* results found', { n: filtered.length })} />}
           </p>
-          {filtering && <button className="inline-flex items-center gap-1 text-sm font-semibold text-brand-600 hover:underline dark:text-brand-400" onClick={clearAll}><X className="h-4 w-4" />Clear</button>}
+          {filtering && <button className="inline-flex items-center gap-1 text-sm font-semibold text-brand-600 hover:underline dark:text-brand-400" onClick={clearAll}><X className="h-4 w-4" />{t('Clear')}</button>}
         </div>
         {status === 'error' && <ErrorState message={error} onRetry={reload} />}
         {status === 'loading' && (
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">{Array.from({ length: 6 }).map((_, i) => <CardSkeleton key={i} />)}</div>
         )}
         {status === 'ready' && filtered.length === 0 && (
-          <EmptyState title="Nothing found" text="Try a different search or change the filters." action={<button className="btn-secondary" onClick={clearAll}>Clear everything</button>} />
+          <EmptyState title={t('Nothing found')} text={t('Try a different search or change the filters.')} action={<button className="btn-secondary" onClick={clearAll}>{t('Clear everything')}</button>} />
         )}
         {status === 'ready' && filtered.length > 0 && (
           <>
@@ -126,9 +128,9 @@ export default function Results() {
             </motion.ul>
             <div className="mt-10 flex flex-col items-center gap-2">
               {visible < filtered.length ? (
-                <button className="btn-secondary px-8" onClick={() => setVisible((v) => v + PAGE)}>Show more ({filtered.length - visible})</button>
+                <button className="btn-secondary px-8" onClick={() => setVisible((v) => v + PAGE)}>{t('Show more ({n})', { n: filtered.length - visible })}</button>
               ) : (
-                filtered.length > PAGE && <p className="muted text-sm">All results shown</p>
+                filtered.length > PAGE && <p className="muted text-sm">{t('All results shown')}</p>
               )}
             </div>
           </>

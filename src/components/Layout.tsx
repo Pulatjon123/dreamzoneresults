@@ -11,6 +11,8 @@ import { LogoMark } from './LogoMark';
 import { AdminFab } from './AdminFab';
 import { BookLessonButton } from './BookLesson';
 import { SocialIcons } from './ui/social-icon';
+import { LanguageSelector } from './ui/language-selector-dropdown';
+import { useI18n } from '@/i18n';
 
 export const NAV = [
   { to: '/results', label: 'Results' },
@@ -18,24 +20,26 @@ export const NAV = [
   { to: '/timeline', label: 'Timeline' },
   { to: '/statistics', label: 'Statistics' },
   { to: '/contact', label: 'Contact' },
-];
+] as const;
 
 export function Logo({ className }: { className?: string }) {
+  const { t } = useI18n();
   const BRAND = useBrand();
   return (
-    <Link to="/" className={cn('flex items-center gap-2.5', className)} aria-label={`${BRAND.name} — home`}>
+    <Link to="/" className={cn('flex items-center gap-2.5', className)} aria-label={t('{name} — home', { name: BRAND.name })}>
       <LogoMark size={40} className="shrink-0 drop-shadow-[0_6px_14px_rgba(10,116,209,.35)]" />
       <span className="leading-tight">
-        <span className="block font-display text-base font-extrabold uppercase tracking-wide text-ink-900 dark:text-white">{BRAND.name}</span>
+        <span className="block whitespace-nowrap font-display text-base font-extrabold uppercase tracking-wide text-ink-900 dark:text-white">{BRAND.name}</span>
       </span>
     </Link>
   );
 }
 
 export function ThemeToggle() {
+  const { t } = useI18n();
   const { theme, toggle } = useTheme();
   return (
-    <button onClick={toggle} className="btn-ghost h-10 w-10 p-0" aria-label={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}>
+    <button onClick={toggle} className="btn-ghost h-10 w-10 p-0" aria-label={t(theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode')}>
       <AnimatePresence mode="wait" initial={false}>
         <motion.span key={theme} initial={{ rotate: -90, opacity: 0 }} animate={{ rotate: 0, opacity: 1 }} exit={{ rotate: 90, opacity: 0 }} transition={{ duration: 0.18 }}>
           {theme === 'dark' ? <Sun className="h-5 w-5" /> : <Moon className="h-5 w-5" />}
@@ -46,6 +50,7 @@ export function ThemeToggle() {
 }
 
 function Header() {
+  const { t, lang } = useI18n();
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const { pathname } = useLocation();
@@ -65,13 +70,13 @@ function Header() {
     <header className={cn('sticky top-0 z-50 transition-all duration-300', scrolled || open ? 'border-b border-ink-100 bg-white/85 backdrop-blur-xl dark:border-white/5 dark:bg-ink-950/85' : 'border-b border-transparent')}>
       <div className="container flex h-16 items-center justify-between gap-4">
         <Logo />
-        <nav className="hidden items-center gap-1 lg:flex" aria-label="Main menu">
+        <nav className="hidden items-center gap-1 lg:flex" aria-label={t('Main menu')}>
           {NAV.map((n) => (
             <NavLink key={n.to} to={n.to}
               className={({ isActive }) => cn('relative rounded-lg px-3 py-2 text-sm font-medium transition', isActive ? 'text-ink-900 dark:text-white' : 'text-ink-500 hover:text-ink-900 dark:text-ink-400 dark:hover:text-white')}>
               {({ isActive }) => (
                 <>
-                  {n.label}
+                  {t(n.label)}
                   {isActive && <motion.span layoutId="nav-pill" className="absolute inset-x-3 -bottom-[13px] h-0.5 rounded-full bg-brand-600 dark:bg-brand-400" />}
                 </>
               )}
@@ -79,22 +84,24 @@ function Header() {
           ))}
         </nav>
         <div className="flex items-center gap-1">
+          <LanguageSelector />
           <ThemeToggle />
-          <BookLessonButton className="hidden px-4 py-2.5 sm:inline-flex" />
-          <button className="btn-ghost h-10 w-10 p-0 lg:hidden" onClick={() => setOpen((o) => !o)} aria-expanded={open} aria-controls="mobile-nav" aria-label={open ? 'Close menu' : 'Open menu'}>
+          {/* The full Russian text is too long for the header on a tablet. */}
+          <BookLessonButton className="hidden whitespace-nowrap px-4 py-2.5 sm:inline-flex">{lang === 'ru' ? t('Free lesson') : undefined}</BookLessonButton>
+          <button className="btn-ghost h-10 w-10 p-0 lg:hidden" onClick={() => setOpen((o) => !o)} aria-expanded={open} aria-controls="mobile-nav" aria-label={t(open ? 'Close menu' : 'Open menu')}>
             {open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
           </button>
         </div>
       </div>
       <AnimatePresence>
         {open && (
-          <motion.nav id="mobile-nav" aria-label="Mobile menu" className="h-[calc(100dvh-4rem)] overflow-y-auto border-t border-ink-100 bg-white dark:border-white/5 dark:bg-ink-950 lg:hidden"
+          <motion.nav id="mobile-nav" aria-label={t('Mobile menu')} className="h-[calc(100dvh-4rem)] overflow-y-auto border-t border-ink-100 bg-white dark:border-white/5 dark:bg-ink-950 lg:hidden"
             initial={{ opacity: 0, y: -8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -8 }} transition={{ duration: 0.2 }}>
             <div className="container flex flex-col gap-1 py-4">
               {NAV.map((n, i) => (
                 <motion.div key={n.to} initial={{ opacity: 0, x: -8 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: i * 0.03 }}>
                   <NavLink to={n.to} className={({ isActive }) => cn('block rounded-xl px-4 py-3.5 text-lg font-semibold', isActive ? 'bg-brand-50 text-brand-700 dark:bg-brand-500/10 dark:text-brand-300' : 'text-ink-700 dark:text-ink-200')}>
-                    {n.label}
+                    {t(n.label)}
                   </NavLink>
                 </motion.div>
               ))}
@@ -108,6 +115,7 @@ function Header() {
 }
 
 function Footer() {
+  const { t } = useI18n();
   const BRAND = useBrand();
   const { students } = useStudents();
   const demoCount = students.filter((s) => s.isDemo).length;
@@ -118,18 +126,18 @@ function Footer() {
           <Logo />
           {demoCount > 0 && (
             <div className="mt-5 flex items-start gap-2 rounded-xl border border-amber-200 bg-amber-50 px-3 py-2 text-xs text-amber-800 dark:border-amber-400/20 dark:bg-amber-400/10 dark:text-amber-200">
-              <FlaskConical className="mt-0.5 h-3.5 w-3.5 shrink-0" /> {demoCount === students.length ? 'Prototype: all students and results are sample (DEMO) data.' : `${demoCount} sample (DEMO) records are still shown.`}
+              <FlaskConical className="mt-0.5 h-3.5 w-3.5 shrink-0" /> {demoCount === students.length ? t('Prototype: all students and results are sample (DEMO) data.') : t('{n} sample (DEMO) records are still shown.', { n: demoCount })}
             </div>
           )}
         </div>
         <div>
-          <h3 className="text-sm font-bold">Pages</h3>
+          <h3 className="text-sm font-bold">{t('Pages')}</h3>
           <ul className="mt-4 space-y-2.5 text-sm">
-            {NAV.map((n) => <li key={n.to}><Link to={n.to} className="muted hover:text-ink-900 dark:hover:text-white">{n.label}</Link></li>)}
+            {NAV.map((n) => <li key={n.to}><Link to={n.to} className="muted hover:text-ink-900 dark:hover:text-white">{t(n.label)}</Link></li>)}
           </ul>
         </div>
         <div>
-          <h3 className="text-sm font-bold">Get in touch</h3>
+          <h3 className="text-sm font-bold">{t('Get in touch')}</h3>
           <div className="mt-5">
             <SocialIcons
               call={phoneHref(BRAND.phone)}
@@ -142,8 +150,8 @@ function Footer() {
       </div>
       <div className="border-t border-ink-100 dark:border-white/5">
         <div className="container flex flex-col gap-2 py-5 text-xs text-ink-400 sm:flex-row sm:justify-between">
-          <span>© {new Date().getFullYear()} {BRAND.name}. All rights reserved.</span>
-          <span>Results are published only with the student’s consent.</span>
+          <span>© {new Date().getFullYear()} {BRAND.name}. {t('All rights reserved.')}</span>
+          <span>{t('Results are published only with the student’s consent.')}</span>
         </div>
       </div>
     </footer>
@@ -163,11 +171,12 @@ function ScrollManager() {
 }
 
 export function Layout() {
+  const { t } = useI18n();
   const location = useLocation();
   return (
     <div className="flex min-h-screen flex-col">
       <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[70] focus:rounded-lg focus:bg-brand-600 focus:px-4 focus:py-2 focus:text-white">
-        Skip to main content
+        {t('Skip to main content')}
       </a>
       <ScrollManager />
       <Header />

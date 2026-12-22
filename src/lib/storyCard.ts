@@ -2,6 +2,7 @@ import type { Student } from '@/types';
 import type { Brand } from '@/config/brand';
 import { LOGO } from '@/config/logo';
 import { EXAMS, formatScore } from './exams';
+import type { I18n } from '@/i18n';
 import { AVATAR_BG, AVATAR_SHAPES, avatarKind } from './avatar';
 
 const W = 1080;
@@ -28,7 +29,9 @@ function roundRect(ctx: CanvasRenderingContext2D, x: number, y: number, w: numbe
 }
 
 /** Renders a 1080×1920 social story card and resolves with a PNG blob. */
-export async function renderStoryCard(s: Student, BRAND: Brand): Promise<Blob> {
+export async function renderStoryCard(s: Student, BRAND: Brand, { t, tx, lang }: I18n): Promise<Blob> {
+  // The heading font has no Cyrillic, so Russian falls back to Inter: make sure those letters are loaded too.
+  if (lang === 'ru') await Promise.all(['500', '600', '700', '800'].map((w) => document.fonts?.load(`${w} 40px Inter`, 'Я'))).catch(() => {});
   await document.fonts?.ready;
   const canvas = document.createElement('canvas');
   canvas.width = W;
@@ -124,7 +127,7 @@ export async function renderStoryCard(s: Student, BRAND: Brand): Promise<Blob> {
   // Verified pill
   if (s.isVerified) {
     ctx.font = '700 30px Inter, sans-serif';
-    const label = '✓  Verified result';
+    const label = `✓  ${t('Verified result')}`;
     const tw = ctx.measureText(label).width + 64;
     roundRect(ctx, cx - tw / 2, cy + r - 10, tw, 64, 32);
     ctx.fillStyle = '#10b981';
@@ -143,7 +146,7 @@ export async function renderStoryCard(s: Student, BRAND: Brand): Promise<Blob> {
   ctx.fillText(s.fullName, cx, 980);
   ctx.font = '500 36px Inter, sans-serif';
   ctx.fillStyle = 'rgba(255,255,255,0.7)';
-  ctx.fillText(`${EXAMS[s.examType].label} · ${s.achievementYear}`, cx, 1040);
+  ctx.fillText(`${tx(EXAMS[s.examType].label)} · ${s.achievementYear}`, cx, 1040);
 
   // Score card
   roundRect(ctx, 110, 1110, W - 220, 470, 48);
@@ -155,7 +158,7 @@ export async function renderStoryCard(s: Student, BRAND: Brand): Promise<Blob> {
 
   ctx.font = '600 32px Inter, sans-serif';
   ctx.fillStyle = 'rgba(255,255,255,0.6)';
-  ctx.fillText('FINAL RESULT', cx, 1190);
+  ctx.fillText(t('FINAL RESULT'), cx, 1190);
   ctx.font = '800 220px "Plus Jakarta Sans", Inter, sans-serif';
   ctx.fillStyle = '#fff';
   ctx.fillText(formatScore(s.examType, s.finalScore), cx, 1400);
@@ -164,8 +167,8 @@ export async function renderStoryCard(s: Student, BRAND: Brand): Promise<Blob> {
   ctx.fillStyle = 'rgba(255,255,255,0.8)';
   ctx.fillText(
     [
-      s.startingScore !== null ? `${formatScore(s.examType, s.startingScore)}  →  ${formatScore(s.examType, s.finalScore)}` : `${EXAMS[s.examType].label} ${formatScore(s.examType, s.finalScore)}`,
-      s.studyDurationMonths !== null ? `${s.studyDurationMonths} months` : null,
+      s.startingScore !== null ? `${formatScore(s.examType, s.startingScore)}  →  ${formatScore(s.examType, s.finalScore)}` : `${tx(EXAMS[s.examType].label)} ${formatScore(s.examType, s.finalScore)}`,
+      s.studyDurationMonths !== null ? t('{n} months', { n: s.studyDurationMonths }) : null,
     ]
       .filter(Boolean)
       .join('   ·   '),
@@ -176,10 +179,10 @@ export async function renderStoryCard(s: Student, BRAND: Brand): Promise<Blob> {
   // Footer
   ctx.font = '500 32px Inter, sans-serif';
   ctx.fillStyle = 'rgba(255,255,255,0.75)';
-  if (s.teacher) ctx.fillText(`Teacher: ${s.teacher}`, cx, 1680);
+  if (s.teacher) ctx.fillText(`${t('Teacher')}: ${s.teacher}`, cx, 1680);
   ctx.font = '700 36px Inter, sans-serif';
   ctx.fillStyle = '#fff';
-  ctx.fillText('Every result is the start of a bigger dream.', cx, 1760);
+  ctx.fillText(t('Every result is the start of a *bigger dream*.').replace(/\*/g, ''), cx, 1760);
 
   if (s.isDemo) {
     roundRect(ctx, cx - 250, 1810, 500, 60, 30);
@@ -188,7 +191,7 @@ export async function renderStoryCard(s: Student, BRAND: Brand): Promise<Blob> {
     ctx.fillStyle = '#1c1917';
     ctx.font = '800 28px Inter, sans-serif';
     ctx.textBaseline = 'middle';
-    ctx.fillText('DEMO — sample data', cx, 1841);
+    ctx.fillText(t('DEMO — sample data'), cx, 1841);
   }
 
   return new Promise((resolve, reject) =>

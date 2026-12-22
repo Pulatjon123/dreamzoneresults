@@ -2,9 +2,11 @@ import { motion, useInView, animate } from 'framer-motion';
 import { BadgeCheck, Clock, FlaskConical, SearchX, AlertTriangle, RotateCw } from 'lucide-react';
 import { useEffect, useId, useRef, useState, type ReactNode } from 'react';
 import { AVATAR_BG, AVATAR_SHAPES, avatarKind } from '@/lib/avatar';
+import { useI18n } from '@/i18n';
 import { cn } from '@/lib/utils';
 
 export function Avatar({ name, photo, size = 56, className, rounded = 'rounded-2xl' }: { name: string; photo: string | null; size?: number; className?: string; rounded?: string }) {
+  const { t } = useI18n();
   const bg = `av-${useId().replace(/:/g, '')}`;
   const [failed, setFailed] = useState(false);
   if (photo && !failed) {
@@ -23,7 +25,7 @@ export function Avatar({ name, photo, size = 56, className, rounded = 'rounded-2
     );
   }
   return (
-    <svg viewBox="0 0 100 100" width={size} height={size} role="img" aria-label={`${name} — portrait`} className={cn('shrink-0', rounded, className)}>
+    <svg viewBox="0 0 100 100" width={size} height={size} role="img" aria-label={t('{name} — portrait', { name })} className={cn('shrink-0', rounded, className)}>
       <defs>
         <linearGradient id={bg} x1="0" y1="0" x2="0" y2="1">
           <stop offset="0" stopColor={AVATAR_BG[0]} />
@@ -37,35 +39,38 @@ export function Avatar({ name, photo, size = 56, className, rounded = 'rounded-2
 }
 
 export function VerifiedBadge({ verified, compact = false }: { verified: boolean; compact?: boolean }) {
+  const { t } = useI18n();
   return verified ? (
-    <span className="inline-flex items-center gap-1 rounded-full bg-emerald-50 px-2 py-0.5 text-xs font-semibold text-emerald-700 ring-1 ring-emerald-600/15 dark:bg-emerald-400/10 dark:text-emerald-300 dark:ring-emerald-400/20" title="Certificate checked by the centre">
+    <span className="inline-flex items-center gap-1 rounded-full bg-emerald-50 px-2 py-0.5 text-xs font-semibold text-emerald-700 ring-1 ring-emerald-600/15 dark:bg-emerald-400/10 dark:text-emerald-300 dark:ring-emerald-400/20" title={t('Certificate checked by the centre')}>
       <BadgeCheck className="h-3.5 w-3.5" aria-hidden />
-      {!compact && 'Verified'}
-      {compact && <span className="sr-only">Verified</span>}
+      {!compact && t('Verified')}
+      {compact && <span className="sr-only">{t('Verified')}</span>}
     </span>
   ) : (
-    <span className="inline-flex items-center gap-1 rounded-full bg-ink-50 px-2 py-0.5 text-xs font-semibold text-ink-500 ring-1 ring-ink-200 dark:bg-white/5 dark:text-ink-400 dark:ring-white/10" title="Certificate is still being checked">
+    <span className="inline-flex items-center gap-1 rounded-full bg-ink-50 px-2 py-0.5 text-xs font-semibold text-ink-500 ring-1 ring-ink-200 dark:bg-white/5 dark:text-ink-400 dark:ring-white/10" title={t('Certificate is still being checked')}>
       <Clock className="h-3.5 w-3.5" aria-hidden />
-      {!compact && 'Pending check'}
+      {!compact && t('Pending check')}
     </span>
   );
 }
 
 export function DemoBadge({ className }: { className?: string }) {
+  const { t } = useI18n();
   return (
-    <span className={cn('inline-flex items-center gap-1 rounded-full bg-amber-100 px-2 py-0.5 text-[11px] font-bold uppercase tracking-wide text-amber-800 dark:bg-amber-400/15 dark:text-amber-300', className)} title="Sample record — not a real student">
+    <span className={cn('inline-flex items-center gap-1 rounded-full bg-amber-100 px-2 py-0.5 text-[11px] font-bold uppercase tracking-wide text-amber-800 dark:bg-amber-400/15 dark:text-amber-300', className)} title={t('Sample record — not a real student')}>
       <FlaskConical className="h-3 w-3" aria-hidden /> Demo
     </span>
   );
 }
 
 export function DemoNotice({ children, className }: { children?: ReactNode; className?: string }) {
+  const { t } = useI18n();
   return (
     <div role="note" className={cn('flex items-start gap-3 rounded-2xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-900 dark:border-amber-400/20 dark:bg-amber-400/10 dark:text-amber-200', className)}>
       <FlaskConical className="mt-0.5 h-4 w-4 shrink-0" aria-hidden />
       <p>
-        <strong className="font-semibold">DEMO DATA — sample records.</strong>{' '}
-        {children ?? 'The students and results on this page are fictional. This label will be removed once real, verified results are added.'}
+        <strong className="font-semibold">{t('DEMO DATA — sample records.')}</strong>{' '}
+        {children ?? t('The students and results on this page are fictional. This label will be removed once real, verified results are added.')}
       </p>
     </div>
   );
@@ -129,15 +134,16 @@ export function EmptyState({ title, text, action }: { title: string; text?: stri
 }
 
 export function ErrorState({ message, onRetry }: { message: string | null; onRetry: () => void }) {
+  const { t } = useI18n();
   return (
     <div role="alert" className="card flex flex-col items-center px-6 py-16 text-center">
       <div className="mb-4 grid h-14 w-14 place-items-center rounded-2xl bg-rose-50 text-rose-500 dark:bg-rose-500/10">
         <AlertTriangle className="h-6 w-6" aria-hidden />
       </div>
-      <h3 className="text-lg font-bold">Could not load data</h3>
+      <h3 className="text-lg font-bold">{t('Could not load data')}</h3>
       <p className="muted mt-1 text-sm">{message}</p>
       <button className="btn-secondary mt-6" onClick={onRetry}>
-        <RotateCw className="h-4 w-4" /> Try again
+        <RotateCw className="h-4 w-4" /> {t('Try again')}
       </button>
     </div>
   );

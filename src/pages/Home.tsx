@@ -4,6 +4,7 @@ import { ArrowRight, Award, BadgeCheck, CalendarRange, Star, TrendingUp, Users }
 import { useMemo } from 'react';
 import { useStudents } from '@/data/StudentsContext';
 import { useBrand } from '@/data/store';
+import { Rich, useI18n } from '@/i18n';
 import { useSeo } from '@/hooks/useSeo';
 import { featured, headlineStats } from '@/lib/stats';
 import { formatScore, EXAMS } from '@/lib/exams';
@@ -18,6 +19,7 @@ import { LOGO } from '@/config/logo';
 import { LogoMark } from '@/components/LogoMark';
 
 function HeroVisual({ top }: { top: Student[] }) {
+  const { t, tx } = useI18n();
   const [a, b, c] = top;
   return (
     <div className="relative mx-auto aspect-square w-full max-w-[460px]" aria-hidden>
@@ -35,18 +37,18 @@ function HeroVisual({ top }: { top: Student[] }) {
               <Avatar name={a.fullName} photo={a.photo} size={52} />
               <div className="min-w-0 flex-1">
                 <div className="truncate font-bold text-ink-900 dark:text-white">{a.fullName}</div>
-                <div className="mt-0.5 flex items-center gap-1 text-xs font-semibold text-emerald-600 dark:text-emerald-400"><BadgeCheck className="h-3.5 w-3.5" />Verified</div>
+                <div className="mt-0.5 flex items-center gap-1 text-xs font-semibold text-emerald-600 dark:text-emerald-400"><BadgeCheck className="h-3.5 w-3.5" />{t('Verified')}</div>
               </div>
               {a.isDemo && <DemoBadge />}
             </div>
             <div className="mt-5 flex items-end justify-between">
               <div>
-                <div className="text-xs font-semibold uppercase tracking-wider text-ink-400">{EXAMS[a.examType].label}</div>
+                <div className="text-xs font-semibold uppercase tracking-wider text-ink-400">{tx(EXAMS[a.examType].label)}</div>
                 <div className="font-display text-5xl font-extrabold text-brand-600 dark:text-brand-400">{formatScore(a.examType, a.finalScore)}</div>
               </div>
               <div className="text-right text-xs text-ink-500 dark:text-ink-400">
                 {a.startingScore !== null && <div>{formatScore(a.examType, a.startingScore)} → {formatScore(a.examType, a.finalScore)}</div>}
-                {a.studyDurationMonths !== null && <div>in {a.studyDurationMonths} months</div>}
+                {a.studyDurationMonths !== null && <div>{t('in {n} months', { n: a.studyDurationMonths })}</div>}
               </div>
             </div>
             <div className="mt-4 h-2 overflow-hidden rounded-full bg-ink-100 dark:bg-white/10">
@@ -62,7 +64,7 @@ function HeroVisual({ top }: { top: Student[] }) {
           <div className="card flex items-center gap-3 px-4 py-3 shadow-lift">
             <div className="grid h-10 w-10 place-items-center rounded-xl bg-emerald-50 text-emerald-600 dark:bg-emerald-400/10"><TrendingUp className="h-5 w-5" /></div>
             <div>
-              <div className="text-xs text-ink-500 dark:text-ink-400">{b.fullName.split(' ')[0]} · {EXAMS[b.examType].short}</div>
+              <div className="text-xs text-ink-500 dark:text-ink-400">{b.fullName.split(' ')[0]} · {tx(EXAMS[b.examType].short)}</div>
               <div className="font-display text-lg font-extrabold text-ink-900 dark:text-white">{b.startingScore !== null && <>{formatScore(b.examType, b.startingScore)} → </>}{formatScore(b.examType, b.finalScore)}</div>
             </div>
           </div>
@@ -75,7 +77,7 @@ function HeroVisual({ top }: { top: Student[] }) {
           <div className="card flex items-center gap-3 px-4 py-3 shadow-lift">
             <Avatar name={c.fullName} photo={c.photo} size={40} rounded="rounded-xl" />
             <div>
-              <div className="text-xs text-ink-500 dark:text-ink-400">{EXAMS[c.examType].label}</div>
+              <div className="text-xs text-ink-500 dark:text-ink-400">{tx(EXAMS[c.examType].label)}</div>
               <div className="font-display text-lg font-extrabold text-brand-600 dark:text-brand-400">{formatScore(c.examType, c.finalScore)}</div>
             </div>
           </div>
@@ -85,7 +87,7 @@ function HeroVisual({ top }: { top: Student[] }) {
 
       <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.9 }} className="absolute bottom-16 left-2 hidden sm:block"><div className="animate-float [animation-delay:3s]">
         <div className="flex items-center gap-1 rounded-full bg-white px-3 py-1.5 text-xs font-bold text-ink-800 shadow-lift dark:bg-ink-800 dark:text-white">
-          <Star className="h-3.5 w-3.5 fill-amber-400 text-amber-400" /> Published with consent
+          <Star className="h-3.5 w-3.5 fill-amber-400 text-amber-400" /> {t('Published with consent')}
         </div>
       </div>
         </motion.div>
@@ -94,8 +96,9 @@ function HeroVisual({ top }: { top: Student[] }) {
 }
 
 export default function Home() {
+  const { t, tx } = useI18n();
   const BRAND = useBrand();
-  useSeo('Student results', 'See the real results our students have achieved.');
+  useSeo(t('Student results'), t('See the real results our students have achieved.'));
   const { students, status, error, reload } = useStudents();
   const stats = useMemo(() => headlineStats(students), [students]);
   const top = useMemo(() => featured(students, 6), [students]);
@@ -103,10 +106,10 @@ export default function Home() {
   const hasDemo = students.some((s) => s.isDemo);
 
   const statItems = [
-    { icon: Users, label: 'Successful students', value: stats.total, decimals: 0, suffix: '' },
-    { icon: TrendingUp, label: 'Average IELTS score', value: stats.avgIelts, decimals: 1, suffix: '' },
-    { icon: Award, label: 'Highest IELTS', value: stats.highestIelts, decimals: 1, suffix: '' },
-    { icon: CalendarRange, label: 'Years of experience', value: stats.years, decimals: 0, suffix: '+ yrs' },
+    { icon: Users, label: t('Successful students'), value: stats.total, decimals: 0, suffix: '' },
+    { icon: TrendingUp, label: t('Average IELTS score'), value: stats.avgIelts, decimals: 1, suffix: '' },
+    { icon: Award, label: t('Highest IELTS'), value: stats.highestIelts, decimals: 1, suffix: '' },
+    { icon: CalendarRange, label: t('Years of experience'), value: stats.years, decimals: 0, suffix: t('+ yrs') },
   ];
 
   return (
@@ -117,18 +120,18 @@ export default function Home() {
         <div className="container relative grid items-center gap-12 py-14 sm:py-20 lg:grid-cols-[1.1fr_1fr] lg:py-24">
           <div>
             <motion.span initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} className="eyebrow">
-              Since {BRAND.foundedYear} · {BRAND.city}
+              {t('Since {year} · {city}', { year: BRAND.foundedYear, city: tx(BRAND.city) })}
             </motion.span>
             <motion.h1 initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.05, duration: 0.6 }}
               className="mt-6 text-[2.5rem] font-extrabold leading-[1.05] sm:text-6xl lg:text-[4.1rem]">
-              Every result is the start of a <span className="bg-gradient-to-r from-brand-600 to-brand-400 bg-clip-text text-transparent">bigger dream</span>.
+              <Rich className="bg-gradient-to-r from-brand-600 to-brand-400 bg-clip-text text-transparent" text={t('Every result is the start of a *bigger dream*.')} />
             </motion.h1>
             <motion.p initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.12, duration: 0.6 }} className="muted mt-6 max-w-xl text-lg">
-              See the real results our students have achieved.
+              {t('See the real results our students have achieved.')}
             </motion.p>
             <motion.div initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.2, duration: 0.6 }} className="mt-8 flex flex-col gap-3 sm:flex-row">
-              <BookLessonButton className="px-6 py-4 text-base">Book a free lesson <ArrowRight className="h-4 w-4" /></BookLessonButton>
-              <Link to="/results" className="btn-secondary px-6 py-4 text-base">See the results</Link>
+              <BookLessonButton className="px-6 py-4 text-base">{t('Book a free lesson')} <ArrowRight className="h-4 w-4" /></BookLessonButton>
+              <Link to="/results" className="btn-secondary px-6 py-4 text-base">{t('See the results')}</Link>
             </motion.div>
           </div>
           {status === 'ready' ? <HeroVisual top={top} /> : <div className="skeleton mx-auto aspect-square w-full max-w-[460px] rounded-[2.5rem]" />}
@@ -137,7 +140,7 @@ export default function Home() {
 
       {/* STATS */}
       <section className="container pb-8">
-        {hasDemo && <DemoNotice className="mb-6">The figures below are calculated automatically from sample records — they are not real statistics.</DemoNotice>}
+        {hasDemo && <DemoNotice className="mb-6">{t('The figures below are calculated automatically from sample records — they are not real statistics.')}</DemoNotice>}
         <div className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
           {statItems.map((s, i) => (
             <Reveal key={s.label} delay={i * 0.06}>
@@ -152,7 +155,7 @@ export default function Home() {
           ))}
         </div>
         <p className="muted mt-3 text-right text-xs">
-          <Link to="/statistics" className="hover:underline">Full statistics →</Link>
+          <Link to="/statistics" className="hover:underline">{t('Full statistics')} →</Link>
         </p>
       </section>
 
@@ -160,13 +163,13 @@ export default function Home() {
       {status === 'ready' && students.some((s) => s.certificateImage) && (
         <section className="section overflow-hidden">
           <div className="container">
-            <SectionHeading center eyebrow="Certificates" title="Our results" />
+            <SectionHeading center eyebrow={t('Certificates')} title={t('Our results')} />
           </div>
           <Reveal>
             <CertificateMarquee students={students} />
           </Reveal>
           <div className="container mt-8 text-center">
-            <Link to="/results" className="btn-secondary">See all results <ArrowRight className="h-4 w-4" /></Link>
+            <Link to="/results" className="btn-secondary">{t('See all results')} <ArrowRight className="h-4 w-4" /></Link>
           </div>
         </section>
       )}
@@ -174,8 +177,8 @@ export default function Home() {
       {/* FEATURED */}
       <section className="section">
         <div className="container">
-          <SectionHeading eyebrow="Featured" title="Top results"
-            action={<Link to="/results" className="btn-secondary self-start sm:self-auto">All results <ArrowRight className="h-4 w-4" /></Link>} />
+          <SectionHeading eyebrow={t('Featured')} title={t('Top results')}
+            action={<Link to="/results" className="btn-secondary self-start sm:self-auto">{t('All results')} <ArrowRight className="h-4 w-4" /></Link>} />
           {status === 'error' ? (
             <ErrorState message={error} onRetry={reload} />
           ) : (
@@ -198,9 +201,9 @@ export default function Home() {
           <div className="container">
             <SectionHeading
               center
-              eyebrow="In their own words"
-              title="Testimonials"
-              subtitle="What students wrote to their teachers the day their results came out."
+              eyebrow={t('In their own words')}
+              title={t('Testimonials')}
+              subtitle={t('What students wrote to their teachers the day their results came out.')}
             />
           </div>
           <Reveal>
@@ -208,7 +211,7 @@ export default function Home() {
           </Reveal>
           <div className="container mt-8 text-center">
             <Link to="/testimonials" className="btn-secondary">
-              Read all {thanks.length} testimonials <ArrowRight className="h-4 w-4" />
+              {t('Read all {n} testimonials', { n: thanks.length })} <ArrowRight className="h-4 w-4" />
             </Link>
           </div>
         </section>
@@ -222,8 +225,8 @@ export default function Home() {
             <div className="pointer-events-none absolute -bottom-32 left-10 h-72 w-72 rounded-full bg-emerald-400/20 blur-3xl" />
             <div className="relative grid items-center gap-10 lg:grid-cols-2">
               <div>
-                <h2 className="text-3xl font-extrabold text-white sm:text-5xl">Make the next result yours.</h2>
-                <p className="mt-4 max-w-md text-lg text-brand-50/90">Book a free trial lesson: we’ll assess your level and build a personal plan.</p>
+                <h2 className="text-3xl font-extrabold text-white sm:text-5xl">{t('Make the next result yours.')}</h2>
+                <p className="mt-4 max-w-md text-lg text-brand-50/90">{t('Book a free trial lesson: we’ll assess your level and build a personal plan.')}</p>
               </div>
               <div className="rounded-2xl bg-white p-6 text-ink-900 dark:bg-ink-850 dark:text-white sm:p-8">
                 <BookLessonCard />

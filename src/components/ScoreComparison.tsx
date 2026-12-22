@@ -1,24 +1,26 @@
 import { motion } from 'framer-motion';
 import { TrendingUp } from 'lucide-react';
 import type { Student } from '@/types';
+import { Rich, useI18n } from '@/i18n';
 import { EXAMS, formatScore, scoreUnit } from '@/lib/exams';
 
 export function ScoreComparison({ s }: { s: Student }) {
+  const { t, tx } = useI18n();
   const exam = EXAMS[s.examType];
   const pct = (v: number) => ((v - exam.min) / (exam.max - exam.min)) * 100;
   const start = s.startingScore;
   const gain = start === null ? null : s.finalScore - start;
-  const gainLabel = gain === null ? null : s.examType === 'General English' ? `+${gain} ${gain === 1 ? 'level' : 'levels'}` : `+${exam.format(gain)}`;
+  const gainLabel = gain === null ? null : s.examType === 'General English' ? t(gain === 1 ? '+{n} level' : '+{n} levels', { n: gain }) : `+${exam.format(gain)}`;
   const bars = [
-    ...(start === null ? [] : [{ label: 'Starting', value: start, cls: 'bg-ink-300 dark:bg-white/25' }]),
-    { label: 'Final', value: s.finalScore, cls: 'bg-gradient-to-r from-brand-600 to-brand-400' },
+    ...(start === null ? [] : [{ label: t('Starting'), value: start, cls: 'bg-ink-300 dark:bg-white/25' }]),
+    { label: t('Final'), value: s.finalScore, cls: 'bg-gradient-to-r from-brand-600 to-brand-400' },
   ];
   return (
     <div className="card p-6 sm:p-8">
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div>
-          <h2 className="text-xl font-bold">Score comparison</h2>
-          <p className="muted text-sm">{exam.label} · {scoreUnit(s.examType)}</p>
+          <h2 className="text-xl font-bold">{t('Score comparison')}</h2>
+          <p className="muted text-sm">{tx(exam.label)} · {tx(scoreUnit(s.examType))}</p>
         </div>
         {gainLabel && (
           <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-50 px-3 py-1.5 text-sm font-bold text-emerald-700 dark:bg-emerald-400/10 dark:text-emerald-300">
@@ -29,9 +31,9 @@ export function ScoreComparison({ s }: { s: Student }) {
 
       <div className="mt-8 grid grid-cols-[1fr_auto_1fr] items-center gap-4 text-center">
         <div>
-          <div className="muted text-xs font-semibold uppercase tracking-wider">Starting</div>
+          <div className="muted text-xs font-semibold uppercase tracking-wider">{t('Starting')}</div>
           {start === null ? (
-            <div className="muted mt-3 text-sm font-medium">Not published</div>
+            <div className="muted mt-3 text-sm font-medium">{t('Not published')}</div>
           ) : (
             <div className="font-display text-5xl font-extrabold text-ink-400 sm:text-6xl">{formatScore(s.examType, start)}</div>
           )}
@@ -40,7 +42,7 @@ export function ScoreComparison({ s }: { s: Student }) {
           →
         </motion.div>
         <div>
-          <div className="muted text-xs font-semibold uppercase tracking-wider">Final</div>
+          <div className="muted text-xs font-semibold uppercase tracking-wider">{t('Final')}</div>
           <div className="font-display text-5xl font-extrabold text-brand-600 dark:text-brand-400 sm:text-6xl">{formatScore(s.examType, s.finalScore)}</div>
         </div>
       </div>
@@ -66,11 +68,16 @@ export function ScoreComparison({ s }: { s: Student }) {
       </div>
       <p className="muted mt-6 text-sm">
         {start === null ? (
-          <>The starting score and study time were not published, so only the final result is shown.</>
+          t('The starting score and study time were not published, so only the final result is shown.')
         ) : (
-          <>
-            Progress{s.studyDurationMonths !== null && <> over {s.studyDurationMonths} months</>}: <strong className="text-ink-800 dark:text-white">{Math.round(pct(s.finalScore) - pct(start))}%</strong> of the scale.
-          </>
+          <Rich
+            className="font-bold text-ink-800 dark:text-white"
+            text={
+              s.studyDurationMonths !== null
+                ? t('Progress over {n} months: *{p}%* of the scale.', { n: s.studyDurationMonths, p: Math.round(pct(s.finalScore) - pct(start)) })
+                : t('Progress: *{p}%* of the scale.', { p: Math.round(pct(s.finalScore) - pct(start)) })
+            }
+          />
         )}
       </p>
     </div>
