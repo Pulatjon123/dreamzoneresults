@@ -60,7 +60,7 @@ export default function StudentProfile() {
           {s.isDemo && <DemoNotice className="mb-8">{tr('This profile is a fictional sample — not a real student.')}</DemoNotice>}
           <div className="grid items-center gap-8 md:grid-cols-[auto_1fr_auto]">
             <Reveal>
-              <div className="relative w-fit">
+              <div className="relative max-md:w-fit">
                 <Avatar name={s.fullName} photo={s.photo} size={168} rounded="rounded-[2rem]" className="shadow-lift" />
                 {s.isVerified && (
                   <span className="absolute -bottom-3 left-1/2 grid h-10 w-10 -translate-x-1/2 place-items-center rounded-full bg-emerald-500 text-white ring-4 ring-white dark:ring-ink-950" title={tr('Verified')}>

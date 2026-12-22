@@ -28,7 +28,7 @@ export function ThanksCard({ t, compact = false, className }: { t: ThanksWithStu
             type="button"
             onClick={() => setShowOriginal((v) => !v)}
             aria-expanded={showOriginal}
-            className="-my-1.5 inline-flex items-center gap-1.5 py-1.5 text-xs font-semibold text-brand-700 hover:underline dark:text-brand-300"
+            className="inline-flex items-center gap-1.5 phone:-my-1.5 phone:py-1.5 text-xs font-semibold text-brand-700 hover:underline dark:text-brand-300"
           >
             <Languages className="h-3.5 w-3.5" aria-hidden />
             {showOriginal ? tr('Hide original') : tr('Show original ({lang})', { lang: tx(LANGUAGE_NAMES[t.originalLanguage ?? 'uz'] ?? 'Uzbek') })}

@@ -73,7 +73,7 @@ export default function AdminStudents() {
       ) : (
         <ul className="grid grid-cols-1 gap-2">
           {list.map((s) => (
-            <li key={s.id} className={cn('card flex flex-col gap-1 p-3 [contain-intrinsic-size:auto_120px] [content-visibility:auto] sm:flex-row sm:items-center sm:gap-3 sm:[contain-intrinsic-size:auto_70px]', !s.hasConsent && 'opacity-70')}>
+            <li key={s.id} className={cn('card flex flex-col gap-1 p-3 max-sm:[contain-intrinsic-size:auto_120px] max-sm:[content-visibility:auto] sm:flex-row sm:items-center sm:gap-3', !s.hasConsent && 'opacity-70')}>
               <div className="flex min-w-0 flex-1 items-center gap-3">
                 <Avatar name={s.fullName} photo={s.photo} size={44} rounded="rounded-xl" />
                 <div className="min-w-0">

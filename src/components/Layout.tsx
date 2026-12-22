@@ -39,7 +39,7 @@ export function ThemeToggle() {
   const { t } = useI18n();
   const { theme, toggle } = useTheme();
   return (
-    <button onClick={toggle} className="btn-ghost h-11 w-11 p-0 max-[359px]:w-10" aria-label={t(theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode')}>
+    <button onClick={toggle} className="btn-ghost h-10 w-10 p-0 phone:h-11 phone:w-11 max-[359px]:!w-10" aria-label={t(theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode')}>
       <AnimatePresence mode="wait" initial={false}>
         <motion.span key={theme} initial={{ rotate: -90, opacity: 0 }} animate={{ rotate: 0, opacity: 1 }} exit={{ rotate: 90, opacity: 0 }} transition={{ duration: 0.18 }}>
           {theme === 'dark' ? <Sun className="h-5 w-5" /> : <Moon className="h-5 w-5" />}
@@ -88,7 +88,7 @@ function Header() {
           <ThemeToggle />
           {/* The full Russian text is too long for the header on a tablet. */}
           <BookLessonButton className="hidden whitespace-nowrap px-4 py-2.5 sm:inline-flex">{lang === 'ru' ? t('Free lesson') : undefined}</BookLessonButton>
-          <button className="btn-ghost h-11 w-11 p-0 max-[359px]:w-10 lg:hidden" onClick={() => setOpen((o) => !o)} aria-expanded={open} aria-controls="mobile-nav" aria-label={t(open ? 'Close menu' : 'Open menu')}>
+          <button className="btn-ghost h-10 w-10 p-0 phone:h-11 phone:w-11 max-[359px]:!w-10 lg:hidden" onClick={() => setOpen((o) => !o)} aria-expanded={open} aria-controls="mobile-nav" aria-label={t(open ? 'Close menu' : 'Open menu')}>
             {open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
           </button>
         </div>
@@ -133,7 +133,7 @@ function Footer() {
         <div>
           <h3 className="text-sm font-bold">{t('Pages')}</h3>
           <ul className="mt-2 text-sm sm:mt-4 sm:space-y-2.5">
-            {NAV.map((n) => <li key={n.to}><Link to={n.to} className="muted inline-block py-2.5 hover:text-ink-900 dark:hover:text-white sm:py-0">{t(n.label)}</Link></li>)}
+            {NAV.map((n) => <li key={n.to}><Link to={n.to} className="muted inline-block py-2.5 hover:text-ink-900 dark:hover:text-white sm:inline sm:py-0">{t(n.label)}</Link></li>)}
           </ul>
         </div>
         <div>

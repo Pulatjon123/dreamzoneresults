@@ -23,7 +23,7 @@ function FilterSelect({ id, label, value, onChange, className, children }: { id:
     <div className={cn('relative', className)}>
       <label htmlFor={id} className="sr-only">{label}</label>
       <select id={id} value={value} onChange={(e) => onChange(e.target.value)}
-        className={cn('input cursor-pointer appearance-none truncate pr-8 sm:pr-10 [&>option]:text-ink-900 dark:[&>option]:text-white', !value && 'max-sm:text-transparent dark:max-sm:text-transparent', value && 'border-brand-600 font-semibold text-brand-700 dark:border-brand-400 dark:text-brand-300')}>
+        className={cn('input cursor-pointer appearance-none truncate pr-8 sm:pr-10 max-sm:[&>option]:text-ink-900 dark:max-sm:[&>option]:text-white', !value && 'max-sm:text-transparent dark:max-sm:text-transparent', value && 'border-brand-600 font-semibold text-brand-700 dark:border-brand-400 dark:text-brand-300')}>
         {children}
       </select>
       {/* "All exams" and the like don't fit half a phone screen, so phones show the short name. */}
@@ -128,7 +128,7 @@ export default function Results() {
           <p className="muted text-sm" aria-live="polite">
             {status === 'ready' && <Rich className="font-bold text-ink-900 dark:text-white" text={t(filtered.length === 1 ? '*{n}* result found' : '*{n}* results found', { n: filtered.length })} />}
           </p>
-          {filtering && <button className="-my-2 inline-flex items-center gap-1 py-2 pl-3 text-sm font-semibold text-brand-600 hover:underline dark:text-brand-400" onClick={clearAll}><X className="h-4 w-4" />{t('Clear')}</button>}
+          {filtering && <button className="inline-flex items-center gap-1 text-sm phone:-my-2 phone:py-2 phone:pl-3 font-semibold text-brand-600 hover:underline dark:text-brand-400" onClick={clearAll}><X className="h-4 w-4" />{t('Clear')}</button>}
         </div>
         {status === 'error' && <ErrorState message={error} onRetry={reload} />}
         {status === 'loading' && (

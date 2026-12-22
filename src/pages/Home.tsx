@@ -161,7 +161,7 @@ export default function Home() {
           ))}
         </div>
         <p className="muted mt-3 text-right text-xs">
-          <Link to="/statistics" className="inline-block py-2 text-sm hover:underline sm:py-0 sm:text-xs">{t('Full statistics')} →</Link>
+          <Link to="/statistics" className="inline-block py-2 text-sm hover:underline sm:inline sm:py-0 sm:text-xs">{t('Full statistics')} →</Link>
         </p>
       </section>
 
