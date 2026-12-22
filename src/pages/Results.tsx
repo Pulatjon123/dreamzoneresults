@@ -23,10 +23,12 @@ function FilterSelect({ id, label, value, onChange, className, children }: { id:
     <div className={cn('relative', className)}>
       <label htmlFor={id} className="sr-only">{label}</label>
       <select id={id} value={value} onChange={(e) => onChange(e.target.value)}
-        className={cn('input cursor-pointer appearance-none truncate pr-10', value && 'border-brand-600 font-semibold text-brand-700 dark:border-brand-400 dark:text-brand-300')}>
+        className={cn('input cursor-pointer appearance-none truncate pr-8 sm:pr-10 [&>option]:text-ink-900 dark:[&>option]:text-white', !value && 'max-sm:text-transparent dark:max-sm:text-transparent', value && 'border-brand-600 font-semibold text-brand-700 dark:border-brand-400 dark:text-brand-300')}>
         {children}
       </select>
-      <ChevronDown className="pointer-events-none absolute right-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-ink-400" aria-hidden />
+      {/* "All exams" and the like don't fit half a phone screen, so phones show the short name. */}
+      {!value && <span aria-hidden className="pointer-events-none absolute inset-y-0 left-4 right-8 flex items-center truncate text-ink-900 dark:text-white sm:hidden">{label}</span>}
+      <ChevronDown className="pointer-events-none absolute right-3 sm:right-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-ink-400" aria-hidden />
     </div>
   );
 }
