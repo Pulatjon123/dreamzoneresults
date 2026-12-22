@@ -14,7 +14,7 @@ export function useStudents() {
 
 /**
  * The same without CEFR. CEFR results are shown only in the Results section (and on their own pages),
- * so the home page, statistics and timeline use this list.
+ * so the home page and timeline use this list. The statistics count every exam.
  */
 export function useMainStudents() {
   const all = useStudents();

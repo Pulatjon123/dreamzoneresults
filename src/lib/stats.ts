@@ -20,16 +20,26 @@ const median = (xs: number[]) => {
 
 export const byExam = (list: Student[], exam: ExamType) => list.filter((s) => s.examType === exam);
 
+/** One student can have several results (say IELTS and CEFR); spelling marks are ignored when matching names. */
+const personKey = (name: string) => name.toLowerCase().replace(/[^\p{L}\s]/gu, '').trim().split(/\s+/).sort().join(' ');
+
 export function headlineStats(list: Student[], now = new Date()) {
   const ielts = byExam(list, 'IELTS');
   const finals = ielts.map((s) => s.finalScore);
+  const cefr = byExam(list, 'CEFR').map((s) => s.finalScore);
   return {
+    /** number of results */
     total: list.length,
+    /** number of different students */
+    people: new Set(list.map((s) => personKey(s.fullName))).size,
     verified: list.filter((s) => s.isVerified).length,
     ieltsCount: ielts.length,
     avgIelts: round1(avg(finals)),
     medianIelts: median(finals),
     highestIelts: finals.length ? Math.max(...finals) : 0,
+    cefrCount: cefr.length,
+    avgCefr: round1(avg(cefr)),
+    highestCefr: cefr.length ? Math.max(...cefr) : 0,
     avgIeltsGain: avgKnown(ielts.map(gainOf)),
     /** how many IELTS records have a published starting score */
     ieltsGainCount: ielts.filter((s) => s.startingScore !== null).length,
@@ -62,6 +72,17 @@ export function ieltsDistribution(list: Student[]) {
   const bands = [4, 4.5, 5, 5.5, 6, 6.5, 7, 7.5, 8, 8.5, 9];
   const ielts = byExam(list, 'IELTS');
   return bands.map((b) => ({ band: b.toFixed(1), count: ielts.filter((s) => s.finalScore === b).length }));
+}
+
+/** Students per CEFR overall score, from the lowest to the highest published score. */
+export function cefrDistribution(list: Student[]) {
+  const scores = byExam(list, 'CEFR').map((s) => Math.round(s.finalScore));
+  if (!scores.length) return [];
+  const min = Math.min(...scores);
+  return Array.from({ length: Math.max(...scores) - min + 1 }, (_, i) => ({
+    score: String(min + i),
+    count: scores.filter((x) => x === min + i).length,
+  }));
 }
 
 export function teacherStats(list: Student[]) {

@@ -2,7 +2,7 @@ import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { ArrowRight, Award, BadgeCheck, CalendarRange, Star, TrendingUp, Users } from 'lucide-react';
 import { useMemo } from 'react';
-import { useMainStudents } from '@/data/StudentsContext';
+import { useMainStudents, useStudents } from '@/data/StudentsContext';
 import { useBrand } from '@/data/store';
 import { Rich, useI18n } from '@/i18n';
 import { useSeo } from '@/hooks/useSeo';
@@ -100,16 +100,22 @@ export default function Home() {
   const BRAND = useBrand();
   useSeo(t('Student results'), t('See the real results our students have achieved.'));
   const { students, status, error, reload } = useMainStudents();
-  const stats = useMemo(() => headlineStats(students), [students]);
+  // The numbers cover every exam; the rest of this page shows no CEFR results.
+  const { students: all } = useStudents();
+  const stats = useMemo(() => headlineStats(all), [all]);
   const top = useMemo(() => featured(students, 6), [students]);
   const { thanks } = useThanks();
   const hasDemo = students.some((s) => s.isDemo);
 
   const statItems = [
-    { icon: Users, label: t('Successful students'), value: stats.total, decimals: 0, suffix: '' },
+    { icon: Users, label: t('Successful students'), value: stats.people, decimals: 0, suffix: '' },
     { icon: TrendingUp, label: t('Average IELTS score'), value: stats.avgIelts, decimals: 1, suffix: '' },
     { icon: Award, label: t('Highest IELTS'), value: stats.highestIelts, decimals: 1, suffix: '' },
     { icon: CalendarRange, label: t('Years of experience'), value: stats.years, decimals: 0, suffix: t('+ yrs') },
+    ...(stats.cefrCount ? [
+      { icon: TrendingUp, label: t('Average CEFR score'), value: stats.avgCefr, decimals: 1, suffix: '/75' },
+      { icon: Award, label: t('Highest CEFR'), value: stats.highestCefr, decimals: 0, suffix: '/75' },
+    ] : []),
   ];
 
   return (
@@ -141,7 +147,7 @@ export default function Home() {
       {/* STATS */}
       <section className="container pb-8">
         {hasDemo && <DemoNotice className="mb-6">{t('The figures below are calculated automatically from sample records — they are not real statistics.')}</DemoNotice>}
-        <div className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
+        <div className={`grid grid-cols-2 gap-3 sm:gap-4 ${statItems.length > 4 ? 'lg:grid-cols-3' : 'lg:grid-cols-4'}`}>
           {statItems.map((s, i) => (
             <Reveal key={s.label} delay={i * 0.06}>
               <div className="card h-full p-5 sm:p-6">

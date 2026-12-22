@@ -1,11 +1,11 @@
 import { useMemo, type ReactNode } from 'react';
 import { Bar, BarChart, CartesianGrid, Line, LineChart, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts';
 import { Award, Gauge, Timer, TrendingUp, Users } from 'lucide-react';
-import { useMainStudents } from '@/data/StudentsContext';
+import { useStudents } from '@/data/StudentsContext';
 import { useI18n } from '@/i18n';
 import { useSeo } from '@/hooks/useSeo';
 import { useTheme } from '@/hooks/useTheme';
-import { headlineStats, ieltsDistribution, perYear } from '@/lib/stats';
+import { cefrDistribution, headlineStats, ieltsDistribution, perYear } from '@/lib/stats';
 import { Counter, DemoNotice, ErrorState, Reveal } from '@/components/ui';
 import { cn } from '@/lib/utils';
 
@@ -58,23 +58,28 @@ function ChartCard({ title, subtitle, children, table, className }: { className?
 export default function Stats() {
   const { t } = useI18n();
   useSeo(t('Statistics'), t('Statistics calculated automatically from student records.'));
-  const { students, status, error, reload } = useMainStudents();
+  const { students, status, error, reload } = useStudents();
   const c = useChartTheme();
 
   const h = useMemo(() => headlineStats(students), [students]);
   const years = useMemo(() => perYear(students), [students]);
   const dist = useMemo(() => ieltsDistribution(students), [students]);
+  const cefrDist = useMemo(() => cefrDistribution(students), [students]);
 
   if (status === 'error') return <div className="container py-16"><ErrorState message={error} onRetry={reload} /></div>;
   const ready = status === 'ready';
 
   const axis = { stroke: c.axis, fontSize: 12, tickLine: false, axisLine: false } as const;
   const tiles: Array<{ icon: typeof Users; label: string; value: number | null; d: number; prefix?: string; suffix?: string; note?: string }> = [
-    { icon: Users, label: t('Successful students'), value: h.total, d: 0 },
+    { icon: Users, label: t('Successful students'), value: h.people, d: 0 },
     { icon: TrendingUp, label: t('Average IELTS'), value: h.avgIelts, d: 1 },
     { icon: Award, label: t('Highest IELTS'), value: h.highestIelts, d: 1 },
     { icon: Gauge, label: t('Median IELTS'), value: h.medianIelts, d: 1 },
     { icon: TrendingUp, label: t('Average gain (IELTS)'), value: h.avgIeltsGain, d: 1, prefix: '+', note: h.ieltsGainCount < h.ieltsCount ? t('from {n} of {total} with a published starting score', { n: h.ieltsGainCount, total: h.ieltsCount }) : undefined },
+    ...(h.cefrCount ? [
+      { icon: TrendingUp, label: t('Average CEFR score'), value: h.avgCefr, d: 1, suffix: '/75' },
+      { icon: Award, label: t('Highest CEFR'), value: h.highestCefr, d: 0, suffix: '/75' },
+    ] : []),
     { icon: Timer, label: t('Average study time'), value: h.avgMonths, d: 1, suffix: t(' mo'), note: h.monthsCount < h.total ? (h.monthsCount ? t('from {n} of {total} records', { n: h.monthsCount, total: h.total }) : t('not published yet')) : undefined },
   ];
 
@@ -87,7 +92,7 @@ export default function Stats() {
       </header>
       {students.some((s) => s.isDemo) && <DemoNotice className="mt-6">{t('These statistics are calculated from {n} sample records. The charts update automatically when real data is added.', { n: students.length })}</DemoNotice>}
 
-      <div className="mt-8 grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-6">
+      <div className="mt-8 grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
         {tiles.map((tile) => (
           <div key={tile.label} className="card p-4 sm:p-5">
             <tile.icon className="h-4 w-4 text-brand-600 dark:text-brand-400" aria-hidden />
@@ -127,7 +132,7 @@ export default function Stats() {
             </ResponsiveContainer>
           </ChartCard>
 
-          <ChartCard className="lg:col-span-2" title={t('IELTS final score distribution')} subtitle={`n = ${h.ieltsCount}`} table={{ head: [t('Band'), t('Students')], rows: dist.map((d) => [d.band, d.count]) }}>
+          <ChartCard className={cefrDist.length ? undefined : 'lg:col-span-2'} title={t('IELTS final score distribution')} subtitle={`n = ${h.ieltsCount}`} table={{ head: [t('Band'), t('Students')], rows: dist.map((d) => [d.band, d.count]) }}>
             <ResponsiveContainer>
               <BarChart data={dist} margin={{ top: 4, right: 4, left: -24, bottom: 0 }} barCategoryGap={2}>
                 <CartesianGrid vertical={false} stroke={c.grid} />
@@ -138,6 +143,20 @@ export default function Stats() {
               </BarChart>
             </ResponsiveContainer>
           </ChartCard>
+
+          {cefrDist.length > 0 && (
+            <ChartCard title={t('CEFR final score distribution')} subtitle={`n = ${h.cefrCount}`} table={{ head: [t('Score'), t('Students')], rows: cefrDist.map((d) => [d.score, d.count]) }}>
+              <ResponsiveContainer>
+                <BarChart data={cefrDist} margin={{ top: 4, right: 4, left: -24, bottom: 0 }} barCategoryGap={2}>
+                  <CartesianGrid vertical={false} stroke={c.grid} />
+                  <XAxis dataKey="score" {...axis} />
+                  <YAxis allowDecimals={false} {...axis} />
+                  <Tooltip cursor={{ fill: c.cursor }} content={<ChartTooltip value={(n) => t('students: {n}', { n })} title={(b) => `${b}/75`} />} />
+                  <Bar dataKey="count" fill={c.mark} radius={[4, 4, 0, 0]} />
+                </BarChart>
+              </ResponsiveContainer>
+            </ChartCard>
+          )}
         </div>
       )}
 
