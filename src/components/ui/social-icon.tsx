@@ -1,14 +1,15 @@
 import { useId, type ReactNode } from 'react';
+import { cn } from '@/lib/utils';
 
 /** White rounded icon button that grows on hover (adapted from the 21st.dev "Social Icon" component). */
-function IconLink({ href, label, external = true, children }: { href: string; label: string; external?: boolean; children: ReactNode }) {
+function IconLink({ href, label, external = true, large = false, children }: { href: string; label: string; external?: boolean; large?: boolean; children: ReactNode }) {
   return (
     <a
       href={href}
       aria-label={label}
       title={label}
       {...(external ? { target: '_blank', rel: 'noreferrer' } : {})}
-      className="inline-flex h-11 w-14 shrink-0 items-center justify-center rounded-xl border border-ink-200 bg-white shadow-sm transition-all duration-300 hover:scale-[1.2] hover:bg-ink-100 focus-visible:scale-[1.2] motion-reduce:transition-none motion-reduce:hover:scale-100"
+      className={cn('inline-flex shrink-0 items-center justify-center rounded-xl border border-ink-200 bg-white shadow-sm transition-all duration-300 hover:scale-[1.2] hover:bg-ink-100 focus-visible:scale-[1.2] motion-reduce:transition-none motion-reduce:hover:scale-100', large ? 'h-14 w-[4.5rem] [&_svg]:h-7 [&_svg]:w-7' : 'h-11 w-14')}
     >
       {children}
     </a>
@@ -58,14 +59,14 @@ const LocationIcon = () => (
   </svg>
 );
 
-/** Call, Telegram, Instagram and Location, in one row. Instagram is left out when no account is set. */
-export function SocialIcons({ call, telegram, instagram, location }: { call: string; telegram: string; instagram?: string; location: string }) {
+/** Call, Telegram, Instagram and Location, in one row. Instagram and Location are left out when not given. */
+export function SocialIcons({ call, telegram, instagram, location, large, className }: { call: string; telegram: string; instagram?: string; location?: string; large?: boolean; className?: string }) {
   return (
-    <div className="flex items-center gap-3">
-      <IconLink href={call} label="Call us" external={false}><CallIcon /></IconLink>
-      <IconLink href={telegram} label="Telegram"><TelegramIcon /></IconLink>
-      {instagram && <IconLink href={instagram} label="Instagram"><InstagramIcon /></IconLink>}
-      <IconLink href={location} label="Location on the map"><LocationIcon /></IconLink>
+    <div className={cn('flex items-center', large ? 'gap-4' : 'gap-3', className)}>
+      <IconLink large={large} href={call} label={`Call us: ${call.replace('tel:', '')}`} external={false}><CallIcon /></IconLink>
+      <IconLink large={large} href={telegram} label="Telegram"><TelegramIcon /></IconLink>
+      {instagram && <IconLink large={large} href={instagram} label="Instagram"><InstagramIcon /></IconLink>}
+      {location && <IconLink large={large} href={location} label="Location on the map"><LocationIcon /></IconLink>}
     </div>
   );
 }

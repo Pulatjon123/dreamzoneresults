@@ -28,11 +28,6 @@ export const DEFAULT_BRAND: Brand = {
 };
 
 export const phoneHref = (phone: string) => `tel:${phone.replace(/[^\d+]/g, '')}`;
-export const telegramHandle = (url: string) => {
-  const m = url.match(/t\.me\/([^/?#]+)/i);
-  return m ? `@${m[1]}` : url;
-};
-
 /** Accepts "@handle", "handle" or a full instagram.com link. */
 export const instagramHandle = (v: string) => {
   const m = v.trim().match(/instagram\.com\/([^/?#]+)/i);

@@ -1,9 +1,10 @@
 import { BookLessonCard } from '@/components/BookLesson';
-import { Clock, MapPin, Phone, Send, ExternalLink, Instagram } from 'lucide-react';
-import { instagramHandle, instagramUrl, mapLinks, phoneHref, telegramHandle } from '@/config/brand';
+import { Clock, MapPin, ExternalLink } from 'lucide-react';
+import { instagramUrl, mapLinks, phoneHref } from '@/config/brand';
 import { useBrand } from '@/data/store';
 import { useSeo } from '@/hooks/useSeo';
 import { Reveal } from '@/components/ui';
+import { SocialIcons } from '@/components/ui/social-icon';
 
 export default function Contact() {
   const BRAND = useBrand();
@@ -27,22 +28,13 @@ export default function Contact() {
 
         <div className="space-y-4">
           <Reveal delay={0.05}>
-            <div className="grid gap-3 sm:grid-cols-2">
-              <a href={BRAND.telegram} target="_blank" rel="noreferrer" className="card group flex items-center gap-4 p-5 transition hover:-translate-y-0.5 hover:shadow-lift">
-                <span className="grid h-12 w-12 place-items-center rounded-2xl bg-sky-500 text-white"><Send className="h-5 w-5" /></span>
-                <span><span className="block font-bold">Telegram</span><span className="muted text-sm">{telegramHandle(BRAND.telegram)}</span></span>
-              </a>
-              <a href={phoneHref(BRAND.phone)} className="card group flex items-center gap-4 p-5 transition hover:-translate-y-0.5 hover:shadow-lift">
-                <span className="grid h-12 w-12 place-items-center rounded-2xl bg-emerald-500 text-white"><Phone className="h-5 w-5" /></span>
-                <span><span className="block font-bold">Call us</span><span className="muted text-sm tabular-nums">{BRAND.phone}</span></span>
-              </a>
-              {BRAND.instagram && (
-                <a href={instagramUrl(BRAND.instagram)} target="_blank" rel="noreferrer" className="card group flex items-center gap-4 p-5 transition hover:-translate-y-0.5 hover:shadow-lift sm:col-span-2">
-                  <span className="grid h-12 w-12 place-items-center rounded-2xl bg-gradient-to-br from-amber-400 via-rose-500 to-fuchsia-600 text-white"><Instagram className="h-5 w-5" /></span>
-                  <span><span className="block font-bold">Instagram</span><span className="muted text-sm">{instagramHandle(BRAND.instagram)}</span></span>
-                </a>
-              )}
-            </div>
+            <SocialIcons
+              large
+              className="justify-center py-2"
+              call={phoneHref(BRAND.phone)}
+              telegram={BRAND.telegram}
+              instagram={BRAND.instagram ? instagramUrl(BRAND.instagram) : undefined}
+            />
           </Reveal>
           <Reveal delay={0.1}>
             <div className="card overflow-hidden">
