@@ -29,9 +29,9 @@ function roundRect(ctx: CanvasRenderingContext2D, x: number, y: number, w: numbe
 }
 
 /** Renders a 1080×1920 social story card and resolves with a PNG blob. */
-export async function renderStoryCard(s: Student, BRAND: Brand, { t, tx, lang }: I18n): Promise<Blob> {
-  // The heading font has no Cyrillic, so Russian falls back to Inter: make sure those letters are loaded too.
-  if (lang === 'ru') await Promise.all(['500', '600', '700', '800'].map((w) => document.fonts?.load(`${w} 40px Inter`, 'Я'))).catch(() => {});
+export async function renderStoryCard(s: Student, BRAND: Brand, { t, tx }: I18n): Promise<Blob> {
+  // The browser fetches each alphabet of the font separately: load every letter group the card can use.
+  await Promise.all(['500', '600', '700', '800'].map((w) => document.fonts?.load(`${w} 40px Manrope`, 'AʻЯ→✓'))).catch(() => {});
   await document.fonts?.ready;
   const canvas = document.createElement('canvas');
   canvas.width = W;
@@ -83,7 +83,7 @@ export async function renderStoryCard(s: Student, BRAND: Brand, { t, tx, lang }:
   ctx.fillStyle = '#fff';
   ctx.textAlign = 'left';
   ctx.textBaseline = 'middle';
-  ctx.font = '800 44px "Plus Jakarta Sans", Inter, sans-serif';
+  ctx.font = '800 44px Manrope, sans-serif';
   ctx.fillText(BRAND.name.toUpperCase(), 196, 154);
 
   // Photo / silhouette portrait
@@ -126,7 +126,7 @@ export async function renderStoryCard(s: Student, BRAND: Brand, { t, tx, lang }:
 
   // Verified pill
   if (s.isVerified) {
-    ctx.font = '700 30px Inter, sans-serif';
+    ctx.font = '700 30px Manrope, sans-serif';
     const label = `✓  ${t('Verified result')}`;
     const tw = ctx.measureText(label).width + 64;
     roundRect(ctx, cx - tw / 2, cy + r - 10, tw, 64, 32);
@@ -142,9 +142,12 @@ export async function renderStoryCard(s: Student, BRAND: Brand, { t, tx, lang }:
   ctx.textAlign = 'center';
   ctx.textBaseline = 'alphabetic';
   ctx.fillStyle = '#fff';
-  ctx.font = '800 84px "Plus Jakarta Sans", Inter, sans-serif';
+  ctx.font = '800 84px Manrope, sans-serif';
+  // Long names shrink to keep a margin on both sides.
+  const nameSize = Math.min(84, Math.floor((84 * (W - 160)) / ctx.measureText(s.fullName).width));
+  ctx.font = `800 ${nameSize}px Manrope, sans-serif`;
   ctx.fillText(s.fullName, cx, 980);
-  ctx.font = '500 36px Inter, sans-serif';
+  ctx.font = '500 36px Manrope, sans-serif';
   ctx.fillStyle = 'rgba(255,255,255,0.7)';
   ctx.fillText(`${tx(EXAMS[s.examType].label)} · ${s.achievementYear}`, cx, 1040);
 
@@ -156,14 +159,14 @@ export async function renderStoryCard(s: Student, BRAND: Brand, { t, tx, lang }:
   ctx.lineWidth = 2;
   ctx.stroke();
 
-  ctx.font = '600 32px Inter, sans-serif';
+  ctx.font = '600 32px Manrope, sans-serif';
   ctx.fillStyle = 'rgba(255,255,255,0.6)';
   ctx.fillText(t('FINAL RESULT'), cx, 1190);
-  ctx.font = '800 220px "Plus Jakarta Sans", Inter, sans-serif';
+  ctx.font = '800 220px Manrope, sans-serif';
   ctx.fillStyle = '#fff';
   ctx.fillText(formatScore(s.examType, s.finalScore), cx, 1400);
 
-  ctx.font = '600 40px Inter, sans-serif';
+  ctx.font = '600 40px Manrope, sans-serif';
   ctx.fillStyle = 'rgba(255,255,255,0.8)';
   ctx.fillText(
     [
@@ -177,10 +180,10 @@ export async function renderStoryCard(s: Student, BRAND: Brand, { t, tx, lang }:
   );
 
   // Footer
-  ctx.font = '500 32px Inter, sans-serif';
+  ctx.font = '500 32px Manrope, sans-serif';
   ctx.fillStyle = 'rgba(255,255,255,0.75)';
   if (s.teacher) ctx.fillText(`${t('Teacher')}: ${s.teacher}`, cx, 1680);
-  ctx.font = '700 36px Inter, sans-serif';
+  ctx.font = '700 36px Manrope, sans-serif';
   ctx.fillStyle = '#fff';
   ctx.fillText(t('Every result is the start of a *bigger dream*.').replace(/\*/g, ''), cx, 1760);
 
@@ -189,7 +192,7 @@ export async function renderStoryCard(s: Student, BRAND: Brand, { t, tx, lang }:
     ctx.fillStyle = '#f59e0b';
     ctx.fill();
     ctx.fillStyle = '#1c1917';
-    ctx.font = '800 28px Inter, sans-serif';
+    ctx.font = '800 28px Manrope, sans-serif';
     ctx.textBaseline = 'middle';
     ctx.fillText(t('DEMO — sample data'), cx, 1841);
   }
