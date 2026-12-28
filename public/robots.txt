@@ -1,0 +1,4 @@
+User-agent: *
+Disallow: /admin
+
+Sitemap: https://dreamzoneresults.vercel.app/sitemap.xml

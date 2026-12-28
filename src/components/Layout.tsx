@@ -8,7 +8,6 @@ import { useStudents } from '@/data/StudentsContext';
 import { useTheme } from '@/hooks/useTheme';
 import { cn } from '@/lib/utils';
 import { LogoMark } from './LogoMark';
-import { AdminFab } from './AdminFab';
 import { BookLessonButton } from './BookLesson';
 import { SocialIcons } from './ui/social-icon';
 import { LanguageSelector } from './ui/language-selector-dropdown';
@@ -186,7 +185,6 @@ export function Layout() {
         </motion.div>
       </main>
       <Footer />
-      <AdminFab />
     </div>
   );
 }
