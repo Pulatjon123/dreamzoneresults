@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
 import { supabase } from '@/lib/supabase';
+import { uzbekFor } from '@/data/thanksUz';
 import { useStudents } from '@/data/StudentsContext';
 import type { Student } from '@/types';
 import { useI18n, type Lang } from '@/i18n';
@@ -15,6 +16,8 @@ export interface Thanks {
   /** The message as written, when it was translated */
   textOriginal: string | null;
   originalLanguage: string | null;
+  /** Uzbek translation, only for messages written in English or partly in English */
+  textUz: string | null;
   /** Russian translation, filled in only on the Russian site and only while the original is unchanged */
   textRu: string | null;
   /** ISO date */
@@ -49,6 +52,7 @@ function load(): Promise<Thanks[]> {
       textEn: String(r.text_en),
       textOriginal: (r.text_original as string) || null,
       originalLanguage: (r.original_language as string) || null,
+      textUz: uzbekFor(String(r.id), (r.text_original as string) || null),
       textRu: null,
       messageDate: String(r.message_date),
       sourceUrl: (r.source_url as string) || null,
@@ -90,10 +94,10 @@ export function useThanks() {
   return { thanks, loading: rows === null };
 }
 
-/** The message in the visitor's language: Uzbek as written, otherwise translated. */
+/** The message in the visitor's language: as written when that is Uzbek, otherwise translated. */
 export function thanksText(t: Thanks, lang: Lang) {
   if (lang === 'en') return t.textEn;
-  return (lang === 'ru' ? t.textRu : null) ?? t.textOriginal ?? t.textEn;
+  return (lang === 'ru' ? t.textRu : null) ?? t.textUz ?? t.textOriginal ?? t.textEn;
 }
 
 export const LANGUAGE_NAMES: Record<string, string> = { uz: 'Uzbek', ru: 'Russian', en: 'English' };

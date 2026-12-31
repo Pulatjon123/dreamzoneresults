@@ -141,6 +141,7 @@ export const MESSAGES = {
   'Testimonials will appear here soon.': ['Fikrlar tez orada shu yerda paydo bo‘ladi.', 'Отзывы скоро появятся здесь.'],
   '{n} testimonials': ['{n} ta fikr', 'Отзывов: {n}'],
   '{n} testimonial': ['{n} ta fikr', 'Отзывов: {n}'],
+  'Show original': ['Asl matnni ko‘rsatish', 'Показать оригинал'],
   'Hide original': ['Asl matnni yashirish', 'Скрыть оригинал'],
   'Show original ({lang})': ['Asl matnni ko‘rsatish ({lang})', 'Показать оригинал ({lang})'],
   'Parent of {name}': ['{name}ning ota-onasi', 'От родителей: {name}'],

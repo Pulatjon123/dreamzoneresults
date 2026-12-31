@@ -14,7 +14,8 @@ export function ThanksCard({ t, compact = false, className }: { t: ThanksWithStu
   const { t: tr, tx, lang } = useI18n();
   const s = t.student;
   const text = thanksText(t, lang);
-  const translated = !!t.textOriginal && text !== t.textOriginal;
+  const letters = (v: string) => v.toLowerCase().replace(/[^\p{L}\d]/gu, '');
+  const translated = !!t.textOriginal && letters(text) !== letters(t.textOriginal);
   return (
     <figure className={cn('card relative flex flex-col p-6', compact ? 'h-full w-[300px] shrink-0 sm:w-[360px]' : '', className)}>
       <Quote className="h-7 w-7 text-brand-200 dark:text-brand-500/40" aria-hidden />
@@ -31,7 +32,7 @@ export function ThanksCard({ t, compact = false, className }: { t: ThanksWithStu
             className="inline-flex items-center gap-1.5 phone:-my-1.5 phone:py-1.5 text-xs font-semibold text-brand-700 hover:underline dark:text-brand-300"
           >
             <Languages className="h-3.5 w-3.5" aria-hidden />
-            {showOriginal ? tr('Hide original') : tr('Show original ({lang})', { lang: tx(LANGUAGE_NAMES[t.originalLanguage ?? 'uz'] ?? 'Uzbek') })}
+            {showOriginal ? tr('Hide original') : t.textUz ? tr('Show original') : tr('Show original ({lang})', { lang: tx(LANGUAGE_NAMES[t.originalLanguage ?? 'uz'] ?? 'Uzbek') })}
           </button>
           <AnimatePresence initial={false}>
             {showOriginal && (
@@ -41,7 +42,7 @@ export function ThanksCard({ t, compact = false, className }: { t: ThanksWithStu
                 exit={{ height: 0, opacity: 0 }}
                 transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
                 className="overflow-hidden"
-                lang={t.originalLanguage ?? undefined}
+                lang={t.textUz ? undefined : t.originalLanguage ?? undefined}
               >
                 <span className="mt-2 block rounded-xl bg-ink-50 p-3 text-sm italic leading-relaxed text-ink-600 dark:bg-white/5 dark:text-ink-300">{t.textOriginal}</span>
               </motion.p>

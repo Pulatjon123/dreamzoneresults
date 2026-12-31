@@ -1,3 +1,5 @@
+import { fingerprint } from '@/lib/fingerprint';
+
 /**
  * Russian translations of the testimonials: id → [fingerprint of the Uzbek original, translation].
  * When a message is edited in the admin panel its fingerprint no longer matches, and the original is shown
@@ -96,12 +98,6 @@ const RU: Record<string, readonly [string, string]> = {
   'f753b603-e2de-4d98-951c-0754001a5047': ['1wbu8i6', "Здравствуйте, учитель, мой результат вышел. Большое спасибо! … БОЛЬШОЕ СПАСИБО!"],
   'fc2ae9b6-21eb-40d9-85cc-5f7f869440e9': ['17kb297', "Здравствуйте, учитель, мой результат вышел. Огромное спасибо, учитель, за ваши знания, здесь большой вклад и учителей Аслиддина и Шохсанам. Вышло немного низко, но всё равно спасибо, ведь вначале мой уровень был ещё ниже, учитель. Огромное спасибо, ещё раз…"],
   'fe1c1d37-d272-41b9-ae6d-843f10862d03': ['nsy1ip', "Здравствуйте, как вы? Вышел мой ответ по IELTS, спасибо и вам, и Шохсанам."],
-};
-
-const fingerprint = (s: string) => {
-  let h = 0;
-  for (const c of s) h = (h * 31 + c.codePointAt(0)!) | 0;
-  return (h >>> 0).toString(36);
 };
 
 export function russianFor(id: string, original: string | null): string | null {

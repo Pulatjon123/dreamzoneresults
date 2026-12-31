@@ -7,7 +7,7 @@ import type { Thanks } from '@/data/thanks';
 export function StudentComment({ t, name }: { t: Thanks; name: string }) {
   const { t: tr, lang } = useI18n();
   const ru = lang === 'ru' ? t.textRu : null;
-  const uz = t.originalLanguage === 'uz' ? t.textOriginal : null;
+  const uz = t.textUz ?? (t.originalLanguage === 'uz' ? t.textOriginal : null);
   return (
     <article className="card p-6 sm:p-8">
       <div className="flex flex-wrap items-center justify-between gap-3">
@@ -20,7 +20,7 @@ export function StudentComment({ t, name }: { t: Thanks; name: string }) {
       <div className={uz ? 'mt-5 grid gap-4 md:grid-cols-2' : 'mt-5'}>
         {uz && (
           <figure lang="uz" className="rounded-2xl bg-ink-50 p-5 dark:bg-white/5">
-            <figcaption className="text-xs font-bold uppercase tracking-wider text-ink-500 dark:text-ink-400">Oʻzbekcha</figcaption>
+            <figcaption className="text-xs font-bold uppercase tracking-wider text-ink-500 dark:text-ink-400">Oʻzbekcha{t.textUz && ' (tarjima)'}</figcaption>
             <blockquote className="mt-2 whitespace-pre-line text-[15px] leading-relaxed text-ink-800 dark:text-ink-100">“{uz}”</blockquote>
           </figure>
         )}
