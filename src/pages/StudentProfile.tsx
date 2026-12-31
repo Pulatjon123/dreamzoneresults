@@ -5,10 +5,11 @@ import { ArrowLeft, CalendarDays, FileBadge, GraduationCap, Loader2, PlayCircle,
 import { useStudents } from '@/data/StudentsContext';
 import { useSeo } from '@/hooks/useSeo';
 import { EXAMS, formatScore, formatScoreFull } from '@/lib/exams';
-import { compareByScore } from '@/lib/stats';
+import { compareByScore, otherExamResults } from '@/lib/stats';
 import { formatDate, storyText, useI18n } from '@/i18n';
 import { Avatar, DemoBadge, DemoNotice, ErrorState, Reveal, VerifiedBadge } from '@/components/ui';
 import { ScoreComparison } from '@/components/ScoreComparison';
+import { SkillScores } from '@/components/SkillScores';
 import { StudentComment } from '@/components/StudentComment';
 import { useThanks } from '@/data/thanks';
 import { StoryCardModal } from '@/components/StoryCardModal';
@@ -43,6 +44,9 @@ export default function StudentProfile() {
     return <div className="grid min-h-[60vh] place-items-center" role="status"><Loader2 className="h-7 w-7 animate-spin text-brand-600" /><span className="sr-only">{tr('Loading')}</span></div>;
   if (status === 'error') return <div className="container py-16"><ErrorState message={error} onRetry={reload} /></div>;
   if (!s) return <NotFound title={tr('Student not found')} text={tr('This profile doesn’t exist, or the student has not consented to publishing it.')} />;
+
+  /** This result first, then the same student's other exam (IELTS or CEFR). */
+  const ownResults = [s, ...otherExamResults(s, students)];
 
   const facts = [
     { icon: FileBadge, label: tr('Exam'), value: name },
@@ -95,6 +99,8 @@ export default function StudentProfile() {
       <section className="container grid gap-8 py-12 lg:grid-cols-[1fr_380px]">
         <div className="space-y-8">
           <Reveal><ScoreComparison s={s} /></Reveal>
+
+          <Reveal><SkillScores results={ownResults} currentId={s.id} /></Reveal>
 
           {thanks
             .filter((t) => t.student.id === s.id)

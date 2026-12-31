@@ -23,6 +23,13 @@ export const byExam = (list: Student[], exam: ExamType) => list.filter((s) => s.
 /** One student can have several results (say IELTS and CEFR); spelling marks are ignored when matching names. */
 const personKey = (name: string) => name.toLowerCase().replace(/[^\p{L}\s]/gu, '').trim().split(/\s+/).sort().join(' ');
 
+/** Results with the same name that have not been confirmed as one student, so they are not shown together. */
+const UNCONFIRMED = new Set(['sevara-ochilova', 'sevara-ochilova-cefr']);
+
+/** The same student's results in the other exam (IELTS or CEFR), matched by name. */
+export const otherExamResults = (s: Student, list: Student[]) =>
+  UNCONFIRMED.has(s.slug) ? [] : list.filter((x) => x.examType !== s.examType && !UNCONFIRMED.has(x.slug) && personKey(x.fullName) === personKey(s.fullName));
+
 export function headlineStats(list: Student[], now = new Date()) {
   const ielts = byExam(list, 'IELTS');
   const finals = ielts.map((s) => s.finalScore);

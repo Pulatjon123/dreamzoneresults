@@ -1,20 +1,20 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { motion, useScroll, useSpring } from 'framer-motion';
-import { Camera, CheckCircle2, Trophy, Users } from 'lucide-react';
-import { useMainStudents } from '@/data/StudentsContext';
+import { ArrowRight, Camera, CheckCircle2, Trophy, Users } from 'lucide-react';
+import { useStudents } from '@/data/StudentsContext';
 import { useSeo } from '@/hooks/useSeo';
 import { useI18n } from '@/i18n';
 import { useSiteData } from '@/data/store';
 import { compareByScore } from '@/lib/stats';
-import { EXAMS, formatScore } from '@/lib/exams';
+import { EXAM_TYPES, EXAMS, formatScore } from '@/lib/exams';
 import { cn } from '@/lib/utils';
 import { Avatar, DemoBadge, DemoNotice } from '@/components/ui';
 
 export default function Timeline() {
   const { t: tr, tx } = useI18n();
   useSeo(tr('Our journey'), tr('Key milestones and each year’s results.'));
-  const { students, status } = useMainStudents();
+  const { students, status } = useStudents();
   const { timeline } = useSiteData().data;
   /** Newest year first */
   const TIMELINE = useMemo(() => [...timeline].sort((a, b) => b.year - a.year), [timeline]);
@@ -29,7 +29,10 @@ export default function Timeline() {
       Object.fromEntries(
         TIMELINE.map((t) => {
           const list = students.filter((s) => s.achievementYear === t.year);
-          return [t.year, { count: list.length, top: [...list].sort(compareByScore).slice(0, 3) }];
+          const main = list.filter((s) => s.examType !== 'CEFR');
+          const exams = EXAM_TYPES.map((exam) => ({ exam, count: list.filter((s) => s.examType === exam).length })).filter((x) => x.count > 0);
+          // every exam is counted; the top list stays without CEFR
+          return [t.year, { count: list.length, exams, top: [...main].sort(compareByScore).slice(0, 3) }];
         }),
       ),
     [students, TIMELINE],
@@ -103,6 +106,14 @@ export default function Timeline() {
                     <span className="inline-flex items-center gap-2 text-sm font-semibold"><Users className="h-4 w-4 text-brand-600" />{tr('Number of results')}</span>
                     <span className="font-display text-2xl font-extrabold">{status === 'ready' ? data.count : '—'}</span>
                   </div>
+                  {status === 'ready' && data.count > 0 && (
+                    <div className="mt-3 flex items-center justify-between gap-3">
+                      <span className="muted flex flex-wrap gap-x-3 text-sm">{data.exams.map((x) => <span key={x.exam} className="whitespace-nowrap">{tx(EXAMS[x.exam].short)}: {x.count}</span>)}</span>
+                      <Link to={`/results?year=${t.year}`} aria-label={tr('All results of {year}', { year: t.year })} className="inline-flex shrink-0 items-center gap-1.5 rounded-full bg-brand-600 px-4 py-2 text-sm font-semibold text-white transition hover:bg-brand-700">
+                        {tr('All')} <ArrowRight className="h-4 w-4" aria-hidden />
+                      </Link>
+                    </div>
+                  )}
                   {data.top.length > 0 ? (
                     <ul className="mt-4 space-y-2 border-t border-ink-100 pt-4 dark:border-white/5">
                       <li className="muted mb-1 flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider"><Trophy className="h-3.5 w-3.5" />{tr('Top results')}</li>
